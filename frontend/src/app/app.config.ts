@@ -1,12 +1,13 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import {provideAnimations} from '@angular/platform-browser/animations';
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { provideAnimations } from '@angular/platform-browser/animations';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter([]),
-    provideAnimations()
-  ]
+    provideRouter([], withComponentInputBinding()),
+    provideHttpClient(),
+    provideAnimations(), // PrimeNG ka nevojë për animacionet
+  ],
 };
 

@@ -1,5 +1,6 @@
 
 @use '@angular/material' as mat;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 
 html {
   height: 100%;
@@ -9,14 +10,13 @@ html {
         primary: mat.$magenta-palette,
         tertiary: mat.$violet-palette,
       ),
-      typography: Roboto,
+      typography: "Noto Sans",
       density: 0,
     )
   );
 }
 
 body {
-  
   color-scheme: light;
   background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
@@ -24,5 +24,6 @@ body {
   margin: 0;
   height: 100%;
 }
+
 
 
