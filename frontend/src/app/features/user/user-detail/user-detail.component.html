@@ -1,0 +1,20 @@
+<div>
+    <h1>Detajet e Përdoruesit</h1>
+    <p>Emri: {{ user?.['name'] }}</p>
+    <p>Mbiemri: {{ user?.['lastName'] }}</p>
+    <p>Email: {{ user?.['email'] }}</p>
+    <p>Roli: {{ user?.['role'] }}</p>
+    <p>Numri i telefonit: {{ user?.['phone'] }}</p>
+    <p>Adresa: {{ user?.['address'] }}</p>
+    <p>Data e regjistrimit: {{ user?.['createdAt'] }}</p>
+</div>
+
+@if (user) {
+    <p-card [header]="user['name'] + ' ' + user['lastName']" styleClass="detail-card">
+        <p class="m-0"><i class="pi pi-envelope mr-2"></i>{{ user['email'] }}</p>
+    </p-card>
+} @else if (notFound){
+    <p>Përdoruesi nuk u gjet.</p>
+}
+
+<p-button label="Kthehu tek lista e përdoruesve" icon="pi pi-arrow-left" routerLink="/users"></p-button> 

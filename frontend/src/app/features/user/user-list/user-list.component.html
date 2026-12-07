@@ -1,0 +1,43 @@
+<p-toast></p-toast>
+<div class="page-header flex flex-column md:flex-row md:align-items-center md:justify-content-between gap-3">
+  <div>
+    <h1>Përdoruesit</h1>
+    <p>Lista e përdoruesve të regjistruar</p>
+  </div>
+  <p-button label="Shto user" icon="pi pi-plus" severity="secondary" routerLink="/user/shto"></p-button>
+</div>
+
+<div class="card">
+  <p-table [value]="user" [loading]="loading" [paginator]="true" [rows]="5" styleClass="p-datatable-sm"
+           responsiveLayout="scroll">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>ID</th>
+        <th>Emri</th>
+        <th>Mbiemri</th>
+        <th>Email</th>
+        <th class="text-right">Veprime</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-user>
+      <tr>
+        <td>{{ user.id }}</td>
+        <td>{{ user.emri }}</td>
+        <td>{{ user.mbiemri }}</td>
+        <td>{{ user.email }}</td>
+        <td class="text-right white-space-nowrap">
+          <p-button icon="pi pi-eye" [rounded]="true" [text]="true" [routerLink]="['/user', user.id]"></p-button>
+          <p-button icon="pi pi-trash" [rounded]="true" [text]="true" severity="danger"
+                    (onClick)="fshi(user)"></p-button>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        <td colspan="5" class="text-center p-4">Nuk ka përdorues.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
