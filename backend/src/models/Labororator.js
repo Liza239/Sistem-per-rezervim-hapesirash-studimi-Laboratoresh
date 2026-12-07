@@ -1,9 +1,9 @@
-import mongoose from 'mongoose';
+import { DataTypes } from "sequelize";
+import { sequelize } from "../config/db.js";
 
-const LaboratorSchema = new mongoose.Schema({
-    emri: { type: String, required: true, trim: true },
-    kapaciteti: { type: Number, required: true, min: 1 },
-    pajisjet: [String]
-}, { timestamps: true });
-
-export const Laborator = mongoose.model('Laborator', LaboratorSchema);
+export const Labororator = sequelize.define("Labororator", {
+    emri: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true} },
+    lloji: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true} },
+    kapaciteti: { type: DataTypes.INTEGER, allowNull: false, validate: { min: 1} },
+    pajisjet: { type: DataTypes.ARRAY(DataTypes.STRING), defaultValue: []},
+},  { tableName: 'laboratoret' });
