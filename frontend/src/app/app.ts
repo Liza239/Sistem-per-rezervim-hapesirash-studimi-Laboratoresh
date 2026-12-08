@@ -1,19 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NavbarComponent } from './layout/navbar/navbar.component';
+import { FooterComponent } from './layout/footer/footer.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NavbarComponent, FooterComponent],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  styleUrl: './app.component.scss',
+  templateUrl: './app.component.html',
   standalone: true,
-  template: `
-    <main>
-      <router-outlet>
-        welcome to laboratoret
-      </router-outlet>
-    </main>
-  `,
 })
 export class App {
   protected readonly title = signal('laboratoret');

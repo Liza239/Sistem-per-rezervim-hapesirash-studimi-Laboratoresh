@@ -1,16 +1,16 @@
 <div>
     <h1>Detajet e Përdoruesit</h1>
-    <p>Emri: {{ user?.['name'] }}</p>
-    <p>Mbiemri: {{ user?.['lastName'] }}</p>
+    <p>Emri: {{ $any(user)?.['name'] }}</p>
+    <p>Mbiemri: {{ $any(user)?.['lastName'] }}</p>
     <p>Email: {{ user?.['email'] }}</p>
-    <p>Roli: {{ user?.['role'] }}</p>
-    <p>Numri i telefonit: {{ user?.['phone'] }}</p>
-    <p>Adresa: {{ user?.['address'] }}</p>
-    <p>Data e regjistrimit: {{ user?.['createdAt'] }}</p>
+    <p>Roli: {{ $any(user)?.['role'] }}</p>
+    <p>Numri i telefonit: {{ $any(user)?.['phone'] }}</p>
+    <p>Adresa: {{ $any(user)?.['address'] }}</p>
+    <p>Data e regjistrimit: {{ $any(user)?.['createdAt'] }}</p>
 </div>
 
 @if (user) {
-    <p-card [header]="user['name'] + ' ' + user['lastName']" styleClass="detail-card">
+    <p-card [header]="$any(user)?.['name'] + ' ' + $any(user)?.['lastName']" styleClass="detail-card">
         <p class="m-0"><i class="pi pi-envelope mr-2"></i>{{ user['email'] }}</p>
     </p-card>
 } @else if (notFound){

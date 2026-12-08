@@ -28,6 +28,9 @@ export class UserFormComponent {
     emri: ['', Validators.required],
     mbiemri: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
+    roli: ['', Validators.required],
+    numriitelefoni: ['', Validators.required],
+    adersa: ['', Validators.required],
   });
 field: "emri" | "mbiemri" | "email" | undefined;
 
@@ -39,7 +42,7 @@ field: "emri" | "mbiemri" | "email" | undefined;
     }
 
     this.saving = true;
-    const dto = this.form.getRawValue();
+    const dto = this.form.getRawValue() as unknown as CreateuserDto;
 
     (this.userService.create(dto) as Observable<unknown>).subscribe({
       next: () => this.router.navigate(['/user']),
