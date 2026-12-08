@@ -1,7 +1,7 @@
-import { Labororator } from './Labororator.js';
-import { Rezervim } from './Rezervim.js';
+import { room } from './room.js';
+import { booking } from './booking.model.js';
 
-Labororator.hasMany(Rezervim, { foreignKey: { name: 'laboratoretid', allowNull: false}, onDelete: 'CASCADE' });
-Rezervim.belongsTo(Labororator, { foreignKey: { name: 'laboratoretid' } });
+Room.hasMany(Booking, { foreignKey: { name: 'roomid', allowNull: false}, onDelete: 'CASCADE' });
+Booking.belongsTo(Room, { foreignKey: { name: 'roomid' } });
 
 export { Labororator, Rezervim };
