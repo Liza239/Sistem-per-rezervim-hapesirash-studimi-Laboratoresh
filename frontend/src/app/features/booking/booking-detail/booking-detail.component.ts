@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 
-// TODO (studentët): merrni rezervimin nga backend-i sipas id (shih StudentDetailComponent)
+// TODO (studentët): merrni rezervimin nga backend-i sipas id (shih bookingDetailComponent)
 @Component({
   selector: 'app-booking-detail',
   standalone: true,

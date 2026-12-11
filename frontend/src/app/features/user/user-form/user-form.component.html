@@ -11,21 +11,51 @@
         }
 
         <div class="flex flex-column gap-2">
-            <label for="emri">Emri</label>
-            <input pInputText id="emri" formControlName="emri" [class.ng-dirty]="invalid('emri')"/>
+            <p-floatlabel variant="on">
+                <input pInputText id="emri" formController="emri" class="w-full" autocomplete="off" />
+                <label for="emri">Emri</label>
+            </p-floatlabel>
             @if (invalid('emri')) { <small class="p-error">Emri është i detyrueshëm</small>}
         </div>
 
         <div class="flex flex-column gap-2">
-            <label for="mbiemri">Mbiemri</label>
-            <input pInputText id="mbiemri" formControlName="mbiemri" [class.ng-dirty]="invalid('mbiemri')" />
+            <p-floatlabel variant="on">
+                <input pInputText id="mbiemri" formControlName="mbiemri" class="w-full" autocomplete="off" />
+                <label for="mbiemri">Mbiemri</label>
+            </p-floatlabel>
             @if (invalid('mbiemri')) { <small class="p-error">Mbiemri është i detyrueshëm</small> }
         </div>
 
         <div class="flex flex-column gap-2">
-            <label for="email">Email</label>
-            <input pInputText id="email" type="email" formControlName="email" [class.ng-dirty]="invalid('email')"/>
+            <p-floatlabel variant="on">
+                <input pInputText id="email" formControlName="email" class="w-full" autocomplete="off" />
+                <label for="email">Email</label>
+            </p-floatlabel>
             @if (invalid('email')) { <small class="p-error">Shkruani një email të vlefshëm</small> }
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <p-floatlabel variant="on">
+                <input pInputText id="roli" formControlName="roli" class="w-full" autocomplete="off" />
+                <label for="roli">Roli</label>
+            </p-floatlabel>
+            @if (invalid('email')) { <small class="p-error">Roli është i detyrueshëm</small> }
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <p-floatlabel variant="on">
+                <input pInputText id="numriitelefonit" formControlName="numriitelefonit" class="w-full" autocomplete="off" />
+                <label for="numriitelefonit">Numri i Telefonit</label>
+            </p-floatlabel>
+            @if (invalid('email')) { <small class="p-error">Numri i Telefonit është i detyrueshëm</small> }
+        </div>
+
+        <div class="flex flex-column gap-2">
+            <p-floatlabel variant="on">
+                <input pInputText id="adresa" formControlName="adresa" class="w-full" autocomplete="off" />
+                <label for="adresa">Adresa</label>
+            </p-floatlabel>
+            @if (invalid('email')) { <small class="p-error">Adresa është e detyrueshme</small> }
         </div>
 
         <div class="flex gap-2 justify-content-end mt-2">
