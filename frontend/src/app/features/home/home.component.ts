@@ -12,8 +12,26 @@ import { ButtonModule } from 'primeng/button';
 })
 export class HomeComponent {
   modulet = [
-    { titulli: 'Përdoruesit', ikona: 'pi pi-users', link: '/user', pershkrimi: 'Menaxhimi i përdorueseve (funksional)' },
-    { titulli: 'Hapsirat', ikona: 'pi pi-book', link: '/room', pershkrimi: 'Për t\'u implementuar' },
-    { titulli: 'Rezervimet', ikona: 'pi pi-id-card', link: '/booking', pershkrimi: 'Për t\'u implementuar' },
+    {
+      numri: 1,
+      titulli: 'Përdoruesit',
+      ikona: 'pi pi-users',
+      link: '/user',
+      pershkrimi: 'Menaxhimi i perdoruesve (funksional)'
+    },
+    {
+      numri: 2,
+      titulli: 'Hapsirat',
+      ikona: 'pi pi-room',
+      link: '/room',
+      pershkrimi: 'Per tu impelentuar'
+    },
+    {
+      numri: 3,
+      titulli: 'rezervimet',
+      ikona: 'pi pi-booking',
+      link: '/booking',
+      pershkrimi: 'per tu impelentuar'
+    },
   ];
 }
