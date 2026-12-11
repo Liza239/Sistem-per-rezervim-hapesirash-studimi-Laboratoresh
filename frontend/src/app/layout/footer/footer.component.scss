@@ -1,6 +1,14 @@
-footer{
-    max-width: 1200px;
-    margin: 0 auto;
-    color: #e17a7a;
-    border-top: 1px solid #15274c;
+.site-footer {
+  width: 100%;
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: 1rem var(--page-gutter);
+  box-sizing: border-box;
+  border-top: 1px solid #15274c;
+  color: #e17a7a;
+  font-size: 0.875rem;
 }

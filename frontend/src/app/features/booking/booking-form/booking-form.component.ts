@@ -1,32 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink} from '@angular/router';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
+import { ButtonModule} from 'primeng/button';
 import { Clock } from '@primeicons/angular/clock';
 
 @Component({
-    template: `
-        <p-fluid class="flex flex-wrap gap-4">
-            <div class="flex-auto">
-                <label for="icondisplay" class="text-sm font-bold block mb-2"> Default Icon </label>
-                <p-datepicker [(ngModel)]="bookingDate" [iconDisplay]="'input'" [showIcon]="true" inputId="icondisplay" />
-            </div>
-            <div class="flex-auto">
-                <label for="templatedisplay" class="text-sm font-bold block mb-2"> Custom Icon </label>
-                <p-datepicker [(ngModel)]="bookingDate" [iconDisplay]="'input'" [showIcon]="true" [timeOnly]="true" inputId="templatedisplay">
-                    <ng-template #inputicon let-clickCallBack="clickCallBack">
-                        <svg data-p-icon="clock" (click)="clickCallBack($event)" />
-                    </ng-template>
-                </p-datepicker>
-            </div>
-        </p-fluid>
-     `,
-    standalone: true,
-    imports: [DatePickerModule, FluidModule, FormsModule, Clock]
+  selector: 'app-booking-form',
+  standalone: true,
+  imports: [FormsModule, RouterLink, DatePickerModule, FluidModule, ButtonModule],
+  templateUrl: './booking-form.component.html',
+  styleUrl: './booking-form.component.scss',
 })
-export class DatePickerIconDemo {
-    bookingDate: Date | undefined;
-    bookingTime: Date | undefined;
-}
+export class BookingFormComponent {
+  private router = inject(Router);
 
-export class BookingFormComponent {}
+  bookingDate: Date | null = null;
+  bookingTime: Date | null = null;
+  minDate = new Date();
+
+  onSubmit(): void {
+    if (!this.bookingDate || !this.bookingTime) {
+      return;
+    }
+
+    // Bashko datën dhe orën në një objekt Date
+    const start = new Date(this.bookingDate);
+    start.setHours(this.bookingTime.getHours(), this.bookingTime.getMinutes(), 0, 0);
+
+    console.log('Rezervimi:', start.toISOString());
+    // TODO: thirr BookingService.create({...}) kur ta krijosh
+    this.router.navigate(['/booking']);
+  }
+}

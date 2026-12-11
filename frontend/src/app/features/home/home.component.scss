@@ -1,5 +1,7 @@
 .hero {
-  padding: 3rem 2rem;
+  padding: 3rem 0;
+  margin-left: 0;;
+  margin-right: 0;
 }
 
 :host ::ng-deep .module-card {
@@ -9,5 +11,40 @@
   &:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 16px rgba(177, 22, 22, 0.1);
+  }
+}
+
+.module-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 2rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: #1f2937;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translate(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .module-icon {
+    font-size: 2.5rem;
+    color: #3b5bdb;
+  }
+
+  h3 {
+    margin: 0;
+  }
+
+  span {
+    color: #6b7280;
   }
 }

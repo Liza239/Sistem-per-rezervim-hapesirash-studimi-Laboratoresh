@@ -3,6 +3,14 @@ import { RouterLink } from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
 
+interface Moduli {
+  numri: number;
+  titulli: string;
+  ikona:string;
+  link: string;
+  pershkrimi: string;
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -11,7 +19,7 @@ import { ButtonModule } from 'primeng/button';
   styleUrl: './home.component.scss',
 })
 export class HomeComponent {
-  modulet = [
+  modulet: Moduli[] = [
     {
       numri: 1,
       titulli: 'Përdoruesit',
@@ -21,17 +29,17 @@ export class HomeComponent {
     },
     {
       numri: 2,
-      titulli: 'Hapsirat',
+      titulli: 'Hapësirat',
       ikona: 'pi pi-room',
       link: '/room',
-      pershkrimi: 'Per tu impelentuar'
+      pershkrimi: 'Për tu impelentuar'
     },
     {
       numri: 3,
-      titulli: 'rezervimet',
+      titulli: 'Rezervimet',
       ikona: 'pi pi-booking',
       link: '/booking',
-      pershkrimi: 'per tu impelentuar'
+      pershkrimi: 'Për tu impelentuar'
     },
   ];
 }

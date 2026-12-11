@@ -1,18 +1,21 @@
-import mongoose from 'mongoose';
-import { connectToDatabase } from './config/db.js';
-import { Laborator } from './models/Labororator.js';
-import { Rezervimi } from './models/Rezervimi.js';
+import { sequelize, User, Room } from '../model/index.model.js';
 
-await connectToDatabase();
+await sequelize.sync({ force: true });   // fshin dhe krijon tabelat nga e para
 
-await Rezervimi.deleteMany({});
-await Laborator.deleteMany({});
+await User.bulkCreate([
+  { emri: 'Arta', mbiemri: 'Krasniqi', email: 'arta.krasniqi@uni.edu' },
+  { emri: 'Blerim', mbiemri: 'Gashi', email: 'blerim.gashi@uni.edu' },
+  { emri: 'Dren', mbiemri: 'Berisha', email: 'dren.berisha@uni.edu' },
+]);
 
-// Funksioni për të krijuar laboratorët
+await Room.bulkCreate([
+  { emri: 'Laboratori i Kimisë', lloji: 'grup', kapaciteti: 20, vendodhja: 'Ndërtesa A, Dhomë 101' },
+  { emri: 'Laboratori i Fizikës', lloji: 'grup', kapaciteti: 20, vendodhja: 'Ndërtesa A, Dhomë 202' },
+  { emri: 'Laboratori i Biologjisë', lloji: 'grup', kapaciteti: 15, vendodhja: 'Ndërtesa A, Dhomë 303' },
+  { emri: 'Laboratori i Informatikës', lloji: 'grup', kapaciteti: 25, vendodhja: 'Ndërtesa B, Dhomë 101' },
+  { emri: 'Sallë e Konferencave', lloji: 'salle', kapaciteti: 50, vendodhja: 'Ndërtesa A, Dhomë 707' },
+  { emri: 'Sallë e Studimit', lloji: 'individuale', kapaciteti: 10, vendodhja: 'Ndërtesa B, Dhomë 200' },
+]);
 
-
-const neser = new Date(); neser.setDate(neser.getDate() + 1);
-const mbarimiRezervimit = new Date(); mbarimiRezervimit.setHours(17, 0, 0); // 5 PM
-
-await Rezervimi.create({
-});
+console.log('Seed përfundoi');
+await sequelize.close();

@@ -1,39 +1,41 @@
-<form (ngSubmit)="onSubmit()" class="flex flex-column gap-3">
-    <p-fluid class="flex flex-wrap gap-4">
-        <div class="flex-auto">
-            <label for="icondisplay" class="text-sm font-bold block mb-2">
-                Data e rezervimit
-            </label>
-            <p-datepicker 
-                [(ngModel)]="bookingDate"
-                name="bookingDate",
-                dateFormat="dd/mm/yy"
-                [iconDisplay]="'input'"
-                [showIcon]="true"
-                inputId="icondispaly"
-            />
-        </div>
+<div class="page-header">
+  <h1>Rezervim i ri</h1>
+  <p>Zgjidhni datën dhe orën e rezervimit</p>
+</div>
 
-        <div class="flex-auto">
-            <label for="templatedisplay" class="text-sm font-bold block mb-2">
-                Ora e rezervimit
-            </label>
-            <p-datepicker
-             [(ngModel)]="bookingTime"
-            name="bookingTime"
-            [iconDisplay]="'input'"
-            [showIcon]="true"
-            [timeOnly]="true"
-            inputId="templatedisplay"
-            >
-            <ng-template #imputicon let-clickCallBack="clickCallBack">
-                <svg data-p-icon="clock" (click)="clickCallBack($event)"></svg>
-            </ng-template>
-            </p-datepicker>
-        </div>
+<div class="form-card">
+  <form (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
+    <p-fluid class="flex flex-wrap gap-4">
+      <div class="flex-auto">
+        <label for="bookingDate" class="field-label">Data e rezervimit</label>
+        <p-datepicker
+          [(ngModel)]="bookingDate"
+          name="bookingDate"
+          dateFormat="dd/mm/yy"
+          [minDate]="minDate"
+          [showIcon]="true"
+          iconDisplay="input"
+          inputId="bookingDate"
+        />
+      </div>
+
+      <div class="flex-auto">
+        <label for="bookingTime" class="field-label">Ora e rezervimit</label>
+        <p-datepicker
+          [(ngModel)]="bookingTime"
+          name="bookingTime"
+          [timeOnly]="true"
+          [showIcon]="true"
+          iconDisplay="input"
+          inputId="bookingTime"
+        />
+      </div>
     </p-fluid>
 
-    <div>
-        <button type="submit">Ruaj rezervimin</button>
+    <div class="flex gap-2 justify-content-end">
+      <p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/booking" />
+      <p-button type="submit" label="Ruaj rezervimin" icon="pi pi-check"
+                [disabled]="!bookingDate || !bookingTime" />
     </div>
-</form>
+  </form>
+</div>
