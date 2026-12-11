@@ -1,5 +1,7 @@
 import { Router } from 'express';
 
+const router = Router();
+
 //baza dhe pastaj ,mund te zevendesohet
 let laboratororet = [
     {id: 1, emri: 'Laboratori i Kimisë', lloji: 'grup', kapaciteti: 20, vendodhja: 'Ndërtesa A, Dhomë 101'},
@@ -21,21 +23,21 @@ const gabim = (res, status, code, mesazh) => {
 };
 
 // get api/v1/laboratoret?q=fiz
-Router.get('/', (req, res) => {
+router.get('/', (req, res) => {
     const q = String(req.query.q ?? '').toLowerCase();
     const data = laboratororet.filter(lab => lab.emri.toLowerCase().includes(q));
     res.json({ data, meta: { totali: data.length } });
 });
 
 // get api/v1/laboratoret/:id
-Router.get('/:id', (req, res) => {
+router.get('/:id', (req, res) => {
     const lab = laboratororet.find(l => l.id === Number(req.params.id));
     if (!lab) return gabim(res, 404, 'LAB_NOT_FOUND', 'Laboratori nuk u gjet');
     res.json(lab);
 });
 
 // post api/v1/laboratoret
-Router.post('/', (req, res) => {
+router.post('/', (req, res) => {
     const { emri, lloji, kapaciteti, vendodhja } = req.body ?? {};
     if (!emri || !lloji || !kapaciteti || !vendodhja) {
         return gabim(res, 400, 'MISSING_FIELDS', 'Të gjitha fushat janë të detyrueshme'); 
@@ -46,21 +48,21 @@ Router.post('/', (req, res) => {
 });
 
 // put api/v1/laboratoret/:id -zevendeson tere burimin
-Router.put('/:id', (req, res) => {
-    const i = laboratoret.findIndex(l => l.id === Number(req.params.id));
+router.put('/:id', (req, res) => {
+    const i = laboratororet.findIndex(l => l.id === Number(req.params.id));
     if (i === -1) return gabim(res, 404, 'LAB_NOT_FOUND', 'Laboratori nuk u gjet');
     const { emri, lloji, kapaciteti, vendodhja } = req.body ?? {};
     if (!emri || !lloji || !kapaciteti || !vendodhja) return gabim(res, 400, 'VALIDIM', 'Të gjitha fushat janë të detyrueshme');
-    laboratoret[i] = { id: laboratoret[i].id, emri, lloji, kapaciteti, vendodhja };
-    res.json(laboratoret[i]);
+    laboratororet[i] = { id: laboratororet[i].id, emri, lloji, kapaciteti, vendodhja };
+    res.json(laboratororet[i]);
 });
 
 // detete api/v1/laboratoret/:id
-Router.delete('/:id', (req, res) => {
+router.delete('/:id', (req, res) => {
     const i = laboratororet.findIndex(l => l.id === Number(req.params.id));
     if (i === -1) return gabim(res, 404, 'LAB_NOT_FOUND', 'Laboratori nuk u gjet');
     laboratororet.splice(i, 1);
     res.status(204).send();
 });
 
-export default Router;
+export default router;

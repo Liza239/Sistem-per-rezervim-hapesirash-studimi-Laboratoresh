@@ -1,3 +1,4 @@
+import express from 'express';
 import laboratoretRouter from './routes/room.js';
 import { logger } from './middleware/logger.js';
 import { nukUGjet, trajtoGabimet } from './middleware/gabimet.js';
