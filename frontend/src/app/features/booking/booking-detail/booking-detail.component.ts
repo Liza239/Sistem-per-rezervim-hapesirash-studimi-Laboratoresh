@@ -8,6 +8,4 @@ import { Component, Input } from '@angular/core';
   templateUrl: './booking-detail.component.html',
   styleUrl: './booking-detail.component.scss',
 })
-export class BookingDetailComponent {
-  @Input() id!: string;
-}
+export class BookingDetailComponent {}

@@ -1,9 +1,10 @@
 import { DataTypes } from "sequelize";
-import { sequelize } from "../config/db.js";
+import { sequelize } from "../config/db.config.js";
 
 export const Labororator = sequelize.define("Room", {
     emri: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true} },
     lloji: { type: DataTypes.STRING, allowNull: false, validate: { notEmpty: true} },
     kapaciteti: { type: DataTypes.INTEGER, allowNull: false, validate: { min: 1} },
+    vendodhja: { type: DataTypes.STRING},
     pajisjet: { type: DataTypes.ARRAY(DataTypes.STRING), defaultValue: []},
-},  { tableName: 'room' });
+},  { tableName: 'rooms' });

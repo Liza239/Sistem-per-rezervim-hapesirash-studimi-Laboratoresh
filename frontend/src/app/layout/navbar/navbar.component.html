@@ -1,6 +1,10 @@
-<nav class="flex align-items-center">
-    <a routerLink="/home" class="brand flex align-items-center gap-2 mr-4 no-underline">
-        <i class="pi pi-building text-2xl"></i>
-        <span class="font-bold text-xl">SpotLab</span>
-    </a>
-</nav>
+<header class="navbar-wrapper">
+    <nav class="navbar-inner">
+        <a routerLink="/home" class="brand">
+            <i class="pi pi-buiding text-2xl"></i>
+            <span class="font-bold text-xl">Spotlab</span>
+        </a>
+
+        <p-menubar [model]="items" class="navbar-menu" />
+    </nav>
+</header>
