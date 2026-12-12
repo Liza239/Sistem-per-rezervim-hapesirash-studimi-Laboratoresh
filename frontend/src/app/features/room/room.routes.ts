@@ -11,4 +11,9 @@ export const ROOM_ROUTES: Routes = [
         loadComponent: () => 
             import('./room-form/room-form.component').then((m) => m.RoomFormComponent),
     },
+    {
+        path: 'id',
+        loadComponent: () =>
+            import('./room-detail/room-detail.component').then((m) => m.RoomDetailComponent),
+    }
 ];
