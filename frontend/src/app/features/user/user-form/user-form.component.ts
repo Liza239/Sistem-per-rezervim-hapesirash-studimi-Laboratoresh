@@ -10,7 +10,7 @@ import { FloatLabelModule, FloatLabel } from 'primeng/floatlabel';
 
 
 import { UserService } from '../../../core/services/user.services';
-import { CreateuserDto } from '../../../core/models/user.mode';
+import { CreateuserDto } from '../../../core/model/user.model';
 
 type FieldName = 'emri' | 'mbiemri' | 'email' | 'roli' | 'numriitelefonit' | 'adresa';
 
