@@ -1,9 +1,41 @@
-<div>
-    <h1>Hapsirat e studimit</h1>
-    <p>Lista e hapsirave</p>
+<section class="top">
+  <div>
+    <h1>Hapësirat e studimit</h1>
+    <p>Zgjidh hapësirën që të përshtatet.</p>
+  </div>
+  <a mat-flat-button routerLink="/room/shto">
+    <i class="pi pi-plus"></i> Shto hapësirë
+  </a>
+</section>
+
+<div class="filters">
+  <button type="button" class="chip" [class.active]="lloji() === null" (click)="zgjedh(null)">
+    Të gjitha
+  </button>
+  @for (f of filtrat; track f.key) {
+    <button type="button" class="chip" [class.active]="lloji() === f.key" (click)="zgjedh(f.key)">
+      {{ f.label }}
+    </button>
+  }
 </div>
 
-<div>
-    <i class="placeholder"></i>
-    <p>Kjo faqe eshte ende bosh.</p>
-</div>
+@if (rooms().length) {
+  <div class="grid">
+    @for (r of rooms(); track r.id) {
+      <a class="room-card" [routerLink]="['/room', r.id]">
+        <h3>{{ r.emri }}</h3>
+        <span class="tag">{{ etiketa[r.lloji] }}</span>
+        <p class="meta">
+          <i class="pi pi-users"></i> {{ r.kapaciteti }} persona
+          &nbsp;·&nbsp;
+          <i class="pi pi-map-marker"></i> {{ r.vendndodhja }}
+        </p>
+      </a>
+    }
+  </div>
+} @else {
+  <div class="empty">
+    <i class="pi pi-building"></i>
+    <p>Nuk ka hapësira për këtë filtër.</p>
+  </div>
+}

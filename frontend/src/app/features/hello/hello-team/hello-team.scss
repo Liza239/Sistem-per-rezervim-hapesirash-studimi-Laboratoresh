@@ -1,0 +1,15 @@
+.form-card {
+  max-width: 640px;
+  background: var(--card-bg, #fff);
+  border: 1px solid var(--card-border, #d9dee8);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}

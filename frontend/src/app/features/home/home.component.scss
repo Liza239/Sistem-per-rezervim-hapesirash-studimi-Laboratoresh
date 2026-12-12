@@ -1,18 +1,32 @@
 .hero {
-  padding: 3rem 0;
-  margin-left: 0;;
-  margin-right: 0;
-}
+  padding: 3rem 1rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    var(--mat-sys-primary),
+    var(--mat-sys-tertiary)
+  );
+  color: var(--mat-sys-on-primary);
 
-:host ::ng-deep .module-card {
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  h1 {
+    margin: 0 0 0.5rem;
+  }
 
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(177, 22, 22, 0.1);
+  p {
+    margin: 0;
+    opacity: 0.9;
   }
 }
+
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
 
 .module-card {
   display: flex;
@@ -21,23 +35,23 @@
   text-align: center;
   gap: 0.5rem;
   padding: 2rem 1.5rem;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  color: #1f2937;
+  background: var(--mat-sys-on-primary-container);
+  color: 1px solid var(--mat-sys-on-primary-container);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 16px;
+  box-shadow: (--mat-sys-level1);
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
     transform: translate(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--mat-sys-level3);
   }
 
   .module-icon {
     font-size: 2.5rem;
-    color: #3b5bdb;
+    color: var(--mat-sys-on-primary);
   }
 
   h3 {
@@ -45,6 +59,23 @@
   }
 
   span {
-    color: #6b7280;
+    opacity: 0.8;
   }
+}
+
+.badge {
+  margin-top: 0.25rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.badge-ok {
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-tertiary-container);
+}
+.badge-soon {
+  background: var(--mat-sys-surface-container-high);
+  color: var(--mat--sys-on-surface-variant);
 }

@@ -17,5 +17,19 @@ await Room.bulkCreate([
   { emri: 'Sallë e Studimit', lloji: 'individuale', kapaciteti: 10, vendodhja: 'Ndërtesa B, Dhomë 200' },
 ]);
 
+const neser = new Date();
+neser.setDate(neser.getDate() + 1);
+const fillimi = new Date(neser);
+fillimi.setHours(10, 0, 0, 0);
+const fundi = new Date(neser);
+fundi.setHours(12, 0, 0, 0);
+
+await Booking.create({
+  hapsiratId: rooms[0].id,
+  userId: users[0].id,
+  fillimi,
+  fundi
+});
+
 console.log('Seed përfundoi');
 await sequelize.close();

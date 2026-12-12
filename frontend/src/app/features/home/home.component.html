@@ -9,6 +9,11 @@
       <i [class]="m.ikona + ' module-icon'"></i>
       <h3>{{ m.titulli }}</h3>
       <span>{{ m.pershkrimi }}</span>
+      @if (m.funksional) {
+        <small class="badge badge-ok">Funksional</small>
+      } @else {
+        <small class="badge badge-soon">Së shpejti</small>
+      }
     </a>
   }
 </div>

@@ -12,12 +12,14 @@ import { MenubarModule } from 'primeng/menubar';
 })
 export class NavbarComponent {
     items: MenuItem [] = [
-        { label: 'Home', icon: 'pi pi-home', routerLink: '/home' },
+        { 
+            label: 'Ballina', 
+            icon: 'pi pi-home', routerLink: '/home' },
         {
-            label: 'Hapsirat',
+            label: 'Hapësirat',
             icon: 'pi pi-building',
             items: [
-                { label: 'Lista', icon: 'pi pi-list', routerLink: '/room' },
+                { label: 'Hapësirë e re', icon: 'pi pi-list', routerLink: '/room/shto' },
             ],
         },
         {
@@ -28,6 +30,6 @@ export class NavbarComponent {
                 { label: 'Rezervim i ri', icon: 'pi pi-plus', routerLink: '/booking/new' },
             ]
         },
-        { label: 'Llogaria', icon: 'pi pi-user', routerLink: '/user'},
+        { label: 'Perdoruesit', icon: 'pi pi-user', routerLink: '/user'},
     ];
 }

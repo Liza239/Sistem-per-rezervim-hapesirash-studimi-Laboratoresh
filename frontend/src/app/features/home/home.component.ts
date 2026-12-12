@@ -9,6 +9,7 @@ interface Moduli {
   ikona:string;
   link: string;
   pershkrimi: string;
+  funksional: boolean;
 }
 
 @Component({
@@ -25,21 +26,24 @@ export class HomeComponent {
       titulli: 'Përdoruesit',
       ikona: 'pi pi-users',
       link: '/user',
-      pershkrimi: 'Menaxhimi i perdoruesve (funksional)'
+      pershkrimi: 'Menaxhimi i perdoruesve',
+      funksional: true,
     },
     {
       numri: 2,
       titulli: 'Hapësirat',
       ikona: 'pi pi-room',
       link: '/room',
-      pershkrimi: 'Për tu impelentuar'
+      pershkrimi: 'Për tu impelentuar',
+      funksional: false,
     },
     {
       numri: 3,
       titulli: 'Rezervimet',
       ikona: 'pi pi-booking',
       link: '/booking',
-      pershkrimi: 'Për tu impelentuar'
+      pershkrimi: 'Për tu impelentuar',
+      funksional: false,
     },
   ];
 }

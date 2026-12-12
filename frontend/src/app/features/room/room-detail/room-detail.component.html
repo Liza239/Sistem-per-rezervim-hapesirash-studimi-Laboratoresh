@@ -1,0 +1,41 @@
+<div class="wrap">
+  <a routerLink="/room" class="back"><i class="pi pi-arrow-left"></i> Kthehu te hapësirat</a>
+
+  @if (room; as r) {
+    <article class="card">
+      <header>
+        <h1>{{ r.emri }}</h1>
+        <span class="tag">{{ $any(etiketa)[r.lloji] }}</span>
+      </header>
+
+      <p>{{ r.pershkrimi }}</p>
+
+      <dl>
+        <div>
+          <dt><i class="pi pi-users"></i> Kapaciteti</dt>
+          <dd>{{ r.kapaciteti }} persona</dd>
+        </div>
+        <div>
+          <dt><i class="pi pi-map-marker"></i> Vendndodhja</dt>
+          <dd>{{ r.vendndodhja }}</dd>
+        </div>
+      </dl>
+
+      <h3>Pajisjet</h3>
+      <ul class="equip">
+        @for (p of r.pajisjet; track p) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+
+      <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">
+        <i class="pi pi-calendar-plus"></i> Rezervo
+      </a>
+    </article>
+  } @else {
+    <div class="empty">
+      <i class="pi pi-exclamation-circle"></i>
+      <p>Kjo hapësirë nuk u gjet.</p>
+    </div>
+  }
+</div>
