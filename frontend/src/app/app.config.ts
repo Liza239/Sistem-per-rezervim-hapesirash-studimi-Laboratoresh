@@ -1,4 +1,3 @@
-
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
@@ -13,6 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideAnimationsAsync(),
     providePrimeNG({
+      license: 'eyJpZCI6IjRkMmYwYjMyLWM0NjUtNGEzMC1hZTJmLTYxMmI2ODAwNDJkZSIsInByb2R1Y3QiOiJwcmltZXVpIiwidGllciI6ImNvbW11bml0eSIsInR5cGUiOiJkZXYiLCJpYXQiOjE3OTcxNTQxODIsImV4cCI6MTgyODY5MDE4Mn0.iVtmRRtlO-GAWjGqyHCe9614wY9zySib5EASIyt7ZgtU2zWmzIrTXPQfBU7AE3QP2GXylggCpXX-cFi1L1ySAA',
       theme: {
         preset: Aura,
         options: {

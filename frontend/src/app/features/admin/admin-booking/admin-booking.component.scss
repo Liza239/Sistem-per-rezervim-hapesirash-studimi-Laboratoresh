@@ -1,0 +1,21 @@
+:host {
+    display: block;
+    overflow-x: auto;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 0.35re .75rem;
+    margin-right: .4rem;
+    color: #fff;
+    cursor: pointer;
+}
+
+botton:last-of-type {
+    background: #15803d;
+}
+
+button:hover {
+    opacity: .85;
+}

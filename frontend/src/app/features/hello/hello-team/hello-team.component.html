@@ -1,0 +1,14 @@
+<div class="form-card">
+    <h2>Përshendetje anetarë të ekipit: {{emriEkipit() }}</h2>
+    <p>Mirë se erdhe</p>
+
+    <ul>
+      @for (a of anetaret; track a.emri) {
+       <li><span class="field-label">{{ a.emri }}</span> {{ a.roli }}</li>
+      }
+    </ul>
+
+    <button type="button" (click)="ndryshoEmrin()">Ndrysho emrin</button>
+</div>
+
+

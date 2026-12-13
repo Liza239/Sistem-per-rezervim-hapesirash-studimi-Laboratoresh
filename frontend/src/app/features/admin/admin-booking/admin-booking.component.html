@@ -1,0 +1,17 @@
+<h1>Rezervimet</h1>
+<table>
+  <tr><th>Përdoruesi</th><th>Hapësira</th><th>Statusi</th><th>Veprimet</th></tr>
+  @for (b of bookings; track b.id) {
+    <tr>
+      <td>{{ b.user }}</td>
+      <td>{{ b.room }}</td>
+      <td><app-status-badge [status]="b.status" /></td>
+      <td>
+        @if (b.status === 'pending') {
+          <button (click)="decide(b, 'approved')">Aprovo</button>
+          <button (click)="decide(b, 'rejected')">Refuzo</button>
+        }
+      </td>
+    </tr>
+  }
+</table>

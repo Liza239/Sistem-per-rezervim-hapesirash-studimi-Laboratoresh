@@ -7,28 +7,50 @@ import { Routes } from '@angular/router';
  *  - loadChildren  -> ngarkon një skedar me routes të feature-it
  */
 export const routes: Routes = [
+  // admin me layout të vet, veç nga ai publik
+  {
+    path: 'admin',
+    loadComponent: () =>
+      import('./layout/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
+    loadChildren: () =>
+      import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  },
   {
     path: '',
     loadComponent: () =>
-      import('./features/home/home.component').then((m) => m.HomeComponent),
-  },
-  {
-    path: 'room',
-    loadChildren: () =>
-      import('./features/room/room.routes').then((m) => m.ROOM_ROUTES),
-  },
-  {
-    path: 'booking',
-    loadChildren: () =>
-      import('./features/booking/booking.routes').then((m) =>
-        Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
-      ),
-  },
-  {
-    path: 'user',
-    loadChildren: () =>
-      import('./features/user/user.routes').then((m) =>
-        Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
-      ),
+      import('./layout/public-layout/public-layout.component').then((m) => m.PublicLayoutComponent),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/home/home.component').then((m) => m.HomeComponent),
+      },
+      {
+        path: 'room',
+        loadChildren: () =>
+          import('./features/room/room.routes').then((m) => m.ROOM_ROUTES),
+      },
+      {
+        path: 'booking',
+        loadChildren: () =>
+          import('./features/booking/booking.routes').then(
+            (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
+          ),
+      },
+      {
+        path: 'user',
+        loadChildren: () =>
+          import('./features/user/user.routes').then(
+            (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
+          ),
+      },
+      {
+        path: 'auth',
+        loadChildren: () =>
+          import('./features/auth/auth.routes').then(
+            (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
+          ),
+      },
+    ],
   },
 ];

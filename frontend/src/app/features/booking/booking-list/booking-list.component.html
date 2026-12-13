@@ -1,9 +1,28 @@
 <div class="page-header">
   <h1>Rezervimet</h1>
   <p>Lista e rezervimet</p>
+  <p-button label="Rezervim i ri" icon="pi pi-plus" routerLink="/booking/new" />
 </div>
 
-<div class="placeholder">
-  <i class="pi pi-id-card"></i>
-  <p>Kjo faqe është ende bosh.</p>
-</div>
+@if (booking().length === 0) {
+  <div class="placaholder">
+    <i class="pi pi-id-card"></i>
+    <p>Nuk ka ende rezervime.</p>
+  </div>
+} @else {
+  <p-table [value]="$any(booking())">
+    <ng-template #header>
+      <tr><th>#</th><th>Data</th><th>Ora</th><th>Statusi</th><th></th></tr>
+    </ng-template>
+    <ng-template #body let-b>
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.start | date: 'dd/MM/yyyy'}}</td>
+        <td>{{ b.start | date: 'HH:mm'}}</td>
+        <td>{{ b.status }}</td>
+        <td><p-button icon="pi pi-eye" [text]="true" [routerLink]="['/booking', b.id]" /></td>
+      </tr>
+    </ng-template>
+  </p-table>
+}
+

@@ -1,1 +1,8 @@
-/* stilet e detajeve te rezervimeve*/
+.detail-card {
+    max-width: 640px;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--card-bolder, #d9dee8);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}

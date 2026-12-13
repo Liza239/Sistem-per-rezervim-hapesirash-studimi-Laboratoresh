@@ -1,3 +1,17 @@
 <div class="page-header">
   <h1>Detajet e rezervimit</h1>
 </div>
+
+@if (booking) {
+  <div class="detail-card">
+    <p><strong>Numri:</strong>{{ booking.id }}</p>
+    <p><strong>Data:</strong>{{ booking.start | date: 'dd/MM/yyyy'}}</p>
+    <p><strong>Ora:</strong>{{ booking.start | date: 'HH:mm'}}</p>
+    <p><strong>Statusi:</strong>{{ booking.status }}</p>
+  </div>
+}@else {
+  <p>Rezervimi nuk u gjet.</p>
+}
+
+<p-button label="Kthehu" icon="pi pi-arrow-left" severity="secondary"
+          [outlined]="true" routerLink="/booking" />
