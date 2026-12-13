@@ -1,0 +1,8 @@
+<form class="card auth" [formGroup]="form" (ngSubmit)="submit()">
+    <h2>Kycu</h2>
+    <label>Email <input type="email " formControlName="email" /></label>
+    <label>Fjalëkalim <input type="password" formControlName="password" /></label>
+    <button type="submit" [disabled]="form.invalid">Kycu</button>
+    <p>{{ message() }}</p>
+    <a routerLink="/auth/register">S'ke llogari? Regjistrohu</a>
+</form>

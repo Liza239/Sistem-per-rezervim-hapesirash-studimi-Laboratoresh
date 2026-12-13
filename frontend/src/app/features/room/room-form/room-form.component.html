@@ -1,4 +1,47 @@
 <div class="page-header">
     <h1>Shto Hapsirat</h1>
-    <p>Forma për t'u implementuar</p>
+    <p>Plotësoni të dhënat e hapësirë së re.</p>
 </div>
+
+<form class="romm-form" [formGroup]="form" (ngSubmit)="ruaj()">
+    <mat-form-field appearance="outline">
+        <mat-label>Emri</mat-label>
+        <input matInput formControlName="emri" />
+        @if (form.controls.emri.invalid) {
+            <mat-error>Shkruani emrin (së paku 3 shkronja).</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Lloji</mat-label>
+        <mat-select formControlName="lloji">
+        @for (lloji of llojet; track lloji.key) {
+            <mat-option [value]="lloji.key">{{ lloji.label }}</mat-option>
+        }
+        </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Kapaciteti</mat-label>
+        <input matInput type="number" min="1" max="200" formControlName="kapaciteti" />
+        @if (form.controls.kapaciteti.invalid) {
+            <mat-error>Kapaciteti duhet të ketë nga 1 deri në 200.</mat-error>
+        }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Pajisjet</mat-label>
+        <input matInput formControlName="pajisjet" placeholder="Projetktor, Wi-Fi, Tablet" />
+        <mat-hint>Ndajeni me presje</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+        <mat-label>Përshkrimi</mat-label>
+        <textarea matInput rows="3" formControlName="pershkrimi"></textarea>
+    </mat-form-field>
+
+    <div class="actions">
+        <a mat-button routerLink="/room">Anulo</a>
+        <button mat-flat-button type="button">Ruaj</button>
+    </div>
+</form>

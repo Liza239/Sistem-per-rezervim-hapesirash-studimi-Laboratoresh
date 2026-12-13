@@ -5,6 +5,7 @@ import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
 import { ButtonModule} from 'primeng/button';
 import { Clock } from '@primeicons/angular/clock';
+import { BookingService } from '../../../core/services/booking.services';
 
 @Component({
   selector: 'app-booking-form',
@@ -29,8 +30,10 @@ export class BookingFormComponent {
     const start = new Date(this.bookingDate);
     start.setHours(this.bookingTime.getHours(), this.bookingTime.getMinutes(), 0, 0);
 
-    console.log('Rezervimi:', start.toISOString());
-    // TODO: thirr BookingService.create({...}) kur ta krijosh
-    this.router.navigate(['/booking']);
+   this.bookingService.create(start);
   }
+
+  private bookingService = inject(BookingService);
+
+  
 }

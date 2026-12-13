@@ -1,0 +1,19 @@
+import { Routes } from '@angular/router';
+
+export const ADMIN_ROUTES: Routes = [
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./admin-dashboard/admin-dashboard.component').then((m) => m.DashboardComponent),
+  },
+  {
+    path: 'booking', 
+    loadComponent: () =>
+      import('./admin-booking/admin-booking.component').then((m) => m.AdminBookingComponent),
+  },
+  {
+    path: 'rooms',
+    loadComponent: () =>
+      import('./admin-room/admin-room.component').then((m) => m.AdminRoomsComponent),
+  }
+];

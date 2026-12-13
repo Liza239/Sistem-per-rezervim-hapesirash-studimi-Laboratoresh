@@ -2,8 +2,8 @@ import { Component, signal } from "@angular/core";
 
 @Component ({
     selector: 'app-hello-team',
-    templateUrl: './hello-team.html',
-    styleUrl: './hello-team.scss'
+    templateUrl: './hello-team.component.html',
+    styleUrl: './hello-team.component.scss'
 })
 
 export class HelloTeam {
@@ -12,6 +12,8 @@ export class HelloTeam {
         emri: 'Deliza', roli: 'Menaxher'
     }];
     ndryshoEmrin() {
-        this.emriEkipit.set('Ekipi Alfa')
+        this.emriEkipit.update(emri =>
+            emri === 'Ekipi Alfa' ? 'Ekipi Beta' : 'Ekipi Alfa'
+        )
     }
 };

@@ -1,0 +1,6 @@
+<h1>Paneli i kontrollit</h1>
+<div class="grid">
+  @for (s of stats; track s.title) {
+    <div class="card">{{ s.title }}<h2>{{ s.value }}</h2></div>
+  }
+</div>
