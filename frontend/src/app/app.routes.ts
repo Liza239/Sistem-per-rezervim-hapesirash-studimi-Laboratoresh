@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guards';
+import { adminGuard } from './core/guards/admin.guards';
 
 /**
  * Routes kryesore.
@@ -10,6 +12,7 @@ export const routes: Routes = [
   // admin me layout të vet, veç nga ai publik
   {
     path: 'admin',
+    canActivate: [authGuard, adminGuard],
     loadComponent: () =>
       import('./layout/admin-layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     loadChildren: () =>
@@ -25,6 +28,7 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/home/home.component').then((m) => m.HomeComponent),
       },
+      { path: 'home', redirectTo: '', pathMatch: 'full'},
       {
         path: 'room',
         loadChildren: () =>
@@ -39,6 +43,7 @@ export const routes: Routes = [
       },
       {
         path: 'user',
+        canActivate: [authGuard, adminGuard],
         loadChildren: () =>
           import('./features/user/user.routes').then(
             (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],

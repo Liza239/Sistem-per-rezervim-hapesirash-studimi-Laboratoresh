@@ -1,12 +1,29 @@
+import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/db.config.js';
-import { User } from './user.model.js';
-import { Room } from './room.model.js';
-import { Booking } from './booking.model.js';
 
-Room.hasMany(Booking, { foreignKey: { name: 'hapesiraId', allowNull: false }, onDelete: 'CASCADE' });
-Booking.belongsTo(Room, { foreignKey: 'hapesiraId' });
-
-User.hasMany(Booking, { foreignKey: { name: 'userId', allowNull: false }, onDelete: 'CASCADE' });
-Booking.belongsTo(User, { foreignKey: 'userId' });
-
-export { sequelize, User, Room, Booking };
+export const Booking = sequelize.define("Booking", {
+    data: {
+        type: DataTypes.DATEONLY,
+        allowNull: false
+    },
+    oraFillimit: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    oraMbarimit: {
+        type: DataTypes.STRING,
+        allowNull: false
+    },
+    fillimi: {
+        type: DataTypes.DATE
+    },
+    fundi: {
+        type: DataTypes.DATE
+    },
+    statusi: {
+        type: DataTypes.STRING,
+        defaultValue: "aktiv"
+    }
+}, {
+    tableName: "bookings"
+});

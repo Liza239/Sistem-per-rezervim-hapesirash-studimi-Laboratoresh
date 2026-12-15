@@ -4,25 +4,39 @@
   <p-button label="Rezervim i ri" icon="pi pi-plus" routerLink="/booking/new" />
 </div>
 
-@if (booking().length === 0) {
-  <div class="placaholder">
-    <i class="pi pi-id-card"></i>
-    <p>Nuk ka ende rezervime.</p>
-  </div>
-} @else {
-  <p-table [value]="$any(booking())">
-    <ng-template #header>
-      <tr><th>#</th><th>Data</th><th>Ora</th><th>Statusi</th><th></th></tr>
-    </ng-template>
-    <ng-template #body let-b>
-      <tr>
-        <td>{{ b.id }}</td>
-        <td>{{ b.start | date: 'dd/MM/yyyy'}}</td>
-        <td>{{ b.start | date: 'HH:mm'}}</td>
-        <td>{{ b.status }}</td>
-        <td><p-button icon="pi pi-eye" [text]="true" [routerLink]="['/booking', b.id]" /></td>
-      </tr>
-    </ng-template>
-  </p-table>
-}
+@if (booking$ | async; as bookings) {
+  @if (bookings.length === 0) {
+    <div class="placaholder">
+      <i class="pi pi-id-card"></i>
+      <p>Nuk ka ende rezervime.</p>
+    </div>
+  } @else {
+    <p-table [value]="bookings">
+      <ng-template #header>
+        <tr>
+          <th>#</th>
+          <th>Data</th>
+          <th>Ora</th>
+          <th>Statusi</th>
+          <th></th>
+        </tr>
+      </ng-template>
 
+      <ng-template #body let-b>
+        <tr>
+          <td>{{ b.id }}</td>
+          <td>{{ b.fillimi | date: 'dd/MM/yyyy' }}</td>
+          <td>{{ b.fillimi | date: 'HH:mm' }}</td>
+          <td>{{ b.statusi }}</td>
+          <td>
+            <p-button
+              icon="pi pi-eye"
+              [text]="true"
+              [routerLink]="['/booking', b.id]"
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  }
+}

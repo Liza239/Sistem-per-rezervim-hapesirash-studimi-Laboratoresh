@@ -1,7 +1,16 @@
 <form class="card auth" [formGroup]="form" (ngSubmit)="submit()">
     <h2>Kycu</h2>
-    <label>Email <input type="email " formControlName="email" /></label>
-    <label>Fjalëkalim <input type="password" formControlName="password" /></label>
+
+    <p-floatlabel>
+        <input id="email" type="email" pInputText formControlName="email" />
+        <label for="email">Email</label>
+    </p-floatlabel>
+
+    <p-floatlabel>
+        <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+        <label for="password">Fjalëkalimi</label>
+    </p-floatlabel>
+
     <button type="submit" [disabled]="form.invalid">Kycu</button>
     <p>{{ message() }}</p>
     <a routerLink="/auth/register">S'ke llogari? Regjistrohu</a>

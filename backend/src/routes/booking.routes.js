@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as c from '../controllers/booking.controller.js';
+import * as c from '../controller/booking.controller.js';
 import { validoId } from '../middleware/gabimet.js';
 
 const router = Router();

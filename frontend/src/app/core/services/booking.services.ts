@@ -1,19 +1,28 @@
-import { Injectable, signal } from '@angular/core';
-import { Booking } from '../model/booking.model';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Booking, CreateBookingDto } from '../model/booking.model';
 
-@Injectable({ providedIn: 'root'})
+@Injectable({ 
+    providedIn: 'root'
+})
 export class BookingService {
-    private items = signal<Booking[]>([]);
-    readonly booking = this.items.asReadonly();
+    private http = inject(HttpClient);
+    private apiUrl = 'http://localhost:3000/api/v1/booking';
 
-    create(start: Date): void {
-        this.items.update(list => [
-            ...list,
-            { id: list.length + 1, start: start.toISOString(), status: 'Ne pritje'},
-        ]);
+    getAll(): Observable<Booking[]> {
+        return this.http.get<Booking[]>(this.apiUrl);
     }
 
-    getById(id: number): Booking | undefined {
-        return this.items().find(b => b.id === id);
+    getById(id: number): Observable<Booking> {
+        return this.http.get<Booking>(`${this.apiUrl}/${id}`);
+    }
+
+    create(data: CreateBookingDto): Observable<Booking> {
+        return this.http.post<Booking>(this.apiUrl, data);
+    }
+
+    remove(id: number): Observable<void> {
+        return this.http.delete<void>(`${this.apiUrl}/${id}`);
     }
 }

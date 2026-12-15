@@ -2,7 +2,6 @@ import { Component, Input, OnInit, Inject, inject } from '@angular/core';
 import {RouterLink} from '@angular/router';
 import { CardModule } from 'primeng/card';
 import { ButtonModule } from 'primeng/button';
-
 import { UserService } from '../../../core/services/user.services';
 import { Observable } from 'rxjs';
 

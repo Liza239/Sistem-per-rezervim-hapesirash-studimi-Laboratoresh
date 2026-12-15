@@ -1,39 +1,120 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink} from '@angular/router';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
 import { ButtonModule} from 'primeng/button';
 import { Clock } from '@primeicons/angular/clock';
+import { InputMaskModule } from 'primeng/inputmask';
+
 import { BookingService } from '../../../core/services/booking.services';
+import { RoomService } from '../../../core/services/room.services';
+import { AuthService } from '../../../core/services/auth.services';
+
+import { Room } from '../../../core/model/room.model';
+import { CreateBookingDto } from '../../../core/model/booking.model';
 
 @Component({
   selector: 'app-booking-form',
   standalone: true,
-  imports: [FormsModule, RouterLink, DatePickerModule, FluidModule, ButtonModule],
+  imports: [FormsModule, DatePickerModule, FluidModule, ButtonModule, InputMaskModule],
   templateUrl: './booking-form.component.html',
   styleUrl: './booking-form.component.scss',
 })
 export class BookingFormComponent {
   private router = inject(Router);
+  private bookingService = inject(BookingService);
+  private roomService = inject(RoomService);
+  private authService = inject(AuthService);
 
-  bookingDate: Date | null = null;
-  bookingTime: Date | null = null;
-  minDate = new Date();
+  rooms: Room[] = [];
+
+  roomId: number | null = null;
+  date: Date | undefined;
+  ngaOra: Date | undefined;
+  deriOra: Date | undefined;
+
+  sot = new Date();
+  loading = false;
+  errorMessage = '';
+  
+
+  ngOnInit(): void {
+    this.roomService.getAll().subscribe({
+      next: (rooms) => {
+        this.rooms = rooms;
+      },
+      error: () => {
+        this.errorMessage = 'Nuk u arritën të merren hapësirat.';
+      }
+    });
+  }
 
   onSubmit(): void {
-    if (!this.bookingDate || !this.bookingTime) {
+    this.errorMessage = '';
+
+    if (!this.roomId || !this.date || !this.ngaOra || !this.deriOra) {
+      this.errorMessage = 'Plotëso të gjitha fushat.';
       return;
     }
 
-    // Bashko datën dhe orën në një objekt Date
-    const start = new Date(this.bookingDate);
-    start.setHours(this.bookingTime.getHours(), this.bookingTime.getMinutes(), 0, 0);
+    const userId = this.authService.getUserId();
 
-   this.bookingService.create(start);
+    if (!userId) {
+      this.errorMessage = 'Duhet të kycesh për të bërë rezervim.';
+      return;
+    }
+
+    const start = new Date(this.date);
+    start.setHours(
+      this.ngaOra.getHours(),
+      this.ngaOra.getMinutes(),
+      0,
+      0
+    );
+
+    const end = new Date(this.date);
+    end.setHours(
+      this.deriOra.getHours(),
+      this.deriOra.getMinutes(),
+      0,
+      0
+    );
+
+    if (start < this.sot) {
+      this.errorMessage = 'Nuk mund të rezervos në të kaluarën';
+      return;
+    }
+
+    if (end <= start) {
+      this.errorMessage = 'Ora e mbarimit duhet të jetë pas orës së fillimit.';
+      return;
+    }
+
+    const bookingData: CreateBookingDto = {
+      hapesiraId: this.roomId,
+      userId: userId,
+      fillimi: start.toISOString(),
+      fundi: end.toISOString(),
+      statusi: ''
+    };
+
+    this.loading = true;
+
+    this.bookingService.create(bookingData).subscribe({
+      next: () => {
+        this.loading = false;
+        alert("Rezervimi u krijua me sukses.");
+        this.router.navigate(['/booking']);
+      },
+      error: (error) => {
+        this.loading = false;
+
+        this.errorMessage =
+          error.error?.error?.message ||
+          error.error?.message ||
+          'Ndodhi nje gabim gjatë krijimit të rezervimit.';
+      }
+    });
   }
-
-  private bookingService = inject(BookingService);
-
-  
 }

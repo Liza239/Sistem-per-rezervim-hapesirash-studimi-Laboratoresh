@@ -23,8 +23,14 @@
   color: #1f2937;
 }
 
-:host ::ng-deep .p-menubar {
-  border: none;
-  background: transparent;
-  padding: 0;
+:host {
+  display: block;
+  box-sizing: border-box;
+  min-width: 100vh;
+  align-self: stretch;
+  width: 200px;
+  flex-shrink: 0;
+  background: #2e1065;
+  color: #fff;
+  padding: 16px 10px;
 }

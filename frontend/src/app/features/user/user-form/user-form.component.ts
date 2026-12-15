@@ -45,11 +45,16 @@ export class UserFormComponent {
     adresa: ['', Validators.required]
   });
 
-  ruaj(){
-
+  ruaj(): void {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+    console.log(this.form.getRawValue);
   }
 
-  invalid(emri:string = ''){
-    return ''
+  invalid(fusha: FieldName): boolean{
+    const control = this.form.controls[fusha];
+    return control.invalid && control.touched;
   }
 }
