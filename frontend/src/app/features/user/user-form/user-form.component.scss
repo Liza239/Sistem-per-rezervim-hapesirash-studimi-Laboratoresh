@@ -6,6 +6,33 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.fusha {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 label {
     font-weight: 600;
+}
+
+input {
+    width: 100%;
+}
+
+small.p-error {
+    color: #dc2626;
+}
+
+.butonat {
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-top: .5rem;
 }

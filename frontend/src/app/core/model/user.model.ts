@@ -4,7 +4,7 @@ export interface user {
   mbiemri: string;
   email: string;
   roli: string;
-  numriitelefoni: Int16Array;
+  numriitelefonit: Int16Array;
   adersa: string;
 }
 

@@ -1,41 +1,87 @@
 <div class="page-header">
   <h1>Rezervim i ri</h1>
-  <p>Zgjidhni datën dhe orën e rezervimit</p>
+  <p>Zgjidhni hapësirën, datën dhe orën e rezervimit</p>
 </div>
 
 <div class="form-card">
   <form (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
-    <p-fluid class="flex flex-wrap gap-4">
+
+    <p-fluid class="flex flex-column gap-4">
+
       <div class="flex-auto">
-        <label for="bookingDate" class="field-label">Data e rezervimit</label>
+        <label for="room">Hapësira</label>
+
+        <select
+          id="room"
+          name="room"
+          [(ngModel)]="roomId"
+          required
+          class="w-full"
+        >
+          <option [ngValue]="null">Zgjidh hapësirën</option>
+
+          @for (room of rooms; track room.id) {
+            <option [ngValue]="room.id">
+              {{ room.emri }} - {{ room.lloji }}
+              (Kapaciteti: {{ room.kapaciteti }})
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="flex-auto">
+        <label for="data">Data</label>
+
         <p-datepicker
-          [(ngModel)]="bookingDate"
-          name="bookingDate"
+          inputId="data"
+          name="data"
+          [(ngModel)]="date"
+          [minDate]="sot"
           dateFormat="dd/mm/yy"
-          [minDate]="minDate"
+          placeholder="dd/mm/yyyy"
           [showIcon]="true"
-          iconDisplay="input"
-          inputId="bookingDate"
         />
       </div>
 
       <div class="flex-auto">
-        <label for="bookingTime" class="field-label">Ora e rezervimit</label>
+        <label for="ngaOra">Nga ora</label>
+
         <p-datepicker
-          [(ngModel)]="bookingTime"
-          name="bookingTime"
+          inputId="ngaOra"
+          name="ngaOra"
+          [(ngModel)]="ngaOra"
           [timeOnly]="true"
-          [showIcon]="true"
-          iconDisplay="input"
-          inputId="bookingTime"
+          hourFormat="24"
+          placeholder="Zgjidh orën e fillimit"
         />
       </div>
+
+      <div class="flex-auto">
+        <label for="deriOra">Deri në orën</label>
+
+        <p-datepicker
+          inputId="deriOra"
+          name="deriOra"
+          [(ngModel)]="deriOra"
+          [timeOnly]="true"
+          hourFormat="24"
+          placeholder="Zgjidh orën e përfundimit"
+        />
+      </div>
+
     </p-fluid>
 
-    <div class="flex gap-2 justify-content-end">
-      <p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/booking" />
-      <p-button type="submit" label="Ruaj rezervimin" icon="pi pi-check"
-                [disabled]="!bookingDate || !bookingTime" />
-    </div>
+    @if (errorMessage) {
+      <p class="text-red-500">{{ errorMessage }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="loading"
+      class="p-button p-component"
+    >
+      {{ loading ? 'Duke rezervuar...' : 'Krijo rezervimin' }}
+    </button>
+
   </form>
 </div>

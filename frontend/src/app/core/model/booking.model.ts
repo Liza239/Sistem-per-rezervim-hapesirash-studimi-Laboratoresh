@@ -1,5 +1,10 @@
 export interface Booking {
     id: number;
-    start: string; //ISO
-    status: 'Ne pritje' | 'Aprovuar' |'Refuzuar';
+    hapesiraId: number;
+    userId: number;
+    fillimi: string; 
+    fundi: string;
+    statusi: string;
 }
+
+export type CreateBookingDto = Omit<Booking, 'id' | 'status'>;

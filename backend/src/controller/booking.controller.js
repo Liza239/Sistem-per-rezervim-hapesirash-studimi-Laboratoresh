@@ -1,4 +1,4 @@
-import * as service from '../services/booking.service.js';
+import * as service from '../service/booking.service.js';
 
 export async function getAll(req, res) {
   res.json(await service.findAll());

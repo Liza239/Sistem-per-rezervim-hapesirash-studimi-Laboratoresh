@@ -1,4 +1,4 @@
-import * as service from '../services/room.service.js';
+import * as service from '../service/room.service.js';
 
 const nukUGjet = (res) =>
   res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Hapësira nuk u gjet' } });
