@@ -7,7 +7,7 @@
     </p-floatlabel>
 
     <p-floatlabel>
-        <input id="mbiemri" formControlName="mbiemri" />
+        <input id="mbiemri" pInputMask formControlName="mbiemri" />
         <label for="mbiemri">Mbiemri</label>
     </p-floatlabel>
 
@@ -26,7 +26,7 @@
         <label for="password">Fjalëkalimi (minimumi 8 karaktere)</label>
     </p-floatlabel>
 
-    <button type="submit" [disabled]="form.invalid">Regjistrohu</button>
+    <button type="submit" [disabled]="form.invalid || loading()">Regjistrohu</button>
     <p>{{ message() }}</p>
     <a routerLink="/auth/login">Ke llogari? Kycu</a>
 </form>

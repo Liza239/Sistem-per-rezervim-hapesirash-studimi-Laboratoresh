@@ -15,6 +15,9 @@ export async function update(id, data) {
   return room ? room.update(data) : null;
 }
 
+// blloko zhblloko (kerkon kolonen statusi te modeli room)
+export const setStatus = (id, statusi) => update(id, { statusi });
+
 export async function remove(id) {
   return (await Room.destroy({ where: { id } })) > 0;
 }

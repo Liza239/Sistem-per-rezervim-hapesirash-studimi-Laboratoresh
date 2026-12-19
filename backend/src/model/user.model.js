@@ -19,17 +19,24 @@ export const User = sequelize.define('User', {
         validate: { isEmail: true }
     },
     password: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
     },
     roli: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: 'user',
+        validate: { isIn: [['admin', 'user']] },
     },
     numriitelefoni: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
     },
     adresa: {
-        type: DataTypes.STRING
+        type: DataTypes.STRING,
     }
 }, {
-    tableName: 'users'
+    tableName: 'users',
+    // hashi i fjalekalimi nuk kthehet asnjehere ngq queryt normale
+    defaultScope: { attributes: { exclude: ['password'] } },
+    //perdoret vetem te loginUser.scope('withpassword)
+    scopes: { withPassword: { attributes: { include: ['password'] } } },
 });

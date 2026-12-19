@@ -5,6 +5,11 @@ import { sequelize } from './src/config/db.config.js';
 
 const PORT = process.env.PORT || 3000;
 
+if (!process.env.JWT_SECRET) {
+    console.error('JWT_SECRET mungon ne .env');
+    process.exit(1);
+}
+
 try {
     await sequelize.authenticate();
     console.log('Lidhja me databazën u realizua me sukses.');

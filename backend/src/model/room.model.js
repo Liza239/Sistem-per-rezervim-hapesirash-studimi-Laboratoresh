@@ -10,7 +10,7 @@ export const Room = sequelize.define("Room", {
     lloji: {
         type: DataTypes.STRING,
         allowNull: false,
-        validate: { notEmpty: true }
+        validate: { isIn: [['individuale', 'grup', 'salle']] }
     },
     kapaciteti: {
         type: DataTypes.INTEGER,
@@ -23,6 +23,13 @@ export const Room = sequelize.define("Room", {
     pajisjet: {
         type: DataTypes.ARRAY(DataTypes.STRING),
         defaultValue: []
+    },
+    // lire || bllokuar
+    statusi: {
+        type: DataTypes.STRING,
+        allowNull: false,
+        defaultValue: 'lire',
+        validate: { isIn: [['lire', 'bllokuar']]},
     }
 }, {
     tableName: "rooms"
