@@ -1,9 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import userRouter from './routes/user.routes.js';
-import roomRouter from './routes/room.routes.js';
-import bookingRouter from './routes/booking.routes.js';
-import authRoutes from './routes/auth.routes.js';
+import routes from './routes/index.routes.js';
 import { logger } from './middleware/logger.js';
 import { nukUGjet, trajtoGabimet } from './middleware/gabimet.js';
 
@@ -17,10 +14,7 @@ app.get('/api/v1/health', (req, res) => {
     res.json({ status: 'ok'});
 });
    
-app.use("/api/v1/auth", authRoutes);
-app.use('/api/v1/user', userRouter);
-app.use('/api/v1/room', roomRouter);
-app.use('/api/v1/booking', bookingRouter);
+app.use("/api/v1", routes);
 
 // Middleware për trajtimin e gabimeve
 app.use(nukUGjet);

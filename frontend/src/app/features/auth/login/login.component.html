@@ -11,7 +11,7 @@
         <label for="password">Fjalëkalimi</label>
     </p-floatlabel>
 
-    <button type="submit" [disabled]="form.invalid">Kycu</button>
+    <button type="submit" [disabled]="form.invalid || loading()">Kycu</button>
     <p>{{ message() }}</p>
     <a routerLink="/auth/register">S'ke llogari? Regjistrohu</a>
 </form>

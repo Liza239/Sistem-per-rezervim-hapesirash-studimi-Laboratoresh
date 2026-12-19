@@ -10,17 +10,17 @@ import { RouterLink } from '@angular/router';
 })
 export class HomeComponent {
 [x: string]: any;
-  emri ='Arben';
+  emri ='Deliza';
   sot = new Date().toLocaleDateString('de-DE');
   kerko = signal('');
 
   kartelat = [
-    { ikona: 'pi-users', titulli: 'Menaxhimi i Perdoruesve', pershkrimi: '142 studente dhe staf aktiv',
-      info: '3 re regjistuar sot', butoni: 'Shiko perdoruesit', link: '/user' },
-    { ikona: 'pi-desktop', titulli: 'Hapësirat e Studimit', pershkrimi: '12 hapësira (9 të lira, 3 të zëna)',
+    { ikona: 'pi-users', titulli: 'Menaxhimi i Perdoruesve', pershkrimi: '0studente dhe staf aktiv',
+      info: '0 të regjistuar sot', butoni: 'Shiko perdoruesit:', link: '/user' },
+    { ikona: 'pi-desktop', titulli: 'Hapësirat e Studimit', pershkrimi: '12 hapësira (12 të lira, 0 të zëna)',
       info: 'Laboratorë, kabinete, salla', butoni: 'Menaxho hapësirat', link: '/room' },
-    { ikona: 'pi-calendar', titulli: 'Rezervimet Aktuale', pershkrimi: '18 rezervime këtë javë',
-      info: '8 rezervime aktive sot', butoni: 'Shiko rezervimet', link: '/booking' },
+    { ikona: 'pi-calendar', titulli: 'Rezervimet Aktuale', pershkrimi: '0 rezervime këtë javë',
+      info: '0 rezervime aktive sot', butoni: 'Shiko rezervimet', link: '/booking' },
   ];
 
   hapesirat = [

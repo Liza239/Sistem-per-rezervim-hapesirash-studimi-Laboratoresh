@@ -2,28 +2,21 @@ import { DataTypes } from 'sequelize';
 import { sequelize } from '../config/db.config.js';
 
 export const Booking = sequelize.define("Booking", {
-    data: {
-        type: DataTypes.DATEONLY,
-        allowNull: false
-    },
-    oraFillimit: {
-        type: DataTypes.STRING,
-        allowNull: false
-    },
-    oraMbarimit: {
-        type: DataTypes.STRING,
-        allowNull: false
-    },
     fillimi: {
-        type: DataTypes.DATE
+        type: DataTypes.DATE,
+        allowNull: false,
     },
     fundi: {
-        type: DataTypes.DATE
+        type: DataTypes.DATE,
+        allowNull: false,
     },
+    //ne priyje -> (admini) aktiv | refuzuar
     statusi: {
-        type: DataTypes.STRING,
-        defaultValue: "aktiv"
-    }
+        type: DataTypes.STRING, 
+        allowNull: false,
+        defaultValue: 'ne_pritje',
+        validate: { isIn: [['ne_pritje', 'aktive', 'refuzuar']] },
+    },
 }, {
     tableName: "bookings"
 });

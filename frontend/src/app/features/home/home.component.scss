@@ -1,15 +1,28 @@
-
 :host { 
   display: block; 
-  padding: 0 24px 24px; 
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 32px; 
   background: #f8f7fc; 
   color: #1f1b2e; 
-  min-height: 100vh; 
-  
+  box-sizing: border-box;
 }
 
 h1, h2, h3, p { 
   margin: 0; 
+}
+
+/* header */
+.top { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  flex-wrap: wrap; 
+  gap: 12px; 
+  padding: 0 0 20px; 
 }
 
 h1 { 
@@ -21,14 +34,6 @@ p {
   font-size: 14px; 
 }
 
-.top { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  flex-wrap: wrap; 
-  gap: 12px; 
-  padding: 16px 0; 
-}
 
 .veprimet { 
   display: flex; 
@@ -42,10 +47,11 @@ input, .data {
   background: #fff; 
   color: inherit; 
   border-radius: 8px; 
-  padding: 8px 12px; 
+  padding: 9px 12px; 
   font-size: 13px; 
 }
 
+/* buttons*/
 .btn { 
   display: inline-flex; 
   justify-content: center; 
@@ -64,6 +70,7 @@ input, .data {
   color: #6a1fd0; 
 }
 
+/*welcome banner*/
 .banner {
    background: linear-gradient(110deg, #4c1590, #7c3aed); 
    border-radius: 12px; 
@@ -79,14 +86,16 @@ input, .data {
   } 
 }
 
+/*dashboard cards*/
 .kartelat { 
   display: grid; 
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+  grid-template-columns: repeat(3, minmax(0, 1fr)); 
   gap: 18px; 
   margin-bottom: 20px; 
 }
 
-.karta { background: #fff; 
+.karta { 
+  background: #fff; 
   border: 1px solid #e9e6f2; 
   border-radius: 12px; 
   padding: 18px; 
@@ -111,10 +120,12 @@ input, .data {
   font-size: 13px; 
 }
 
+/* bottom section*/
 .poshte { 
   display: grid; 
   grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); 
   gap: 18px; 
+  align-items: stretch;
 }
 
 .hapesirat { 
@@ -128,9 +139,10 @@ input, .data {
   border-radius: 8px; 
   padding: 10px; 
   font-size: 14px; 
+  min-width: 0;
 }
 
-.status { 
+.statusi { 
   display: inline-block; 
   margin-top: 8px; 
   font-size: 12px; 
@@ -139,12 +151,13 @@ input, .data {
   background: #dcf5e4; 
   color: #146c37;
   
-  &.zene { 
+  .statusi.zene { 
     background: #ffedd5; 
     color: #9a4a06; 
   } 
 }
 
+/*rezervations*/
 .tabela { 
   overflow-x: auto; 
 }
@@ -161,6 +174,7 @@ th, td {
   border-bottom: 1px solid #eeebf5; 
 }
 
+/*footer*/
 footer { 
   text-align: center; 
   font-size: 13px; 
@@ -168,8 +182,40 @@ footer {
   padding-top: 20px; 
 }
 
-@media (max-width: 800px) { 
+/*responsive design*/
+@media (max-width: 1100px) { 
+  .kartelat{
+    grid-template-columns: repeat(2, minimax(0, 1fr));
+  }
+
   .poshte { 
     grid-template-columns: minmax(0, 1fr); 
   } 
+}
+
+@media (max-width: 650ox) {
+  :host {
+    padding: 16px;
+  }
+
+  .kartelat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .top {
+    align-items: flex-start;
+  }
+
+  .veprimet {
+    width: 100%;
+  }
+
+  .veprimet input {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .banner {
+    padding: 18px;
+  }
 }

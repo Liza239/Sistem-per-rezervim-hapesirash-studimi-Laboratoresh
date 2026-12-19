@@ -4,10 +4,10 @@
     <p>Mirë se vini, {{ emri }}</p>
   </div>
   <div class="veprimet">
-    <input type="search" placeholder="Krko hapsiren..." aria-label="Kerko hapesire" 
+    <input type="search" placeholder="Kërko hapsëirën..." aria-label="Kerko hapesire" 
            [value]="kerko()" (input)="kerko.set($any($event.target).value)" />
     <span class="data"><i  class="pi pi-calendar"></i> {{ sot }}</span>
-    <a class="btn" routerLink="//booking/new"><i class="pi pi-plus"></i> Rezervo hapesiren</a>
+    <a class="btn" routerLink="/booking/new"><i class="pi pi-plus"></i> Rezervo hapesiren</a>
   </div>
 </header>
 

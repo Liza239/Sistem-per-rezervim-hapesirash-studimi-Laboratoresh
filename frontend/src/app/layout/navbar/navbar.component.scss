@@ -1,16 +1,31 @@
+:host {
+  display: block;
+  width: 230px;
+  min-width: 230px;
+  min-height: 100vh;
+  height: auto;
+  flex-shrink: 0;
+  align-items: stretch;
+  background: #321268;
+  color: #ffffff;
+}
+
 .navbar-wrapper {
   width: 100%;
-  border-bottom: 1px solid #d9dee8;
-  background: #fff;
+  min-height: 100vh;
+  height: 100%;
+  background: #321268;
+  border: none;
 }
 
 .navbar-inner {
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-  padding: 0.75rem var(--page-gutter);
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 12px;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: stretch;
   gap: 1.5rem;
 }
 
@@ -19,18 +34,43 @@
   align-items: center;
   gap: 0.5rem;
   text-decoration: none;
+  color: #ffffff;
   font-family: 'Noto Sans', sans-serif;
-  color: #1f2937;
+  padding: 5px 10px;
 }
 
-:host {
-  display: block;
-  box-sizing: border-box;
-  min-width: 100vh;
-  align-self: stretch;
-  width: 200px;
-  flex-shrink: 0;
-  background: #2e1065;
-  color: #fff;
-  padding: 16px 10px;
+/* sidebar menu*/
+
+.navbar-menu {
+  width: 100%;
+  background: transparent;
+  border: none;
+}
+
+:host ::ng-deep .navbar-menu .p-menubar {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+:host ::ng-deep .navbar-menu .p-menubar-root-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  gap: 5px;
+}
+
+:host ::ng-deep .navbar-menu .p-menubar-item-link {
+  color:#ffffff;
+  padding: 12 px 10px;
+}
+
+:host ::ng-deep .navbar-menu .p-menubar-item-content:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+:host ::ng-deep .navbar-menu .p-menubar-submenu-icon {
+  color: #ffffff;
 }
