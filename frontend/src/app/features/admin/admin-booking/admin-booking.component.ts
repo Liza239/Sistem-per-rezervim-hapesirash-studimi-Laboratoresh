@@ -1,5 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { StatusBadgeComponent } from '../../../shared/status-badge/status-badge.component';
+
+export type BookingStatus = 'pending' | 'approved' | 'rejected';
+
+export interface Booking {
+  id: number;
+  user: string;
+  room: string;
+  status: BookingStatus;
+}
 
 @Component({
   selector: 'app-admin-bookings',
@@ -8,20 +17,13 @@ import { StatusBadgeComponent } from '../../../shared/status-badge/status-badge.
   styleUrl: './admin-booking.component.scss',
 })
 export class AdminBookingComponent {
-  bookings = [
+  bookings = signal<Booking[]>([
     { id: 1, user: 'Studenti 1', room: 'Dhoma e grupit A', status: 'pending' },
     { id: 2, user: 'Studenti 2', room: 'Salla e konferencave', status: 'pending' },
-  ];
+  ]);
 
-  decide(booking: { status: string }, status: string) {
-    booking.status = status;
+  decide(id: number, status: Exclude<BookingStatus, 'pending'>) {
+    this.bookings.update((list) => list.map((b) => (b.id === id ? { ...b, status } : b)));
   }
 }
 
-
-export class AdminRoomComponent {
-  rooms = [
-    { id: 1, name: 'Kabina e Fizikës', capacity: 30, blocked: false },
-    { id: 2, name: 'Laboratori i Informatikës 1', capacity: 25, blocked: true },
-  ];
-}

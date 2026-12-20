@@ -1,32 +1,67 @@
-<form class="card auth" [formGroup]="form" (ngSubmit)="submit()">
+<form class="card auth" [formGroup]="form" (ngSubmit)="submit()", noValidate>
     <h2>Regjistrohu</h2>
     
-    <p-floatlabel>
-        <input id="emri" pInputText formControlName="emri" />
-        <label for="emri">Emri</label>
-    </p-floatlabel>
+    <div class="field">
+        <p-floatlabel>
+            <input id="emri" pInputText formControlName="emri" autocomplete="given-name" />
+            <label for="emri">Emri</label>
+        </p-floatlabel>
+        @if (form.controls.email.touched && form.controls.emri.invalid) {
+            <small class="error"> Emri eshte i detyueshem.</small>
+        }
+    </div>
 
+   <div class="field">
     <p-floatlabel>
-        <input id="mbiemri" pInputMask formControlName="mbiemri" />
+        <input id="mbiemri" pInputMask formControlName="mbiemri" autocomplete="family-name" />
         <label for="mbiemri">Mbiemri</label>
     </p-floatlabel>
+    @if (form.controls.mbiemri.touched && form.controls.mbiemri.invalid) {
+        <small class="error"> Mbiemri eshte i detyrueshem</small>
+    }
+   </div>
 
+   <div class="field">
     <p-floatlabel>
-        <input id="telefoni" type="tel" pInputText formControlName="telefoni" />
+        <input id="telefoni" type="tel" pInputText formControlName="telefoni" autocomplete="tel" />
         <label for="telefoni">Numri i telefonit</label>
     </p-floatlabel>
+    @if (form.controls.telefoni.touched && form.controls.telefoni.invalid) {
+        <small class="error">Shkruaj një numër telefoni të vlefshëm (8-15 shifra).</small>
+    }
+   </div>
 
-    <p-floatlabel>
-        <input id="email" type="email" pInputText formControlName="email" />
-        <label for="email">Email</label>
-    </p-floatlabel>
-    
-    <p-floatlabel>
-        <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
-        <label for="password">Fjalëkalimi (minimumi 8 karaktere)</label>
-    </p-floatlabel>
+    <div class="field">
+        <p-floatlabel>
+            <input id="email" type="email" pInputText formControlName="email"  autocomplete="email"/>
+            <label for="email">Email</label>
+        </p-floatlabel>
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small class="error">Shkruaj nje email te vlefshme.</small>
+        }
+    </div>
 
-    <button type="submit" [disabled]="form.invalid || loading()">Regjistrohu</button>
-    <p>{{ message() }}</p>
+    <div class="field">
+        <p-floatlabel>
+            <p-password 
+              inputId="password"
+              formControlName="password"
+              [feedback]="false"
+              [toggleMask]="true"
+              [fluid]="true"
+              autocomplete="new-password"
+              />
+        </p-floatlabel>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+            <small class="error">Fjalekalimi duhet te jete te pakten 8 karaktere.</small>
+        }
+    </div>
+
+    <button type="submit" [disabled]="loading()">
+       {{ loading() ? 'Duke u regjisrtuar...' : 'Regjistrohu'}} 
+    </button>
+    @if (message()) {
+        <p class="error" role="alert">{{ message() }}</p>
+    }
     <a routerLink="/auth/login">Ke llogari? Kycu</a>
 </form>

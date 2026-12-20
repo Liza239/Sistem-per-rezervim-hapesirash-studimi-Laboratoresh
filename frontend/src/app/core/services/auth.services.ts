@@ -1,10 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 export interface AuthUser {
   id: number;
   emri: string;
+  mbiemri?: string;
+  email?: string;
   roli: string;
 }
 
@@ -13,22 +16,13 @@ export interface LoginResponse {
   user: AuthUser;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class AuthService {
-  isLoggedIn() {
-    throw new Error('Method not implemented.');
-  }
   private http = inject(HttpClient);
-
-  private apiUrl = 'http://localhost:3000/api/v1/auth';
+  private apiUrl = '${environment.apiUrl}/auth';
 
   login(email: string, password: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(
-      `${this.apiUrl}/login`,
-      { email, password }
-    ).pipe(
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`,{ email, password }).pipe(
       tap(response => {
         localStorage.setItem('token', response.token);
         localStorage.setItem('user', JSON.stringify(response.user));
@@ -39,13 +33,21 @@ export class AuthService {
   register(data: {
     emri: string;
     mbiemri: string;
-    telefoni?: string;
     email: string;
     password: string;
   }): Observable<{ message: string }> {
-    return this.http.post<{ message: string }>(
-      `${this.apiUrl}/register`,
-      data
+    return this.http.post<{ message: string }>(`${this.apiUrl}/register`,data );
+  }
+
+  /** perdoruesi i kycur sipas serverit */
+  me(): Observable<AuthUser> {
+    return this.http.get<AuthUser>(`${this.apiUrl}/me`);
+  }
+
+  /** Ndrysho profilin tim (emri, mbiemri, telefoni, adresa) */
+  updateMe(data: Partial<Pick<AuthUser, 'emri' | 'mbiemri'>> & { numriitelefoni?: string; adresa?: string }) {
+    return this.http.patch<AuthUser>(`${this.apiUrl}/me`, data).pipe(
+      tap((user) => localStorage.setItem('user', JSON.stringify(user)))
     );
   }
 

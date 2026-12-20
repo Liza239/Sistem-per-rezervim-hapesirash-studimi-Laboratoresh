@@ -4,7 +4,6 @@ import { Router, RouterLink} from '@angular/router';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
 import { ButtonModule} from 'primeng/button';
-import { Clock } from '@primeicons/angular/clock';
 import { InputMaskModule } from 'primeng/inputmask';
 
 import { BookingService } from '../../../core/services/booking.services';
@@ -42,11 +41,12 @@ export class BookingFormComponent {
   ngOnInit(): void {
     this.roomService.getAll().subscribe({
       next: (rooms) => {
-        this.rooms = rooms;
+        //hapesirat e bllokuara nuk mund te rezervohen
+        this.rooms = rooms.filter((r) => r.statusi !== 'bllokuar');
       },
       error: () => {
         this.errorMessage = 'Nuk u arritën të merren hapësirat.';
-      }
+      },
     });
   }
 
@@ -66,20 +66,10 @@ export class BookingFormComponent {
     }
 
     const start = new Date(this.date);
-    start.setHours(
-      this.ngaOra.getHours(),
-      this.ngaOra.getMinutes(),
-      0,
-      0
-    );
+    start.setHours(this.ngaOra.getHours(),this.ngaOra.getMinutes(), 0, 0);
 
     const end = new Date(this.date);
-    end.setHours(
-      this.deriOra.getHours(),
-      this.deriOra.getMinutes(),
-      0,
-      0
-    );
+    end.setHours( this.deriOra.getHours(),this.deriOra.getMinutes(), 0, 0);
 
     if (start < this.sot) {
       this.errorMessage = 'Nuk mund të rezervos në të kaluarën';
@@ -91,12 +81,11 @@ export class BookingFormComponent {
       return;
     }
 
+    //userId dhe statusi nuk vendosen: backendi i vendos vet
     const bookingData: CreateBookingDto = {
       hapesiraId: this.roomId,
-      userId: userId,
       fillimi: start.toISOString(),
       fundi: end.toISOString(),
-      statusi: ''
     };
 
     this.loading = true;

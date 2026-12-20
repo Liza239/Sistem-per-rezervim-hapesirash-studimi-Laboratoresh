@@ -6,7 +6,7 @@ import { nukUGjet, trajtoGabimet } from './middleware/gabimet.js';
 
 const app = express();
 
-app.use(cors({ origin: ["http://localhost:3000", "http://localhost:4200"] }));
+app.use(cors({ origin: process.env.CORS_ORIGIN?.split(',') ?? ['http://localhost:4200']}));
 app.use(express.json());
 app.use(logger);
 

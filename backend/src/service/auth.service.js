@@ -1,27 +1,34 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { User } from '../model/index.model.js';
+import { users, idERe, pastro } from '../data/store.js';
 
-//login mock vetem me emain token i rreme (pa fjalekalim dhe pa JWT real)
+const nenshkruaj = (user) =>
+  jwt.sign({ id: user.id, roli: user.roli }, process.env.JWT_SECRET, { expiresIn: '8h' });
 
-const nenshruaj = (user) => jwt.sign({ id: user.id, roli: user.roli }, process.env.JWT_SECRET, { expiresIn: '8h'});
+export const findByEmail = async (email) =>
+  users.find((u) => u.email === email) ?? null;
 
-export const findByEmail = (email) => User.findOne({ where: { email } });
-
-export async function register({ emri, mbiemri, email, password }) {
-    const hash = await bcrypt.hash(password, 10);
-    //roli eshte gjithmone user - admini krijohet nga seed ose nga nje admin tjeter
-    const user = await User.create({ emri, mbiemri, email, password: hash, roli: 'user' });
-    return User.findByPk(user.id);
+export async function register({ emri, mbiemri, numriitelefoni, email, password }) {
+  const user = {
+    id: idERe(users),
+    emri,
+    mbiemri,
+    numriitelefoni,
+    adresa: '',
+    email,
+    password: await bcrypt.hash(password, 10),
+    roli: 'user', // gjithmonë 'user'
+  };
+  users.push(user);
+  return pastro(user);
 }
+
 export async function login(email, password) {
-    const user = await User.scope('withPassword').findOne({ where: { email }});
-    if (!user || !user.password) return null;
+  const user = users.find((u) => u.email === email);
+  if (!user || !user.password) return null; // pa fjalëkalim nuk mund të kyçet
 
-    const ok = await bcrypt.compare(password, user.password);
-    if (!ok) return null;
+  const ok = await bcrypt.compare(password, user.password);
+  if (!ok) return null;
 
-    const data = user.toJSON();
-    delete data.password;
-    return { token: nenshruaj(user), user: data};
+  return { token: nenshkruaj(user), user: pastro(user) };
 }

@@ -1,7 +1,6 @@
 //pika hyrëse e serverit
 import 'dotenv/config';
 import app from './src/app.js';
-import { sequelize } from './src/config/db.config.js';
 
 const PORT = process.env.PORT || 3000;
 
@@ -10,18 +9,16 @@ if (!process.env.JWT_SECRET) {
     process.exit(1);
 }
 
-try {
-    await sequelize.authenticate();
-    console.log('Lidhja me databazën u realizua me sukses.');
+const server = app.listen(PORT, () => {
+    console.log('Serveri po punon ne http://localhost:${PORT}')
+})
 
-    await sequelize.sync();
-    console.log('Modelet u sinkronizuan me databazën.');
-
-    app.listen(PORT, () =>  {
-        console.log('Serveri po punon ne http://localhost:${PORT}');
-    });
-
-} catch (err) {
-    console.error('Lidhja me databazen dështoi', err.message);
+// port i zene ose gabim tjeter gjate nisjes
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        console.error(`Porti ${PORT} është i zënë. Mbyll procesin tjetër ose ndrysho PORT në .env.`);
+    } else {
+        console.log('Serveri deshtoi te niset:', err.message);
+    }
     process.exit(1);
-}
+});
