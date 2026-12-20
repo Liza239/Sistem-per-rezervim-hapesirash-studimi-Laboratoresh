@@ -1,13 +1,14 @@
 import { Routes } from '@angular/router';
 
 export const ADMIN_ROUTES: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   {
     path: 'dashboard',
     loadComponent: () =>
       import('./admin-dashboard/admin-dashboard.component').then((m) => m.DashboardComponent),
   },
   {
-    path: 'booking', 
+    path: 'bookings', 
     loadComponent: () =>
       import('./admin-booking/admin-booking.component').then((m) => m.AdminBookingComponent),
   },

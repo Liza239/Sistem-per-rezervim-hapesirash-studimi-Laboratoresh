@@ -1,46 +1,56 @@
-import { Op } from 'sequelize';
-import { Booking, Room, User } from '../model/index.model.js';
+import { bookings, rooms, users, idERe } from "../data/store.js";
+import { gabim } from "../middleware/gabimet.js";
 
-const include = [
-  { model: Room, attributes: ['id', 'emri'] },
-  { model: User, attributes: ['id', 'emri', 'mbiemri'] },
-];
+const STATUSET = ['ne_pritje', 'aktiv', 'refuzuar'];
 
-export const findAll = ({ statusi, userId, hapesiraId } = {}) =>
-  Booking.findAll({
-    where: {
-      ...(statusi && { statusi }),
-      ...(userId && { userId }),
-      ...(hapesiraId && { hapesiraId }),
-    },
-    include,
-    order: [['fillimi', 'ASC']],
-    ...(limit && { limit }),
-  });
+// shton hapesiren dhe perdoruesin 
+const meDetaje = (b) => {
+  const room = rooms.find((r) => r.id === b.hapesiraId);
+  const user = users.find((u) => u.id === b.userId);
+  return {
+    ...b,
+    Room: room ? { id: room.id, emri: room.emri } : null,
+    User: user ? { id: user.id, emri: user.emri, mbiemri: user.mbiemri }: null,
+  };
+};
 
+// a ka rezervim aktiv tjeter ne te njejtin hapesire qe mbivendoset?
+const kaKonflikt = (hapesiraId, start, end, perjashtoId) =>
+  bookings.some(
+    (b) =>
+      b.hapesiraId === hapesiraId &&
+      b.statusi === 'aktiv' &&
+      b.fillimi < end &&
+      b.fundi > start &&
+      b.id !== perjashtoId,
+  );
 
-export const findById = (id) => Booking.findByPk(id, { include });
-
-// kalendari i hapësirës: rezervimet aktive dhe ato në pritje
-export function findByRoom(hapesiraId) {
-  return Booking.findAll({
-    where: { hapesiraId, statusi: { [Op.in]: ['aktiv', 'ne_pritje'] } },
-    include,
-    order: [['fillimi', 'ASC']],
-  });
+export async function findAll({ statusi, userId, hapesiraId, limit, rendit = 'ASC'} = {}) {
+  let lista = bookings.filter(
+    (b) =>
+      (!statusi || b.statusi === statusi) &&
+      (!userId || b.userId === Number(userId)) &&
+      (!hapesiraId || b.hapesiraId === Number(hapesiraId)),
+  );
+  lista = lista.sort((a, b) => (a.fillimi - b.fillimi) * (rendit === 'DESC' ? -1 : 1));
+  if (limit) lista = lista.slice(0, Number(limit));
+  return lista.map(meDetaje);
 }
 
-// a ka rezervim AKTIV tjetër në të njëjtën hapësirë që mbivendoset?
-const kaKonflikt = (hapesiraId, start, end, perjashtoId) =>
-  Booking.findOne({
-    where: {
-      hapesiraId,
-      statusi: 'aktiv',
-      fillimi: { [Op.lt]: end },
-      fundi: { [Op.gt]: start },
-      ...(perjashtoId && { id: { [Op.ne]: perjashtoId } }),
-    },
-  });
+export async function findByid(id) {
+  const b = bookings.find((x) => x.id === Number(id));
+  return b ? meDetaje(b) : null;
+}
+
+//kalendari i hapesires: rezervimet aktive dhe sto ne pritje
+export async function findByRoom(hapesiraId) {
+  return bookings
+   .filter(
+    (b) => b.hapesiraId === Number(hapesiraId) && ['aktiv', 'ne_pritje'].includes(b.statusi),
+   )
+   .sort((a, b) => a.fillimi - b.fillimi)
+   .map(meDetaje);
+}
 
 export async function create({ hapesiraId, userId, fillimi, fundi }) {
   const start = new Date(fillimi);
@@ -50,40 +60,65 @@ export async function create({ hapesiraId, userId, fillimi, fundi }) {
     throw gabim(400, 'KOHE_E_PAVLEFSHME', 'Koha e rezervimit nuk është e vlefshme');
   }
 
-  const room = await Room.findByPk(hapesiraId);
+  const room = rooms.find((r) => r.id === Number(hapesiraId));
   if (!room) throw gabim(404, 'NUK_U_GJET', 'Hapësira nuk u gjet');
   if (room.statusi === 'bllokuar') {
     throw gabim(409, 'HAPESIRE_E_BLLOKUAR', 'Kjo hapësirë është e bllokuar');
   }
-
-  if (await kaKonflikt(hapesiraId, start, end)) {
+  if (kaKonflikt(room.id, start, end)) {
     throw gabim(409, 'KONFLIKT', 'Hapësira është e rezervuar në këtë orar');
   }
 
-  const b = await Booking.create({ hapesiraId, userId, fillimi: start, fundi: end });
-  return findById(b.id);
+  const b = {
+    id: idERe(bookings),
+    hapesiraId: room.id,
+    userId: Number(userId),
+    fillimi: start,
+    fundi: end,
+    statusi: 'ne_pritje',
+  };
+  bookings.push(b);
+  return meDetaje(b);
 }
 
+// ndryshon vetëm orarin; statusi ndryshon vetëm me setStatus
 export async function update(id, data) {
-  const b = await Booking.findByPk(id);
+  const b = bookings.find((x) => x.id === Number(id));
   if (!b) return null;
-  await b.update(data);
-  return findById(id);
+
+  const fillimi = data.fillimi ? new Date(data.fillimi) : b.fillimi;
+  const fundi = data.fundi ? new Date(data.fundi) : b.fundi;
+  if (isNaN(fillimi) || isNaN(fundi) || fundi <= fillimi) {
+    throw gabim(400, 'KOHE_E_PAVLEFSHME', 'Koha e rezervimit nuk është e vlefshme');
+  }
+  if (b.statusi === 'aktiv' && kaKonflikt(b.hapesiraId, fillimi, fundi, b.id)) {
+    throw gabim(409, 'KONFLIKT', 'Hapësira është e rezervuar në këtë orar');
+  }
+
+  b.fillimi = fillimi;
+  b.fundi = fundi;
+  return meDetaje(b);
 }
 
 // aprovo / refuzo (paneli i adminit)
 export async function setStatus(id, statusi) {
-  const b = await Booking.findByPk(id);
+  if (!STATUSET.includes(statusi)) {
+    throw gabim(400, 'VALIDIM', `Statusi duhet të jetë një nga: ${STATUSET.join(', ')}`);
+  }
+  const b = bookings.find((x) => x.id === Number(id));
   if (!b) return null;
 
-  // para aprovimit kontrollo që ndërkohë s'është aprovuar një tjetër në të njëjtin orar
-  if (statusi === 'aktiv' && await kaKonflikt(b.hapesiraId, b.fillimi, b.fundi, b.id)) {
+  // para aprovimit kontrollo që s'është aprovuar një tjetër në të njëjtin orar
+  if (statusi === 'aktiv' && kaKonflikt(b.hapesiraId, b.fillimi, b.fundi, b.id)) {
     throw gabim(409, 'KONFLIKT', 'Ekziston tashmë një rezervim i aprovuar në këtë orar');
   }
-  await b.update({ statusi });
-  return findById(id);
+  b.statusi = statusi;
+  return meDetaje(b);
 }
 
 export async function remove(id) {
-  return (await Booking.destroy({ where: { id } })) > 0;
+  const i = bookings.findIndex((x) => x.id === Number(id));
+  if (i === -1) return false;
+  bookings.splice(i, 1);
+  return true;
 }

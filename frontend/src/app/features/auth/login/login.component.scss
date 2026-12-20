@@ -6,8 +6,20 @@
     gap: 1.6rem;
 }
 
+.field { 
+    display: flex; 
+    flex-direction: column; 
+    gap: .3rem; 
+}
+
 input {
     width: 100%;
+}
+
+.error { 
+    color: #b91c1c; 
+    font-size: .85rem; 
+    margin: 0; 
 }
 
 button {
@@ -17,6 +29,10 @@ button {
     background: #6d28d9;
     color: #fff;
     cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #5b21b6;
 }
 
 button:disabled {

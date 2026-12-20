@@ -1,35 +1,33 @@
-import { Room, Booking, User } from "../model/index.model.js";
+import { rooms, bookings, users } from '../data/store.js';
 import * as bookingService from './booking.service.js';
 
 export async function stats() {
-    const [hapesira, rezervime, nePritje, perdorues] = await Promise.all ([
-        Room.count(),
-        Booking.count(),
-        Booking.count({ where: { statusi: 'ne-pritje'}}),
-        User.count(),
-    ]);
-    return { hapesira, rezervime, nePritje, perdorues};
+  return {
+    hapesira: rooms.length,
+    rezervime: bookings.length,
+    nePritje: bookings.filter((b) => b.statusi === 'ne_pritje').length,
+    perdorues: users.length,
+  };
 }
 
-// ballina: admini sheh rezervimet e fundit te te gjitheve, perdoruesi vetem te vetat
+// ballina: admini sheh rezervimet e fundit të të gjithëve, përdoruesi vetëm të vetat
 export async function home(user) {
-    return {
-        stats: await stats(),
-        hapesirat: await Room.findAll({ limit: 4, order: [['id', 'ASC']] }),
-        rezervimetEFundit: await bookingService.findAll({
-            userId: user?.roli === 'admin' ? undefined : user?.id,
-            limit: 3,
-            rendit: 'DESC',
-        }),
-    };
+  return {
+    stats: await stats(),
+    hapesirat: [...rooms].sort((a, b) => a.id - b.id).slice(0, 4),
+    rezervimetEFundit: await bookingService.findAll({
+      userId: user?.roli === 'admin' ? undefined : user?.id,
+      limit: 3,
+      rendit: 'DESC',
+    }),
+  };
 }
 
-//paneli i adminit
+// paneli i adminit
 export async function admin() {
-    return {
-        stats: await stats(),
-        kerkesatNePritje: await bookingService.findAll({ statusi: 'ne-pritje' }),
-        hapesirat: await Room.findAll({ order: [['id', 'ASC']] }),
-    };
+  return {
+    stats: await stats(),
+    kerkesatNePritje: await bookingService.findAll({ statusi: 'ne_pritje' }),
+    hapesirat: [...rooms].sort((a, b) => a.id - b.id),
+  };
 }
-

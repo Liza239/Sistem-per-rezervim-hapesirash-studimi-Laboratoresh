@@ -1,10 +1,14 @@
 <h1>Hapësirat</h1>
 <div class="grid">
-  @for (r of rooms; track r.id) {
+  @for (r of rooms(); track r.id) {
     <div class="card">
       <h3>{{ r.name }}</h3>
       <p>{{ r.capacity }} persona · {{ r.blocked ? 'E bllokuar' : 'Aktive' }}</p>
-      <button (click)="r.blocked = !r.blocked">{{ r.blocked ? 'Zhblloko' : 'Blloko' }}</button>
+      <button type="button" [attr.aria-pressed]="r.blocked" (click)="toggleBlock(r.id)">
+        {{ r.blocked ? 'Zhblloko': 'Blloko'}}
+      </button>
     </div>
+  } @empty {
+    <p>Nuk ka hapesira</p>
   }
 </div>

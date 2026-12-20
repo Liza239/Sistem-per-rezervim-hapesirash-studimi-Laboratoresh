@@ -1,11 +1,31 @@
 :host {
     display: block;
     width: 100%;
+}
+
+.layout {
+    display: flex;
+    align-items: flex-start;  //navbari nuk shtrihet me shume se vetja
     min-height: 100vh;
 }
 
-html, body { 
-    margin: 0; 
-    min-height: 100%; 
+.content {
+    flex: 1;
+    min-width: 0;  //tabelat e gjera nuk shtrihen me shume se vetja
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;     // foteri nuk shkon gjithmone poshte
+    padding: 24px;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
 }
 

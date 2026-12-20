@@ -1,17 +1,27 @@
-<form class="card auth" [formGroup]="form" (ngSubmit)="submit()">
+<form class="card auth" [formGroup]="form" (ngSubmit)="submit()" novalidate> 
     <h2>Kycu</h2>
 
-    <p-floatlabel>
-        <input id="email" type="email" pInputText formControlName="email" />
-        <label for="email">Email</label>
-    </p-floatlabel>
+    <div class="field">
+      <p-floatlabel>
+         <input id="email" type="email" pInputText formControlName="email" autocomplete="email" />
+         <label for="email">Email</label>
+      </p-floatlabel>
+      @if (form.controls.email.touched && form.controls.email.invalid) {
+        <small class="error">Shkruaj një email të vlefshëm.</small>
+      }
+    </div>
 
-    <p-floatlabel>
-        <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
-        <label for="password">Fjalëkalimi</label>
-    </p-floatlabel>
+    <div class="field">
+        <p-floatlabel>
+            <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" autocomplete="current-password" />
+            <label for="password">Fjalekalimi</label>
+        </p-floatlabel>
+        @if (form.controls.password.touched && form.controls.password.invalid) {
+            <small class="error">Fjalekalimi duhet te kete te pakten 8 karaktere</small>
+        }
+    </div>
 
-    <button type="submit" [disabled]="form.invalid || loading()">Kycu</button>
-    <p>{{ message() }}</p>
+    <button type="submit" [disabled]="loading()">{{ loading() ? 'Duke u kycur...': 'Kycu'}}</button>
+    <p class="error" role="alert">{{ message() }}</p>
     <a routerLink="/auth/register">S'ke llogari? Regjistrohu</a>
 </form>

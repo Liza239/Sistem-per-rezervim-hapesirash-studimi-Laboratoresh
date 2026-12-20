@@ -6,11 +6,23 @@
   gap: 1.6rem;
 }
 
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
 input {
   padding: .6rem;
   border: 1px solid #d9dee8;
   border-radius: 6px;
   width: 100%;
+}
+
+.error {
+  color: #b91c1c;
+  font-size: .85rem;
+  margin: 0;
 }
 
 button {
@@ -21,6 +33,11 @@ button {
   color: #fff;
   cursor: pointer;
 }
+
+button:hover:not(:disabled) {
+  background: #5b21b6;
+}
+
 
 button:disabled { 
   opacity: .5; 

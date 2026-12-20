@@ -1,12 +1,16 @@
-export interface user {
+export interface User {
   id: number;
   emri: string;
   mbiemri: string;
   email: string;
-  roli: string;
-  numriitelefonit: Int16Array;
+  roli: string; // admin apo user
+  numriitelefonit: string;
   adersa: string;
 }
 
 /** Të dhënat që dërgohen në POST (id e cakton backend-i) */
-export type CreateuserDto = Omit<user, 'id'>;
+export type CreateUserDto = Omit<user, 'id'> & { password?: string};
+
+//aliaset e vjetra, qe komponentet ekzistues te mos prishen
+export type user = User;
+export type CreateuserDto = CreateUserDto;

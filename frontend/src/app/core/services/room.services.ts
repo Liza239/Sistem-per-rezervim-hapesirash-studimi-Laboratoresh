@@ -1,21 +1,46 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Room } from '../model/room.model';
+import { environment } from '../../../environments/environment';
+import { Room, CreateRoomDto } from '../model/room.model';
+import { Booking } from '../model/booking.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root'})
 export class RoomService {
   private http = inject(HttpClient);
+  private apiUrl = `${environment.apiUrl}/rooms`;
 
-  private apiUrl = 'http://localhost:3000/api/v1/room';
-
-  getAll(): Observable<Room[]> {
-    return this.http.get<Room[]>(this.apiUrl);
+  getAll(q = ''): Observable<Room[]> {
+    const params = q ? new HttpParams().set('q', q) : new HttpParams();
+    return this.http.get<Room[]>(this.apiUrl, { params});
   }
 
   getById(id: number): Observable<Room> {
     return this.http.get<Room>(`${this.apiUrl}/${id}`);
+  }
+
+  calendar(id: number): Observable<Booking[]> {
+    return this.http.get<Booking[]>(`${this.apiUrl}/${id}/calendar`);
+  }
+
+  // vetem admini
+  create(data: CreateRoomDto): Observable<Room> {
+    return this.http.post<Room>(this.apiUrl, data);
+  }
+
+  update(id: number, data: Partial<CreateRoomDto>): Observable<Room> {
+    return this.http.put<Room>(`${this.apiUrl}/${id}`, data);
+  }
+
+  block(id: number): Observable<Room> {
+    return this.http.patch<Room>(`${this.apiUrl}/${id}/block`, {});
+  }
+
+  unblock(id: number): Observable<Room> {
+    return this.http.patch<Room>(`${this.apiUrl}/${id}/unblock`, {});
+  }
+
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

@@ -1,10 +1,10 @@
 import { Component, inject, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from "@angular/router";
-import { FloatLabel, FloatLabelModule } from "primeng/floatlabel";
+import { HttpErrorResponse } from "@angular/common/http";
+import { FloatLabelModule } from "primeng/floatlabel";
 import { InputTextModule } from "primeng/inputtext";
 import { PasswordModule } from 'primeng/password';
-import { InputMaskDirective } from "primeng/inputmask";
 import { AuthService } from "../../../core/services/auth.services";
 
 @Component({
@@ -27,17 +27,24 @@ export class LoginComponent {
     });
 
     submit() {
-        if (this.form.invalid) return;
+        if (this.form.invalid){
+            this.form.markAllAsTouched();
+            return;
+        }
         this.loading.set(true);
         this.message.set('');
         const { email, password } = this.form.getRawValue();
 
         this.auth.login(email, password).subscribe({
-            next: () => this.router.navigate(['/home']),
-            error: (err: any) => {
-                this.message.set(err.error?.message ?? err.error?.error?.message ?? 'Serveri nuk pergjigjet.');
+            next: (res) => {
+                this.loading.set(false);
+                this.router.navigate([res.user.roli === 'admin' ? '/admin/dashboard' : '/home']);
+            },
+            error: (err: HttpErrorResponse) => {
+                this.message.set(err.error?.message ?? 'Serveri nuk pergjigjet.');
                 this.loading.set(false);
             },
         });
+
     }
 }

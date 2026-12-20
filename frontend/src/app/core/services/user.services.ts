@@ -13,7 +13,7 @@ type User = CreateuserDto;
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private http = inject(HttpClient);
-  private baseUrl = `${environment.apiUrl}/User`;
+  private baseUrl = `${environment.apiUrl}/users`;
 
   getAll(): Observable<User[]> {
     return this.http.get<User[]>(this.baseUrl);
@@ -25,6 +25,10 @@ export class UserService {
 
   create(user: CreateuserDto): Observable<User> {
     return this.http.post<User>(this.baseUrl, user);
+  }
+
+  update(id: number, user: Partial<Omit<CreateuserDto, 'password'>>): Observable<User> {
+    return this.http.put<User>(`${this.baseUrl}/${id}`, user);
   }
 
   delete(id: number): Observable<void> {

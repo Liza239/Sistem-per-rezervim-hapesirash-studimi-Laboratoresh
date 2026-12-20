@@ -1,20 +1,20 @@
 <aside>
-    <h2>SpotLab <small>Admin</small></h2>
-    
-    <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
-        <i class="pi pi-home"></i> Paneli
-    </a>
-    <a routerLink="/admin/rooms" routerLinkActive="active">
-        <i class="pi pi-home"></i> Hapësirat
-    </a>
-    <a routerLink="/admin" routerLinkActive="active">
-        <i class="pi pi-home"></i> Rezervimet
-    </a>
-    <a routerLink="/">
-        <i class="pi pi-sing-out"></i> Kthehu në faqe
-    </a>
+  <h2>SpotLab <small>Admin</small></h2>
+
+  <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    <i class="pi pi-th-large"></i> Paneli
+  </a>
+  <a routerLink="/admin/rooms" routerLinkActive="active">
+    <i class="pi pi-building"></i> Hapësirat
+  </a>
+  <a routerLink="/admin/bookings" routerLinkActive="active">
+    <i class="pi pi-calendar"></i> Rezervimet
+  </a>
+  <a routerLink="/">
+    <i class="pi pi-sign-out"></i> Kthehu në faqe
+  </a>
 </aside>
 
 <main>
-    <router-outlet />
+  <router-outlet />
 </main>

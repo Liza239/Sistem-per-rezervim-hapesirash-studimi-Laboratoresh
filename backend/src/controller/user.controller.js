@@ -2,11 +2,15 @@ import * as service from '../service/user.service.js';
 
 const nukUGjet = (res) => res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Përdoruesi nuk u gjet' } });
 
-const ROLET = ['admin', 'user'];
+const validim = (res, message) => res.status(400).json({ error: { code: 'VALIDIM', message } });
 
-const validim = (res, message) => res.status(400).json({ error: { code: 'VALIDIM', message} });
+// vetëm fushat e lejuara; fjalëkalimi trajtohet veçmas
+const fushat = ({ emri, mbiemri, email, roli, numriitelefoni, adresa } = {}) =>
+  Object.fromEntries(
+    Object.entries({ emri, mbiemri, email, roli, numriitelefoni, adresa }).filter(([, v]) => v !== undefined),
+  );
 
-// te gjitha rruget e perdoruesve; autentikim + vetemAdmin (te routes)
+// të gjitha rrugët e përdoruesve: autentikim + vetemAdmin (te routes)
 export async function getAll(req, res) {
   res.json(await service.findAll());
 }
@@ -17,28 +21,16 @@ export async function getById(req, res) {
 }
 
 export async function create(req, res) {
-  const { emri, mbiemri, email, roli, numriitelefoni, adersa } = req.body ?? {};
-  if (!emri || !mbiemri || !email) {
-    return res.status(400).json({ error: { code: 'VALIDIM', message: 'Emri, mbiemri dhe email janë të detyrueshëm' } });
+  const { password } = req.body ?? {};
+  if (!password || String(password).length < 8) {
+    return validim(res, 'Fjalëkalimi duhet të ketë të paktën 8 karaktere.');
   }
-  if (roli !== undefined && !ROLET.includes(roli)) {
-    return validim(res, 'Roli duhet të jetë një nga: ${ROLET.join(', ')}`')
-  }
-  if (password !== undefined && String(password).length < 6) {
-    return validim(res, 'Fjalekalimi duhet te jete 8 karaktere');
-  }
-  res.status(201).json(await service.create({ emri, mbiemri, email, roli, numriitelefoni, adersa }));
+  // service.create kontrollon emrin, mbiemrin, email-in dhe rolin
+  res.status(201).json(await service.create({ ...fushat(req.body), password }));
 }
 
 export async function update(req, res) {
-  const { emri, mbiemri, email, roli, numriitelefoni, adersa} = req.body ?? {};
-  if (roli !== undefined && !ROLET.includes(roli)) {
-    return validim(res, 'Roli duhet të jetë një nga: ${ROLET.join(', ')}`');
-  }
-  const data = Object.fromEntries(
-    Object.entries({ emri, mbiemri, email, roli, numriitelefoni, adersa}).filter(([, v]) => v !== undefined)
-  );
-  const user = await service.update(Number(req.params.id), data);
+  const user = await service.update(Number(req.params.id), fushat(req.body));
   return user ? res.json(user) : nukUGjet(res);
 }
 
