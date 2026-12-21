@@ -1,0 +1,48 @@
+<section class="account-page">
+    <form class="card" [formGroup]="form" (ngSubmit)="ruaj()" novalidate>
+        <h2>Llogaria ime</h2>
+
+        <div class="info">
+            <div>
+                <small>Email</small>
+                <strong>{{ auth.user()?.email }}</strong>
+            </div>
+            <div>
+                <small>Roli</small>
+                <strong>{{ auth.isAdmin() ? 'Administrator' : 'Përdorues' }}</strong>
+            </div>
+
+            <div class="field">
+                <p-floatlabel>
+                    <input id="mbiemri" type="text" pInputText formControlName="mbiemri" />
+                    <label for="mbiemri">Mbiemri</label>
+                </p-floatlabel>
+                @if (form.controls.mbiemri.touched && form.controls.mbiemri.invalid) {
+                    <small class="error">Mbiemri eshte i detyrueshem</small>
+                }
+            </div>
+
+            <div class="field">
+                <p-floatlabel>
+                    <input id="numriitelefonit" type="text" pInputMask formControlName="numriitelefoni" />
+                    <label for="numriitelefonit">Numri i telefonit</label>
+                </p-floatlabel>
+            </div>
+
+            <div class="field">
+                <p-floatlabel>
+                     <input id="adresa" type="text" pInputText formControlName="adresa" />
+                     <label for="adresa">Adresa</label>
+                </p-floatlabel>
+            </div>
+
+            <button type="submit" [disabled]="loading()">
+                {{ loading() ? 'Duke ruajtur...' : 'Ruaj ndryshimet' }}
+            </button>
+
+            @if (mesazhi()) {
+                <p class="mesazhi" [class.error]="eshteGabim()" role="status">{{ mesazhi() }}</p>
+            }
+        </div>
+    </form>
+</section>

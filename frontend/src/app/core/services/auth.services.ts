@@ -1,7 +1,7 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { environment } from '../../../environments/environment';
+import { environment } from '../../../environment/environment';
 
 export interface AuthUser {
   id: number;
@@ -9,6 +9,8 @@ export interface AuthUser {
   mbiemri?: string;
   email?: string;
   roli: string;
+  numriitelefoni?: string;
+  adresa?: string;
 }
 
 export interface LoginResponse {
@@ -19,7 +21,23 @@ export interface LoginResponse {
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = '${environment.apiUrl}/auth';
+  private apiUrl = `${environment.apiUrl}/auth`;
+
+  // gjendja reaktive e perdoruesit te kycur
+  private _user = signal<AuthUser | null>(this.lexoUser());
+  readonly user = this._user.asReadonly();
+  readonly isLoggedIn = computed(() => !!this._user());
+  readonly isAdmin = computed(() => this._user()?.roli === 'admin');
+
+  private lexoUser(): AuthUser | null {
+    try {
+      const u = localStorage.getItem('user');
+      return u ? (JSON.parse(u) as AuthUser) : null;
+    } catch {
+      return null;
+    }
+  }
+
 
   login(email: string, password: string): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.apiUrl}/login`,{ email, password }).pipe(
@@ -45,19 +63,23 @@ export class AuthService {
   }
 
   /** Ndrysho profilin tim (emri, mbiemri, telefoni, adresa) */
-  updateMe(data: Partial<Pick<AuthUser, 'emri' | 'mbiemri'>> & { numriitelefoni?: string; adresa?: string }) {
+  updateMe(
+    data: Partial<Pick<AuthUser, 'emri' | 'mbiemri'>> & { numriitelefoni?: string; adresa?: string },
+  ) {
     return this.http.patch<AuthUser>(`${this.apiUrl}/me`, data).pipe(
-      tap((user) => localStorage.setItem('user', JSON.stringify(user)))
+      tap((user) => {
+        localStorage.setItem('user', JSON.stringify(user));
+        this._user.set(user);
+      }),
     );
   }
 
   getCurrentUser(): AuthUser | null {
-    const user = localStorage.getItem('user');
-    return user ? JSON.parse(user) as AuthUser : null;
+    return this._user();
   }
 
   getUserId(): number | null {
-    return this.getCurrentUser()?.id ?? null;
+    return this._user()?.id ?? null;
   }
 
   getToken(): string | null {
@@ -67,5 +89,6 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+    this._user.set(null);
   }
 }

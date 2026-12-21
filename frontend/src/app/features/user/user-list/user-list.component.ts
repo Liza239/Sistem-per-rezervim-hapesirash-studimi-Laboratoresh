@@ -7,15 +7,11 @@ import { ToastModule } from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog';
 
 import { UserService } from '../../../core/services/user.services';
+import { User } from '../../../core/model/user.model';
 
-interface User {
-  id: number;
-  emri: string;
-  mbiemri: string;
-}
 
 @Component({
-  selector: 'app-student-list',
+  selector: 'app-user-list',
   standalone: true,
   imports: [RouterLink, TableModule, ButtonModule, ToastModule, ConfirmDialogModule],
   providers: [MessageService, ConfirmationService],
@@ -23,13 +19,12 @@ interface User {
   styleUrl: './user-list.component.scss',
 })
 export class UserListComponent implements OnInit {
-  private studentService = inject(UserService);
+  private userService = inject(UserService);
   private messageService = inject(MessageService);
   private confirmationService = inject(ConfirmationService);
 
   perdorues: User[] = [];
   loading = false;
-user: any[]|undefined;
 
   ngOnInit(): void {
     this.ngarkoPerdorues();
@@ -38,8 +33,8 @@ user: any[]|undefined;
   /** GET /api/studentet */
   ngarkoPerdorues(): void {
     this.loading = true;
-    this.studentService.getAll().subscribe({
-      next: (data: any[]) => {
+    this.userService.getAll().subscribe({
+      next: (data) => {
         this.perdorues = data;
         this.loading = false;
       },
@@ -63,9 +58,9 @@ user: any[]|undefined;
       acceptLabel: 'Po',
       rejectLabel: 'Jo',
       accept: () => {
-        this.studentService.delete(user.id).subscribe({
+        this.userService.delete(user.id).subscribe({
           next: () => {
-            this.perdorues = this.perdorues.filter((s) => s.id !== user.id);
+            this.perdorues = this.perdorues.filter((u) => u.id !== user.id);
             this.messageService.add({ severity: 'success', summary: 'Sukses', detail: 'Perdoruesi u fshi' });
           },
           error: () =>
