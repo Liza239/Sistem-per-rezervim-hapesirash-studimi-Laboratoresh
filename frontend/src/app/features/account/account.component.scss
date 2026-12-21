@@ -1,0 +1,84 @@
+.account-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  box-sizing: border-box;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  h2 {
+    margin: 0 0 4px;
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: #f5f3ff;
+  border-radius: 8px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: #6b7280;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+button {
+  padding: 10px;
+  border: 0;
+  border-radius: 8px;
+  background: #6d28d9;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: #5b21b6;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.mesazhi {
+  margin: 0;
+  color: #15803d;
+
+  &.error {
+    color: #b91c1c;
+  }
+}

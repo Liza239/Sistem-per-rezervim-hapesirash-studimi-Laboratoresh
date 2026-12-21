@@ -1,10 +1,44 @@
 <header class="navbar-wrapper">
-    <nav class="navbar-inner">
+    <div class="navbar-inner">
         <a routerLink="/home" class="brand">
-            <i class="pi pi-buiding text-2xl"></i>
-            <span class="font-bold text-xl">Spotlab</span>
+            <i class="pi pi-building"></i>
+            <span>SpotLab</span>
         </a>
 
-        <p-menubar [model]="items" class="navbar-menu" />
-    </nav>
+        <nav class="menu">
+            @for (m of menu(); track m.link) {
+                <a [routerLink]="m.link" routerLinkActive="aktiv">
+                    <i class="pi {{ m.ikona}}"></i>
+                    <span> {{ m.emri }}</span>
+                </a>
+            }
+        </nav>
+
+        <div class="llogaria">
+            <div class="profili">
+                <i class="pi pi-user"></i>
+                <div class="profili-info">
+                    <strong> {{ $any(auth.user())?.emri }} {{ $any(auth.user())?.mbiemri }}</strong>
+                    <small>{{ auth.isAdmin() ? 'Administratori' : 'Perdorues' }}</small>
+                </div>
+            </div>
+
+            <a routerLink="/llogaria" routerLinkActive="aktiv">
+                <i class="pi pi-id-card"></i>
+                <span>Llogaria ime</span>
+            </a>
+
+            @if (auth.isAdmin()) {
+                <a routerLink="/admin">
+                    <i class="pi pi-cog"></i>
+                    <span>Paneli i adminit</span>
+                </a>
+            }
+
+            <button type="button" (click)="dil()">
+                <i class="pi pi-sign-out"></i>
+                <span>Dil</span>
+            </button>
+        </div>
+    </div>
 </header>

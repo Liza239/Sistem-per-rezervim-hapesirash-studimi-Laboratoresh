@@ -37,6 +37,11 @@ export const routes: Routes = [
       },
       { path: 'home', redirectTo: '', pathMatch: 'full' },
       {
+        path: 'llogaria',
+        loadComponent: () =>
+          import('./features/account/account.component').then((m) => m.AccountComponent),
+      },
+      {
         path: 'room',
         loadChildren: () =>
           import('./features/room/room.routes').then((m) => m.ROOM_ROUTES),

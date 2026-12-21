@@ -9,25 +9,18 @@
   overflow-y: auto;
   background: #2e1065;
   color: #fff;
-  padding: 16px 10px;
 }
 
 .navbar-wrapper {
-  width: 100%;
-  min-height: 100vh;
   height: 100%;
-  background: #321268;
-  border: none;
 }
 
 .navbar-inner {
-  width: 100%;
   min-height: 100vh;
   padding: 20px 12px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 1.5rem;
 }
 
@@ -38,41 +31,71 @@
   text-decoration: none;
   color: #ffffff;
   font-family: 'Noto Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
   padding: 5px 10px;
 }
 
-/* sidebar menu*/
-
-.navbar-menu {
-  width: 100%;
-  background: transparent;
-  border: none;
-}
-
-:host ::ng-deep .navbar-menu .p-menubar {
-  width: 100%;
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-
-:host ::ng-deep .navbar-menu .p-menubar-root-list {
+.menu, .llogaria {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  gap: 4px;
+}
+
+//linqet dhe butoni dil 
+a, button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  gap: 5px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #e9e2fb;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover, &.aktiv {
+    background: #6d28d9;
+    color: #fff;
+  }
 }
 
-:host ::ng-deep .navbar-menu .p-menubar-item-link {
-  color:#ffffff;
-  padding: 12 px 10px;
+.llogaria {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #4c1d95;
 }
 
-:host ::ng-deep .navbar-menu .p-menubar-item-content:hover {
-  background: rgba(255, 255, 255, 0.12);
+.profili {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+
+  .profili-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  small {
+    color: #c4b5fd;
+  }
 }
 
-:host ::ng-deep .navbar-menu .p-menubar-submenu-icon {
-  color: #ffffff;
+@media (max-width) {
+  :host {
+    width: auto;
+    height: auto;
+    position: static;
+  }
+
+  .menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
 }

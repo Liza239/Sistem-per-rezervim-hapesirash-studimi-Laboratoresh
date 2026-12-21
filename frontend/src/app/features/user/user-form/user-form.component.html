@@ -5,9 +5,8 @@
 
 <div class="card form-card">
     <form [formGroup]="form" (ngSubmit)="ruaj()">
-
-        @if (errorMessage) {
-            <p-message severity="error">{{ errorMessage }}</p-message>
+        @if (errorMessage()) {
+            <p-message severity="error">{{ errorMessage() }}</p-message>
         }
 
         <div class="fusha">
@@ -35,11 +34,11 @@
         </div>
 
         <div class="fusha">
-            <p-floatlabel variant="on">
-                <input pInputText id="roli" formControlName="roli" autocomplete="off" />
-                <label for="roli">Roli</label>
-            </p-floatlabel>
-            @if (invalid('email')) { <small class="p-error">Roli është i detyrueshëm</small> }
+            <label for="roli">Roli</label>
+            <select id="roli" formControlName="roli" class="p-inputText">
+                <option value="user">Perdorues</option>
+                <option value="admin">Administartori</option>
+            </select>
         </div>
 
         <div class="fusha">
