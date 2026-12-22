@@ -1,4 +1,4 @@
-import { Component, inject, signal } from "@angular/core";
+import { Component, inject, Input, OnInit, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { InputTextModule } from 'primeng/inputtext';
@@ -23,6 +23,9 @@ export class UserFormComponent {
   private userService = inject(UserService);
   private router = inject(Router);
 
+  /** ekziston vetem te rruha :id/edit */
+  @Input() id?: string;
+
   saving = signal(false);
   errorMessage = signal('');
 
@@ -35,6 +38,15 @@ export class UserFormComponent {
     adresa: ['', Validators.required]
   });
 
+  ngOnInit(): void {
+    if (!this.id) return;
+    this.userService.getById(Number(this.id)).subscribe({
+      next: (u) => this.form.patchValue(u),
+      error: () => this.errorMessage.set('Persoruesi nuk u gjet.')
+    });
+  }
+
+
   ruaj(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -44,13 +56,19 @@ export class UserFormComponent {
     this.saving.set(true);
     this.errorMessage.set('');
 
-    this.userService.create(this.form.getRawValue()).subscribe({
+    const teDhenat = this.form.getRawValue();
+
+    const kerkesa = this.id
+     ? this.userService.update(Number(this.id), teDhenat)
+     : this.userService.create({ ...teDhenat })
+
+    kerkesa.subscribe({
       next: () => this.router.navigate(['/user']),
       error: (err) => {
         this.saving.set(false);
-        this.errorMessage.set(err.error?.error?.message ?? 'Ruajtja deshtoi.');
-      },
-    });
+        this.errorMessage.set(err.error?.error?.message ?? 'Ruajtja dështoi.');
+      }
+    })
   }
 
   invalid(fusha: FieldName): boolean{

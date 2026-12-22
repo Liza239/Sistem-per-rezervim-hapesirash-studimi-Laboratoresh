@@ -6,18 +6,18 @@ import { catchError, throwError } from 'rxjs';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const token = localStorage.getItem('token');
-  
+
   const request = token
-    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}`}})
-    : req
-  
+    ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+    : req;
+
   return next(request).pipe(
     catchError((err: HttpErrorResponse) => {
-      // Token i skaduar ose i pavlefshem -> dil dhe shko tek login
-      if (err.status === 401 && token && !req.url.includes('/auth/login')) {
+      // Token i skaduar ose i pavlefshëm -> dil dhe shko te login
+      if (err.status === 401 && !req.url.includes('/auth/login')) {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
-        router.navigate(['/login']);
+        router.navigate(['/auth/login']);
       }
       return throwError(() => err);
     })

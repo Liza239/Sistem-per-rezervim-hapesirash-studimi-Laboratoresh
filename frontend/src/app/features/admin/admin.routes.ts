@@ -4,17 +4,18 @@ export const ADMIN_ROUTES: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
   {
     path: 'dashboard',
-    loadComponent: () =>
-      import('./admin-dashboard/admin-dashboard.component').then((m) => m.DashboardComponent),
+    loadComponent: () => import('./admin-dashboard/admin-dashboard.component').then((m) => m.DashboardComponent),
   },
   {
     path: 'bookings', 
-    loadComponent: () =>
-      import('./admin-booking/admin-booking.component').then((m) => m.AdminBookingComponent),
+    loadComponent: () => import('./admin-booking/admin-booking.component').then((m) => m.AdminBookingComponent),
   },
   {
     path: 'rooms',
-    loadComponent: () =>
-      import('./admin-room/admin-room.component').then((m) => m.AdminRoomsComponent),
-  }
+    loadComponent: () => import('./admin-room/admin-room.component').then((m) => m.AdminRoomsComponent),
+  },
+  {
+    path: 'user',
+     loadChildren: () => import('../user/user.routes').then((m) => m.USER_ROUTES),
+  },
 ];

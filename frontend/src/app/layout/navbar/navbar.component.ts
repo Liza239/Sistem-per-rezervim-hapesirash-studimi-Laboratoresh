@@ -15,8 +15,8 @@ export class NavbarComponent {
 
   menu = computed(() => [
     { emri: 'Ballina', link: '/home', ikona: 'pi-home' },
-    { emri: 'Hapësirat', link: '/room', ikona: 'pi-desktop' },
-    { emri: 'Rezervimet', link: '/booking', ikona: 'pi-calendar' },
+    { emri: 'Hapësirat e studimit', link: '/room', ikona: 'pi-desktop' },
+    { emri: 'Rezervimet e mia', link: '/booking', ikona: 'pi-calendar' },
     ...(this.auth.isAdmin() ? [{ emri: 'Perdoruesit', link: '/user', ikona: 'pi-users' }] : []),
   ]);
 

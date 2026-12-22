@@ -12,7 +12,7 @@ export const routes: Routes = [
       ),
   },
 
-  // admin me layout të vet
+  // admin me layout të vet (përfshin edhe /admin/user)
   {
     path: 'admin',
     canActivate: [authGuard, adminGuard],
@@ -50,14 +50,6 @@ export const routes: Routes = [
         path: 'booking',
         loadChildren: () =>
           import('./features/booking/booking.routes').then(
-            (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
-          ),
-      },
-      {
-        path: 'user',
-        canActivate: [adminGuard],
-        loadChildren: () =>
-          import('./features/user/user.routes').then(
             (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
           ),
       },

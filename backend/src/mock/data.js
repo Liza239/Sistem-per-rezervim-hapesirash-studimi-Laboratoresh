@@ -1,8 +1,6 @@
 // Mock data për SpotLab — përdoret nga data.js (dhe mund të përdoret drejtpërdrejt nga service-et)
 // Rezervimet i referohen përdoruesve dhe hapësirave me indeksin e tyre në listat më poshtë.
 
-
-
 export const users = [
   { emri: 'Admin', mbiemri: 'SpotLab', email: 'admin@uni.edu', roli: 'admin', numriitelefoni: '+383 44 100 100', adresa: 'Ferizaj' },
   { emri: 'Arta', mbiemri: 'Krasniqi', email: 'arta.krasniqi@uni.edu', roli: 'user', numriitelefoni: '+383 44 111 111', adresa: 'Prishtinë' },
