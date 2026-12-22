@@ -1,5 +1,5 @@
 <div class="page-header">
-    <h1>Shto përdorues</h1>
+    <h1>{{ id ? 'Ndrysho perdoruesin' : 'Shto perdorues' }}</h1>
     <p>Plotësoni të dhëna dhe ruani</p>
 </div>
 
@@ -11,7 +11,7 @@
 
         <div class="fusha">
             <p-floatlabel variant="on">
-                <input pInputText id="emri" formController="emri" class="w-full" autocomplete="off" />
+                <input pInputText id="emri" formControlName="emri" class="w-full" autocomplete="off" />
                 <label for="emri">Emri</label>
             </p-floatlabel>
             @if (invalid('emri')) { <small class="p-error">Emri është i detyrueshëm</small>}
@@ -33,6 +33,7 @@
             @if (invalid('email')) { <small class="p-error">Shkruani një email të vlefshëm</small> }
         </div>
 
+
         <div class="fusha">
             <label for="roli">Roli</label>
             <select id="roli" formControlName="roli" class="p-inputText">
@@ -46,7 +47,7 @@
                 <input pInputText id="numriitelefonit" type="tel" formControlName="numriitelefoni" autocomplete="off" />
                 <label for="numriitelefonit">Numri i Telefonit</label>
             </p-floatlabel>
-            @if (invalid('email')) { <small class="p-error">Numri i Telefonit është i detyrueshëm</small> }
+            @if (invalid('numriitelefoni')) { <small class="p-error">Numri i Telefonit është i detyrueshëm</small> }
         </div>
 
         <div class="fusha">
@@ -54,10 +55,10 @@
                 <input pInputText id="adresa" formControlName="adresa"autocomplete="off" />
                 <label for="adresa">Adresa</label>
             </p-floatlabel>
-            @if (invalid('email')) { <small class="p-error">Adresa është e detyrueshme</small> }
+            @if (invalid('adresa')) { <small class="p-error">Adresa është e detyrueshme</small> }
         </div>
 
-        <div class="flex gap-2 justify-content-end mt-2">
+        <div class="butonat">
             <p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/user" />
             <p-button type="submit" label="Ruaj" icon="pi pi-check" [loading]="saving" />
         </div>

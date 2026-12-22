@@ -10,6 +10,11 @@ const FUSHAT = ['emri', 'mbiemri', 'email', 'roli', 'numriitelefoni', 'adresa'];
 const zgjidh = (data) => Object.fromEntries(FUSHAT.filter((k) => data[k] !== undefined).map((k) => [k, data[k]]));
 
 function valido(data, perjashtoId) {
+  for (const k of ['emri', 'mbiemri']) {
+    if (data[k] !== undefined && !String(data[k]).trim()) {
+      throw gabim(400, 'VALIDIM', 'Emri dhe mbiemri nuk mund të jenë bosh.');
+    }
+  }
   if (data.email !== undefined) {
     data.email = String(data.email).trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
@@ -22,6 +27,11 @@ function valido(data, perjashtoId) {
   if (data.roli !== undefined && !ROLET.includes(data.roli)) {
     throw gabim(400, 'VALIDIM', 'Roli duhet të jetë admin ose user.');
   }
+}
+
+// sistemi nuk guxon të mbetet pa asnjë admin
+function eshteAdminiIFundit(u) {
+  return u.roli === 'admin' && users.filter((x) => x.roli === 'admin').length === 1;
 }
 
 export async function findAll() {
@@ -55,6 +65,9 @@ export async function update(id, data = {}) {
   if (!u) return null;
   const fushat = zgjidh(data); // fjalëkalimi nuk ndryshohet nga këtu
   valido(fushat, u.id);
+  if (fushat.roli === 'user' && eshteAdminiIFundit(u)) {
+    throw gabim(400, 'VALIDIM', 'Nuk mund t’i hiqet roli adminit të fundit.');
+  }
   Object.assign(u, fushat);
   return pastro(u);
 }
@@ -62,6 +75,9 @@ export async function update(id, data = {}) {
 export async function remove(id) {
   const i = users.findIndex((x) => x.id === Number(id));
   if (i === -1) return false;
+  if (eshteAdminiIFundit(users[i])) {
+    throw gabim(400, 'VALIDIM', 'Admini i fundit nuk mund të fshihet.');
+  }
   const userId = users[i].id;
   users.splice(i, 1);
   // CASCADE: fshi edhe rezervimet e tij

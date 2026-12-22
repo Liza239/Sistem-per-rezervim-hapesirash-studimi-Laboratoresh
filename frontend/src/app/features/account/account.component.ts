@@ -24,15 +24,21 @@ export class AccountComponent implements OnInit {
         mbiemri: ['', Validators.required],
         numriitelefoni: [''],
         adresa: [''],
+        fakulteti: [''],
+        drejtimi: [''],
+        indeksi: [''],
     });
 
-    ngOnInit() {
+    ngOnInit(): void {
         this.auth.me().subscribe({
-            next: (u) => this.form.patchValue({
+            next: (u: any) => this.form.patchValue({
                 emri: u.emri,
                 mbiemri: u.mbiemri ?? '',
                 numriitelefoni: u.numriitelefoni ?? '',
                 adresa: u.adresa,
+                fakulteti: u.fakulteti ?? '',
+                drejtimi: u.drejtimi ?? '',
+                indeksi: u.indeksi ?? '',
             }),
             error: () => this.shfaqMesazh('Nuk u ngarkuan të dhënat e llogarisë.', true),
         });

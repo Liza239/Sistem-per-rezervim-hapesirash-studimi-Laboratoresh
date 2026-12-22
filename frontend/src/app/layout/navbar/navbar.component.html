@@ -4,41 +4,36 @@
             <i class="pi pi-building"></i>
             <span>SpotLab</span>
         </a>
-
+ 
         <nav class="menu">
             @for (m of menu(); track m.link) {
                 <a [routerLink]="m.link" routerLinkActive="aktiv">
-                    <i class="pi {{ m.ikona}}"></i>
-                    <span> {{ m.emri }}</span>
+                    <i class="pi {{ m.ikona }}"></i>
+                    <span>{{ m.emri }}</span>
                 </a>
             }
         </nav>
-
+ 
         <div class="llogaria">
-            <div class="profili">
-                <i class="pi pi-user"></i>
-                <div class="profili-info">
-                    <strong> {{ $any(auth.user())?.emri }} {{ $any(auth.user())?.mbiemri }}</strong>
-                    <small>{{ auth.isAdmin() ? 'Administratori' : 'Perdorues' }}</small>
-                </div>
-            </div>
-
-            <a routerLink="/llogaria" routerLinkActive="aktiv">
-                <i class="pi pi-id-card"></i>
-                <span>Llogaria ime</span>
-            </a>
-
             @if (auth.isAdmin()) {
-                <a routerLink="/admin">
+                <a routerLink="/admin" routerLinkActive="aktiv">
                     <i class="pi pi-cog"></i>
                     <span>Paneli i adminit</span>
                 </a>
             }
-
-            <button type="button" (click)="dil()">
-                <i class="pi pi-sign-out"></i>
-                <span>Dil</span>
-            </button>
+ 
+            <div class="profili">
+                <a routerLink="/llogaria" routerLinkActive="aktiv" class="profili-link">
+                    <i class="pi pi-user"></i>
+                    <span class="profili-info">
+                        <strong>{{ $any(auth.user())?.emri }} {{ $any(auth.user())?.mbiemri }}</strong>
+                        <small>{{ auth.isAdmin() ? 'Administrator' : 'Përdorues' }}</small>
+                    </span>
+                </a>
+                <button type="button" class="dil" (click)="dil()" aria-label="Dil">
+                    <i class="pi pi-sign-out"></i>
+                </button>
+            </div>
         </div>
     </div>
 </header>
