@@ -44,6 +44,7 @@ export class AuthService {
       tap(response => {
         localStorage.setItem('token', response.token);
         localStorage.setItem('user', JSON.stringify(response.user));
+        this._user.set(response.user);
       })
     );
   }

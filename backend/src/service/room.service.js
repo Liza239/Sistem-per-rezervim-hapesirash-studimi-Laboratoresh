@@ -1,4 +1,4 @@
-import { rooms, bookings, idERe } from '../data/store.js';
+import { rooms, bookings, idERe, ruaj } from '../data/store.js';
 import { gabim } from '../middleware/gabimet.js';
 
 const LLOJET = ['individuale', 'grup', 'salle'];
@@ -51,6 +51,7 @@ export async function create(data = {}) {
   valido(data, false);
   const room = { id: idERe(rooms), pajisjet: [], statusi: 'lire', ...pastroFushat(data) };
   rooms.push(room);
+  ruaj();
   return room;
 }
 
@@ -59,6 +60,7 @@ export async function update(id, data = {}) {
   if (!room) return null;
   valido(data, true);
   Object.assign(room, pastroFushat(data));
+  ruaj();
   return room;
 }
 
@@ -74,5 +76,6 @@ export async function remove(id) {
   for (let j = bookings.length - 1; j >= 0; j--) {
     if (bookings[j].hapesiraId === roomId) bookings.splice(j, 1);
   }
+  ruaj();
   return true;
 }

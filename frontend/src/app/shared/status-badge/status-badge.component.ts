@@ -16,5 +16,4 @@ export class StatusBadgeComponent {
   };
 
   label = computed(() => this.labels[this.status()] ?? this.status());
-booking: any;
 }

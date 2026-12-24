@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth.services';
 
 @Component({
   selector: 'app-home',
@@ -10,18 +11,22 @@ import { RouterLink } from '@angular/router';
 })
 export class HomeComponent {
 [x: string]: any;
+  private auth = inject(AuthService);
   emri ='Deliza';
   sot = new Date().toLocaleDateString('de-DE');
   kerko = signal('');
 
-  kartelat = [
+  private teGjithaKartelat = [
     { ikona: 'pi-users', titulli: 'Menaxhimi i Perdoruesve', pershkrimi: '0studente dhe staf aktiv',
-      info: '0 të regjistuar sot', butoni: 'Shiko perdoruesit:', link: '/user' },
+      info: '0 të regjistuar sot', butoni: 'Shiko perdoruesit:', link: '/admin/user', vetemAdmin: true },
     { ikona: 'pi-desktop', titulli: 'Hapësirat e Studimit', pershkrimi: '12 hapësira (12 të lira, 0 të zëna)',
       info: 'Laboratorë, kabinete, salla', butoni: 'Menaxho hapësirat', link: '/room' },
     { ikona: 'pi-calendar', titulli: 'Rezervimet Aktuale', pershkrimi: '0 rezervime këtë javë',
       info: '0 rezervime aktive sot', butoni: 'Shiko rezervimet', link: '/booking' },
   ];
+
+  // kartelat e adminit nuk u shfaqen përdoruesve të zakonshëm
+  kartelat = computed(() => this.teGjithaKartelat.filter((k) => !k.vetemAdmin || this.auth.isAdmin()));
 
   hapesirat = [
     { emri: 'Kabina e Fizikës', detaje: 'Kabinet mësimi, kati 1, 30 persona', statusi: 'E lirë', lire: true },
