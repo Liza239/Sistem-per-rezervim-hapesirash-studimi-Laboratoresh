@@ -1,15 +1,15 @@
+Room detail.component
+ · HTML
 <div class="wrap">
   <a routerLink="/room" class="back"><i class="pi pi-arrow-left"></i> Kthehu te hapësirat</a>
-
-  @if (room; as r) {
+ 
+  @if (room(); as r) {
     <article class="card">
       <header>
         <h1>{{ r.emri }}</h1>
-        <span class="tag">{{ $any(etiketa)[r.lloji] }}</span>
+        <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
       </header>
-
-      <p>{{ r.pershkrimi }}</p>
-
+ 
       <dl>
         <div>
           <dt><i class="pi pi-users"></i> Kapaciteti</dt>
@@ -20,17 +20,21 @@
           <dd>{{ r.vendndodhja }}</dd>
         </div>
       </dl>
-
+ 
       <h3>Pajisjet</h3>
       <ul class="equip">
-        @for (p of r.pajisjet; track p) {
+        @for (p of r.pajisjet ?? []; track $index) {
           <li>{{ p }}</li>
         }
       </ul>
-
-      <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">
-        <i class="pi pi-calendar-plus"></i> Rezervo
-      </a>
+ 
+      @if (r.statusi !== 'bllokuar') {
+        <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">
+          <i class="pi pi-calendar-plus"></i> Rezervo
+        </a>
+      } @else {
+        <p>Kjo hapësirë është përkohësisht e bllokuar.</p>
+      }
     </article>
   } @else {
     <div class="empty">

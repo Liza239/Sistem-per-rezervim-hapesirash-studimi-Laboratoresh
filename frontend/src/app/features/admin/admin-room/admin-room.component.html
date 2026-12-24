@@ -1,14 +1,21 @@
-<h1>Hapësirat</h1>
+<div class="top">
+  <h1>Hapësirat</h1>
+  <a routerLink="/admin/rooms/shto" class="btn-shto">+ Shto hapësirë</a>
+</div>
+ 
 <div class="grid">
   @for (r of rooms(); track r.id) {
-    <div class="card">
-      <h3>{{ r.name }}</h3>
-      <p>{{ r.capacity }} persona · {{ r.blocked ? 'E bllokuar' : 'Aktive' }}</p>
-      <button type="button" [attr.aria-pressed]="r.blocked" (click)="toggleBlock(r.id)">
-        {{ r.blocked ? 'Zhblloko': 'Blloko'}}
-      </button>
+    <div class="card" [class.blocked]="r.statusi === 'bllokuar'">
+      <h3>{{ r.emri }}</h3>
+      <p>{{ r.kapaciteti }} persona · {{ r.statusi === 'bllokuar' ? 'E bllokuar' : 'Aktive' }}</p>
+      <div class="veprimet">
+        <button type="button" [attr.aria-pressed]="r.statusi === 'bllokuar'" (click)="toggleBlock(r.id)">
+          {{ r.statusi === 'bllokuar' ? 'Zhblloko' : 'Blloko' }}
+        </button>
+        <button type="button" class="btn-fshij" (click)="fshij(r.id, r.emri)">Fshij</button>
+      </div>
     </div>
   } @empty {
-    <p>Nuk ka hapesira</p>
+    <p>Nuk ka hapësira.</p>
   }
 </div>

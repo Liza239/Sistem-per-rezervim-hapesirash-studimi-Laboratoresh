@@ -3,13 +3,14 @@
     <h1>Ballina / Paneli Kryesor</h1>
     <p>Mirë se vini, {{ emri }}</p>
   </div>
+
   <div class="veprimet">
-    <input type="search" placeholder="Kërko hapsëirën..." aria-label="Kerko hapesire" 
-           [value]="kerko()" (input)="kerko.set($any($event.target).value)" />
+    <input type="search" placeholder="Kërko hapsëirën..." aria-label="Kërko hapësirë" [value]="kerko()" (input)="kerko.set($any($event.target).value)" />
     <span class="data"><i  class="pi pi-calendar"></i> {{ sot }}</span>
     <a class="btn" routerLink="/booking/new"><i class="pi pi-plus"></i> Rezervo hapesiren</a>
   </div>
 </header>
+
 
 <section class="banner">
   <h2>Mirë se vini në SpotLab</h2>
@@ -17,13 +18,19 @@
 </section>
 
 <section class="kartelat">
-  @for (k of kartelat(); track k.titulli) {
+  @for (k of kartelat; track k.titulli) {
     <article class="karta">
       <i class="ikona pi {{ k.ikona }}"></i>
       <h3>{{ k.titulli }}</h3>
       <p>{{ k.pershkrimi }}</p>
-      <div class="info"> {{ k.info }}</div>
-      <a class="btn lehte" [routerLink]="k.link"> <i class="pi pi-arrow-right"></i></a>
+
+      <div class="info"> 
+        {{ k.info }}
+      </div>
+
+      <a class="btn lehte" [routerLink]="k.link"> 
+        <i class="pi pi-arrow-right"></i>
+      </a>
     </article>
   }
 </section>
@@ -34,27 +41,20 @@
     <div class="hapesirat">
       @for (h of filtruara(); track h.emri) {
         <div class="hapesira">
-          <strong>{{ h.emri }}</strong>
-          <p> {{ h.detaje }}</p>
-          <span class="statusi" [class.zene]="!h.lire">{{ h.statusi }}</span>
+          <strong>
+            {{ h.emri }}
+          </strong>
+          <p> 
+            {{ h.detaje }}
+          </p>
+          <span class="statusi" [class.zene]="!h.lire">
+            {{ h.statusi }}
+          </span>
         </div>
       } @empty {
         <p>Asnje hapesire me kete emer</p>
       }
     </div>
   </section>
-
-  <section class="karta tabela">
-  <h3>Rezervimet e fundit</h3>
-  <table>
-    <thead><tr><th>Perdoruesi</th><th>Hapesira</th><th>Koha</th><th>Statusi</th></tr></thead>
-    <tbody>
-      @for (r of rezervimet; track r.perdoruesi) {
-        <tr><td>{{ r.perdoruesi }}</td><td>{{ r.hapesira }}</td><td>{{ r.koha }}</td><td>{{ r.statusi }}</td></tr>
-      }
-    </tbody>
-  </table>
-</section>
 </div>
 
-<footer>© 2026 SpotLab. Të gjitha të drejtat e rezervuara.</footer>

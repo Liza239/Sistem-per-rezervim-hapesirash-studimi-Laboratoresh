@@ -3,9 +3,6 @@
     <h1>Hapësirat e studimit</h1>
     <p>Zgjidh hapësirën që të përshtatet.</p>
   </div>
-  <a mat-flat-button routerLink="/room/shto">
-    <i class="pi pi-plus"></i> Shto hapësirë
-  </a>
 </section>
 
 <div class="filters">
@@ -24,7 +21,7 @@
     @for (r of rooms(); track r.id) {
       <a class="room-card" [routerLink]="['/room', r.id]">
         <h3>{{ r.emri }}</h3>
-        <span class="tag">{{ etiketa[r.lloji] }}</span>
+        <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
         <p class="meta">
           <i class="pi pi-users"></i> {{ r.kapaciteti }} persona
           &nbsp;·&nbsp;
