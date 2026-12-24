@@ -1,4 +1,4 @@
-import { bookings, rooms, users, idERe } from "../data/store.js";
+import { bookings, rooms, users, idERe, ruaj } from "../data/store.js";
 import { gabim } from "../middleware/gabimet.js";
 
 const STATUSET = ['ne_pritje', 'aktiv', 'refuzuar'];
@@ -78,6 +78,7 @@ export async function create({ hapesiraId, userId, fillimi, fundi }) {
     statusi: 'ne_pritje',
   };
   bookings.push(b);
+  ruaj();
   return meDetaje(b);
 }
 
@@ -97,6 +98,7 @@ export async function update(id, data) {
 
   b.fillimi = fillimi;
   b.fundi = fundi;
+  ruaj();
   return meDetaje(b);
 }
 
@@ -113,6 +115,7 @@ export async function setStatus(id, statusi) {
     throw gabim(409, 'KONFLIKT', 'Ekziston tashmë një rezervim i aprovuar në këtë orar');
   }
   b.statusi = statusi;
+  ruaj();
   return meDetaje(b);
 }
 
@@ -120,5 +123,6 @@ export async function remove(id) {
   const i = bookings.findIndex((x) => x.id === Number(id));
   if (i === -1) return false;
   bookings.splice(i, 1);
+  ruaj();
   return true;
 }

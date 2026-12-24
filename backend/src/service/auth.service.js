@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { users, idERe, pastro } from '../data/store.js';
+import { users, idERe, pastro, ruaj } from '../data/store.js';
 
 const nenshkruaj = (user) =>
   jwt.sign({ id: user.id, roli: user.roli }, process.env.JWT_SECRET, { expiresIn: '8h' });
@@ -20,6 +20,7 @@ export async function register({ emri, mbiemri, numriitelefoni, email, password 
     roli: 'user', // gjithmonë 'user'
   };
   users.push(user);
+  ruaj();
   return pastro(user);
 }
 

@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { users, bookings, idERe, pastro } from '../data/store.js';
+import { users, bookings, idERe, pastro, ruaj } from '../data/store.js';
 import { gabim } from '../middleware/gabimet.js';
 
 const ROLET = ['admin', 'user'];
@@ -57,6 +57,7 @@ export async function create({ password, ...data }) {
     ...(password && { password: await bcrypt.hash(String(password), 10) }),
   };
   users.push(user);
+  ruaj();
   return pastro(user);
 }
 
@@ -69,6 +70,7 @@ export async function update(id, data = {}) {
     throw gabim(400, 'VALIDIM', 'Nuk mund t’i hiqet roli adminit të fundit.');
   }
   Object.assign(u, fushat);
+  ruaj();
   return pastro(u);
 }
 
@@ -84,5 +86,6 @@ export async function remove(id) {
   for (let j = bookings.length - 1; j >= 0; j--) {
     if (bookings[j].userId === userId) bookings.splice(j, 1);
   }
+  ruaj();
   return true;
 }

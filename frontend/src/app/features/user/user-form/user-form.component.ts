@@ -9,7 +9,7 @@ import { FloatLabelModule, FloatLabel } from 'primeng/floatlabel';
 
 import { UserService } from '../../../core/services/user.services';
 
-type FieldName = 'emri' | 'mbiemri' | 'email' | 'roli' | 'numriitelefoni' | 'adresa';
+type FieldName = 'emri' | 'mbiemri' | 'email' | 'password' | 'roli' | 'numriitelefoni' | 'adresa';
 
 @Component({
   selector: 'app-user-form',
@@ -33,6 +33,7 @@ export class UserFormComponent {
     emri: ['', Validators.required],
     mbiemri: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(8)]],
     roli: ['user', Validators.required],
     numriitelefoni: ['', Validators.required],
     adresa: ['', Validators.required]
@@ -40,6 +41,8 @@ export class UserFormComponent {
 
   ngOnInit(): void {
     if (!this.id) return;
+    // fjalëkalimi kërkohet vetëm kur shtohet përdorues i ri
+    this.form.controls.password.disable();
     this.userService.getById(Number(this.id)).subscribe({
       next: (u) => this.form.patchValue(u),
       error: () => this.errorMessage.set('Persoruesi nuk u gjet.')
@@ -56,14 +59,14 @@ export class UserFormComponent {
     this.saving.set(true);
     this.errorMessage.set('');
 
-    const teDhenat = this.form.getRawValue();
+    const { password, ...teDhenat } = this.form.getRawValue();
 
     const kerkesa = this.id
      ? this.userService.update(Number(this.id), teDhenat)
-     : this.userService.create({ ...teDhenat })
+     : this.userService.create({ ...teDhenat, password });
 
     kerkesa.subscribe({
-      next: () => this.router.navigate(['/user']),
+      next: () => this.router.navigate(['/admin/user']),
       error: (err) => {
         this.saving.set(false);
         this.errorMessage.set(err.error?.error?.message ?? 'Ruajtja dështoi.');

@@ -17,7 +17,7 @@ export class NavbarComponent {
     { emri: 'Ballina', link: '/home', ikona: 'pi-home' },
     { emri: 'Hapësirat e studimit', link: '/room', ikona: 'pi-desktop' },
     { emri: 'Rezervimet e mia', link: '/booking', ikona: 'pi-calendar' },
-    ...(this.auth.isAdmin() ? [{ emri: 'Perdoruesit', link: '/user', ikona: 'pi-users' }] : []),
+    ...(this.auth.isAdmin() ? [{ emri: 'Perdoruesit', link: '/admin/user', ikona: 'pi-users' }] : []),
   ]);
 
   dil() {

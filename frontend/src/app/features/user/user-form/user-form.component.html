@@ -33,6 +33,15 @@
             @if (invalid('email')) { <small class="p-error">Shkruani një email të vlefshëm</small> }
         </div>
 
+        @if (!id) {
+            <div class="fusha">
+                <p-floatlabel variant="on">
+                    <input pInputText id="password" type="password" formControlName="password" class="w-full" autocomplete="new-password" />
+                    <label for="password">Fjalëkalimi</label>
+                </p-floatlabel>
+                @if (invalid('password')) { <small class="p-error">Fjalëkalimi duhet të ketë të paktën 8 karaktere</small> }
+            </div>
+        }
 
         <div class="fusha">
             <label for="roli">Roli</label>
@@ -59,8 +68,8 @@
         </div>
 
         <div class="butonat">
-            <p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/user" />
-            <p-button type="submit" label="Ruaj" icon="pi pi-check" [loading]="saving" />
+            <p-button label="Anulo" severity="secondary" [outlined]="true" routerLink="/admin/user" />
+            <p-button type="submit" label="Ruaj" icon="pi pi-check" [loading]="saving()" />
         </div>
     </form>
 </div>

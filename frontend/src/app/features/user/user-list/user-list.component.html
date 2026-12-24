@@ -6,11 +6,11 @@
     <h1>Përdoruesit</h1>
     <p>Lista e përdoruesve të regjistruar</p>
   </div>
-  <p-button label="Shto përdorues" icon="pi pi-plus" severity="secondary" routerLink="/user/shto" />
+  <p-button label="Shto përdorues" icon="pi pi-plus" severity="secondary" routerLink="/admin/user/shto" />
 </div>
 
 <div class="card">
-  <p-table [value]="perdorues()" [loading]="loading" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
+  <p-table [value]="perdorues()" [loading]="loading()" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
     <ng-template pTemplate="header">
       <tr>
         <th>ID</th>
@@ -30,8 +30,8 @@
         <td>{{ user.email }}</td>
         <td>{{ user.roli }}</td>
         <td class="text-right white-space-nowrap">
-          <p-button icon="pi pi-eye" ariaLabel="Shiko" [rounded]="true" [text]="true" [routerLink]="['/user', user.id]" />
-          <p-button icon="pi pi-pencil" ariaLabel="Ndrysho" [rounded]="true" [text]="true" [routerLink]="['/user', user.id, 'edit']" />
+          <p-button icon="pi pi-eye" ariaLabel="Shiko" [rounded]="true" [text]="true" [routerLink]="['/admin/user', user.id]" />
+          <p-button icon="pi pi-pencil" ariaLabel="Ndrysho" [rounded]="true" [text]="true" [routerLink]="['/admin/user', user.id, 'edit']" />
           <p-button icon="pi pi-trash" ariaLabel="Fshi" [rounded]="true" [text]="true" severity="danger" [disabled]="user.email === emailImi" (onClick)="fshi(user)" />
         </td>
       </tr>

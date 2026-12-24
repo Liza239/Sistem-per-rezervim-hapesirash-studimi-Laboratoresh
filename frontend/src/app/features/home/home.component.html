@@ -17,7 +17,7 @@
 </section>
 
 <section class="kartelat">
-  @for (k of kartelat; track k.titulli) {
+  @for (k of kartelat(); track k.titulli) {
     <article class="karta">
       <i class="ikona pi {{ k.ikona }}"></i>
       <h3>{{ k.titulli }}</h3>
