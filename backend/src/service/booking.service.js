@@ -3,7 +3,6 @@ import { gabim } from "../middleware/gabimet.js";
 
 const STATUSET = ['ne_pritje', 'aktiv', 'refuzuar'];
 
-// shton hapesiren dhe perdoruesin 
 const meDetaje = (b) => {
   const room = rooms.find((r) => r.id === b.hapesiraId);
   const user = users.find((u) => u.id === b.userId);
@@ -14,7 +13,6 @@ const meDetaje = (b) => {
   };
 };
 
-// a ka rezervim aktiv tjeter ne te njejtin hapesire qe mbivendoset?
 const kaKonflikt = (hapesiraId, start, end, perjashtoId) =>
   bookings.some(
     (b) =>
@@ -42,7 +40,6 @@ export async function findByid(id) {
   return b ? meDetaje(b) : null;
 }
 
-//kalendari i hapesires: rezervimet aktive dhe sto ne pritje
 export async function findByRoom(hapesiraId) {
   return bookings
    .filter(
@@ -82,7 +79,6 @@ export async function create({ hapesiraId, userId, fillimi, fundi }) {
   return meDetaje(b);
 }
 
-// ndryshon vetëm orarin; statusi ndryshon vetëm me setStatus
 export async function update(id, data) {
   const b = bookings.find((x) => x.id === Number(id));
   if (!b) return null;
@@ -102,15 +98,13 @@ export async function update(id, data) {
   return meDetaje(b);
 }
 
-// aprovo / refuzo (paneli i adminit)
 export async function setStatus(id, statusi) {
   if (!STATUSET.includes(statusi)) {
     throw gabim(400, 'VALIDIM', `Statusi duhet të jetë një nga: ${STATUSET.join(', ')}`);
   }
   const b = bookings.find((x) => x.id === Number(id));
   if (!b) return null;
-
-  // para aprovimit kontrollo që s'është aprovuar një tjetër në të njëjtin orar
+  
   if (statusi === 'aktiv' && kaKonflikt(b.hapesiraId, b.fillimi, b.fundi, b.id)) {
     throw gabim(409, 'KONFLIKT', 'Ekziston tashmë një rezervim i aprovuar në këtë orar');
   }

@@ -8,8 +8,8 @@ import { Component } from '@angular/core';
 export class DashboardComponent {
   stats = [
     { title: 'Hapësira', value: 12 },
-    { title: 'Rezervime sot', value: 18 },
-    { title: 'Në pritje', value: 4 },
-    { title: 'Përdorues', value: 142 },
+    { title: 'Rezervime sot', value: 0 },
+    { title: 'Në pritje', value: 0 },
+    { title: 'Përdorues', value: 6 },
   ];
 }

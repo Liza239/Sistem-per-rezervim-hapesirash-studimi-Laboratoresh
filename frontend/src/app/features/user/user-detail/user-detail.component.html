@@ -1,16 +1,37 @@
-<div class="page-header">
+<div class="page-header koka">
     <h1>Detajet e përdoruesit</h1>
+    <p-button label="Kthehu te lista e përdoruesve" icon="pi pi-arrow-left" routerLink="/admin/user" />
 </div>
 
 @if (user(); as u) {
-    <p-card [header]="u.emri + '' + u.mbiemri" styleClass="detail-card">
-        <p class="m-0"><i class="pi pi-envelope mr-2"></i>{{ u.email }}</p>
-        <p><i class="pi pi-id-card mr-2"></i>Roli: {{ u.roli }}</p>
-        <p><i class="pi pi=phone mr-2"></i>{{ u.numriitelefoni }}</p>
-        <p><i class="pi pi-map-marker mr-2"></i>{{ u.adresa }}</p>
-    </p-card>
+   <section class="profili">
+    <header class="profili-koka">
+        <div class="inicialet" aria-hidden="true">
+            {{ u.emri.charAt(0) }}{{ u.mbiemri.charAt(0)}}
+        </div>
+        <div>
+            <h2>{{ u.emri }} {{ u.mbiemri }}</h2>
+            <span class="roli" [class.admin]="u.roli === 'admin'">
+                {{ u.roli === 'admin' ? 'Administartori' : 'Perdorues' }}
+            </span>
+        </div>
+    </header>
+
+    <dl class="te-dhenat">
+        <div class="rreshti">
+            <dt><i class="pi pi-envelope"></i>Email</dt>
+            <dd>{{ u.email }}</dd>
+        </div>
+        <div class="rreshti">
+            <dt><i class="pi pi-phone"></i>Telefoni</dt>
+            <dd>{{ u.numriitelefoni || 'Nuk eshte shenuar' }}</dd>
+        </div>
+        <div class="rreshti">
+            <dt><i class="pi pi-map-marker"></i>Adresa</dt>
+            <dd>{{ u.adresa || 'Nuk eshte shenuar' }}</dd>
+        </div>
+    </dl>
+   </section>
 }@else if (notFound()){
     <p>Perdoruesi nuk u gjet</p>
 }
-
-<p-button label="Kthehu te lista e përdoruesve" icon="pi pi-arrow-left" routerLink="/admin/user" />

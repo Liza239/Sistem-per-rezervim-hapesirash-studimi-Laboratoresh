@@ -1,16 +1,14 @@
+import { randomBytes } from 'node:crypto';
 import * as service from '../service/user.service.js';
 
 const nukUGjet = (res) => res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Përdoruesi nuk u gjet' } });
 
-const validim = (res, message) => res.status(400).json({ error: { code: 'VALIDIM', message } });
-
-// vetëm fushat e lejuara; fjalëkalimi trajtohet veçmas
-const fushat = ({ emri, mbiemri, email, roli, numriitelefoni, adresa } = {}) =>
+// vetëm fushat e lejuara; fjalëkalimin e krijon serveri
+const fushat = ({ emri, mbiemri, email, roli, numriitelefoni, adresa } = {}) => 
   Object.fromEntries(
     Object.entries({ emri, mbiemri, email, roli, numriitelefoni, adresa }).filter(([, v]) => v !== undefined),
   );
 
-// të gjitha rrugët e përdoruesve: autentikim + vetemAdmin (te routes)
 export async function getAll(req, res) {
   res.json(await service.findAll());
 }
@@ -21,12 +19,10 @@ export async function getById(req, res) {
 }
 
 export async function create(req, res) {
-  const { password } = req.body ?? {};
-  if (!password || String(password).length < 8) {
-    return validim(res, 'Fjalëkalimi duhet të ketë të paktën 8 karaktere.');
-  }
-  // service.create kontrollon emrin, mbiemrin, email-in dhe rolin
-  res.status(201).json(await service.create({ ...fushat(req.body), password }));
+  const passwordiPerkohshem = randomBytes(6).toString('base64url'); 
+  const user = await service.create({ ...fushat(req.body), password: passwordiPerkohshem });
+
+  res.status(201).json({ ...user, passwordiPerkohshem });
 }
 
 export async function update(req, res) {

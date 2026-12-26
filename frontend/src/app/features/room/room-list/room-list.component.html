@@ -19,15 +19,21 @@
 @if (rooms().length) {
   <div class="grid">
     @for (r of rooms(); track r.id) {
-      <a class="room-card" [routerLink]="['/room', r.id]">
-        <h3>{{ r.emri }}</h3>
-        <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
-        <p class="meta">
-          <i class="pi pi-users"></i> {{ r.kapaciteti }} persona
-          &nbsp;·&nbsp;
-          <i class="pi pi-map-marker"></i> {{ r.vendndodhja }}
-        </p>
-      </a>
+      <article class="room-card">
+        @if (fotot(r); as src) {
+          <img [src]="src" [alt]="r.emri" />
+        }
+        <div class="body">
+          <h3>{{ r.emri }}</h3>
+          <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
+          <p class="meta"><i class="pi pi-users"></i> {{ r.kapaciteti }} persona</p>
+          <p class="meta"><i class="pi pi-map-marker"></i> {{ r.vendndodhja }}</p>
+          <div class="actions">
+            <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">Rezervo</a>
+            <a mat-button [routerLink]="['/room', r.id]">Detaje</a>
+          </div>
+        </div>
+      </article>
     }
   </div>
 } @else {

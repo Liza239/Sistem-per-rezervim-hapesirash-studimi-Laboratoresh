@@ -3,7 +3,6 @@ import { authGuard } from './core/guards/auth.guards';
 import { adminGuard } from './core/guards/admin.guards';
 
 export const routes: Routes = [
-  // login / register: pa navbar e footer
   {
     path: 'auth',
     loadChildren: () =>
@@ -11,8 +10,6 @@ export const routes: Routes = [
         (m) => Object.values(m).find((value): value is Routes => Array.isArray(value)) ?? [],
       ),
   },
-
-  // admin me layout të vet (përfshin edhe /admin/user)
   {
     path: 'admin',
     canActivate: [authGuard, adminGuard],
@@ -21,8 +18,6 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
   },
-
-  // pjesa publike (por e kyçur): navbar majtas + footer
   {
     path: '',
     canActivate: [authGuard],

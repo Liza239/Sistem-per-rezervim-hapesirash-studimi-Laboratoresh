@@ -29,16 +29,6 @@ export class NavbarComponent {
       link: '/booking', 
       ikona: 'pi-calendar' 
     },
-
-    ...(this.auth.isAdmin() 
-    ? [
-       {
-         emri: 'Perdoruesit', 
-         link: '/admin/user', 
-         ikona: 'pi-users' 
-        }
-      ] 
-      : []),
   ]);
 
   dil(): void {

@@ -6,17 +6,16 @@ import { Booking, CreateBookingDto, StatusiRezervimit } from '../model/booking.m
 
 
 @Injectable({ 
-    providedIn: 'root'
+    providedIn: 'root',
 })
 export class BookingService {
     private http = inject(HttpClient);
-    private apiUrl = '${environment.apiUrl}/bookings';
+    private apiUrl = `${environment.apiUrl}/bookings`;
 
-    /** perdoruesi sheh vetem te vetat; admini te gjitha */
     getAll(filtrat: { statusi?: StatusiRezervimit; hapesiraId?: number} = {}): Observable<Booking[]> {
         let params = new HttpParams();
         if (filtrat.statusi) params = params.set('statusi', filtrat.statusi);
-         if (filtrat.hapesiraId) params = params.set('hapesiraId', filtrat.hapesiraId);
+        if (filtrat.hapesiraId) params = params.set('hapesiraId', filtrat.hapesiraId);
         return this.http.get<Booking[]>(this.apiUrl, { params});
     }
 
@@ -28,12 +27,10 @@ export class BookingService {
         return this.http.post<Booking>(this.apiUrl, data);
     }
 
-    /**vetem admini */
     approve(id: number): Observable<Booking> {
         return this.http.patch<Booking>(`${this.apiUrl}/${id}/approve`, {});
     }
 
-    /** vetem admini */
     reject(id: number): Observable<Booking> {
     return this.http.patch<Booking>(`${this.apiUrl}/${id}/reject`, {});
     }

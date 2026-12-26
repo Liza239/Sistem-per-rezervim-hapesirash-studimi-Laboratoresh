@@ -15,10 +15,6 @@ export const ADMIN_ROUTES: Routes = [
     loadComponent: () => import('./admin-room/admin-room.component').then((m) => m.AdminRoomsComponent),
   },
   {
-    path: 'rooms/shto',
-    loadComponent: () => import('../room/room-form/room-form.component').then((m) => m.RoomFormComponent)
-  },
-  {
     path: 'user',
      loadChildren: () => import('../user/user.routes').then((m) => m.USER_ROUTES),
   },
