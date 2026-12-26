@@ -16,7 +16,6 @@ import { User } from '../../../core/model/user.model';
 export class UserDetailComponent implements OnInit {
   private userService = inject(UserService);
 
-  /** Merret automatikisht nga parametri :id i rrugës (withComponentInputBinding) */
   @Input() id!: string;
 
   user = signal<User | null>(null);

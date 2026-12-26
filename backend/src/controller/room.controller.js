@@ -1,13 +1,12 @@
 import * as service from '../service/room.service.js';
 import * as bookingService from '../service/booking.service.js';
 
-const nukUGjet = (res) =>
-  res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Hapësira nuk u gjet' } });
+const nukUGjet = (res) => res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Hapësira nuk u gjet' } });
 
-// vetëm fushat e lejuara (statusi ndryshohet me block/unblock)
-const fushat = ({ emri, lloji, kapaciteti, vendodhja, pajisjet } = {}) =>
+const fushat = ({ emri, lloji, kapaciteti, vendodhja, pajisjet, pershkrimi } = {}) =>
   Object.fromEntries(
-    Object.entries({ emri, lloji, kapaciteti, vendodhja, pajisjet }).filter(([, v]) => v !== undefined),
+    Object.entries({ emri, lloji, kapaciteti, vendodhja, pajisjet, pershkrimi })
+      .filter(([, v]) => v !== undefined),
   );
 
 export async function getAll(req, res) {
@@ -20,7 +19,6 @@ export async function getById(req, res) {
 }
 
 export async function create(req, res) {
-  // service.create validon emrin, llojin (individuale | grup | salle) dhe kapacitetin
   res.status(201).json(await service.create(fushat(req.body)));
 }
 

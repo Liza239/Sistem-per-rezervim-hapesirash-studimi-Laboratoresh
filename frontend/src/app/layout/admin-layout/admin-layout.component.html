@@ -4,20 +4,28 @@
   <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
     <i class="pi pi-th-large"></i> Paneli
   </a>
+
   <a routerLink="/admin/rooms" routerLinkActive="active">
     <i class="pi pi-building"></i> Hapësirat
   </a>
+
   <a routerLink="/admin/bookings" routerLinkActive="active">
     <i class="pi pi-calendar"></i> Rezervimet
   </a>
+
   <a routerLink="/admin/user" routerLinkActive="active">
     <i class="pi pi-users"></i> Përdoruesit
   </a>
+
   <a routerLink="/">
     <i class="pi pi-sign-out"></i> Kthehu në faqe
   </a>
 </aside>
 
 <main>
-  <router-outlet />
+  <div class="admin-content">
+    <router-outlet />
+  </div>
+
+  <app-footer />
 </main>

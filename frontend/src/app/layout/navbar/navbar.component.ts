@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import {Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../core/services/auth.services';
 
 @Component({
@@ -14,13 +14,24 @@ export class NavbarComponent {
   private router = inject(Router);
 
   menu = computed(() => [
-    { emri: 'Ballina', link: '/home', ikona: 'pi-home' },
-    { emri: 'Hapësirat e studimit', link: '/room', ikona: 'pi-desktop' },
-    { emri: 'Rezervimet e mia', link: '/booking', ikona: 'pi-calendar' },
-    ...(this.auth.isAdmin() ? [{ emri: 'Perdoruesit', link: '/admin/user', ikona: 'pi-users' }] : []),
+    { 
+      emri: 'Ballina', 
+      link: '/home', 
+      ikona: 'pi-home' 
+    },
+    { 
+      emri: 'Hapësirat e studimit', 
+      link: '/room', 
+      ikona: 'pi-desktop' 
+    },
+    { 
+      emri: 'Rezervimet e mia', 
+      link: '/booking', 
+      ikona: 'pi-calendar' 
+    },
   ]);
 
-  dil() {
+  dil(): void {
     this.auth.logout();
     this.router.navigate(['/auth/login']);
   }

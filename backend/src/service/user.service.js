@@ -4,7 +4,6 @@ import { gabim } from '../middleware/gabimet.js';
 
 const ROLET = ['admin', 'user'];
 
-// fushat që lejohen të ndryshohen
 const FUSHAT = ['emri', 'mbiemri', 'email', 'roli', 'numriitelefoni', 'adresa'];
 
 const zgjidh = (data) => Object.fromEntries(FUSHAT.filter((k) => data[k] !== undefined).map((k) => [k, data[k]]));
@@ -29,7 +28,6 @@ function valido(data, perjashtoId) {
   }
 }
 
-// sistemi nuk guxon të mbetet pa asnjë admin
 function eshteAdminiIFundit(u) {
   return u.roli === 'admin' && users.filter((x) => x.roli === 'admin').length === 1;
 }
@@ -64,10 +62,10 @@ export async function create({ password, ...data }) {
 export async function update(id, data = {}) {
   const u = users.find((x) => x.id === Number(id));
   if (!u) return null;
-  const fushat = zgjidh(data); // fjalëkalimi nuk ndryshohet nga këtu
+  const fushat = zgjidh(data);
   valido(fushat, u.id);
   if (fushat.roli === 'user' && eshteAdminiIFundit(u)) {
-    throw gabim(400, 'VALIDIM', 'Nuk mund t’i hiqet roli adminit të fundit.');
+    throw gabim(400, 'VALIDIM', 'Nuk mund ti hiqet roli adminit të fundit.');
   }
   Object.assign(u, fushat);
   ruaj();
@@ -82,7 +80,6 @@ export async function remove(id) {
   }
   const userId = users[i].id;
   users.splice(i, 1);
-  // CASCADE: fshi edhe rezervimet e tij
   for (let j = bookings.length - 1; j >= 0; j--) {
     if (bookings[j].userId === userId) bookings.splice(j, 1);
   }

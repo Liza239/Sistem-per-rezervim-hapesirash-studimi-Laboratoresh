@@ -1,17 +1,17 @@
 <p-toast />
 <p-confirmdialog />
 
-<div class="page-header flex flex-column md:flex-row md:align-items-center md:justify-content-between gap-3">
+<div class="page-header koka">
   <div>
     <h1>Përdoruesit</h1>
     <p>Lista e përdoruesve të regjistruar</p>
   </div>
-  <p-button label="Shto përdorues" icon="pi pi-plus" severity="secondary" routerLink="/admin/user/shto" />
+  <p-button label="Shto përdorues" icon="pi pi-plus" routerLink="/admin/user/shto" />
 </div>
 
 <div class="card">
-  <p-table [value]="perdorues()" [loading]="loading()" [paginator]="true" [rows]="5" styleClass="p-datatable-sm">
-    <ng-template pTemplate="header">
+  <p-table [value]="perdorues()" [loading]="loading()" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+    <ng-template #header>
       <tr>
         <th>ID</th>
         <th>Emri</th>
@@ -22,7 +22,7 @@
       </tr>
     </ng-template>
 
-    <ng-template pTemplate="body" let-user>
+    <ng-template #body let-user>
       <tr>
         <td>{{ user.id }}</td>
         <td>{{ user.emri }}</td>
@@ -37,7 +37,7 @@
       </tr>
     </ng-template>
 
-    <ng-template pTemplate="emptymessage">
+    <ng-template #emptymessage>
       <tr>
         <td colspan="6" class="text-center p-4">Nuk ka përdorues.</td>
       </tr>

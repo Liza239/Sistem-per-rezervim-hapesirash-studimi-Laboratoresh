@@ -7,6 +7,9 @@ import { Booking } from '../model/booking.model';
 
 @Injectable({ providedIn: 'root'})
 export class RoomService {
+  room() {
+    throw new Error('Method not implemented.');
+  }
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/rooms`;
 

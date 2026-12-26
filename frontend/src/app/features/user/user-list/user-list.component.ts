@@ -25,19 +25,17 @@ export class UserListComponent implements OnInit {
   perdorues = signal<User[]>([]);
   loading = signal(false);
 
-  /** email-i i adminit të kyçur, që të mos e fshijë veten */
   emailImi: string = JSON.parse(localStorage.getItem('user') ?? 'null')?.email ?? '';
 
   ngOnInit(): void {
     this.ngarkoPerdorues();
   }
 
-  /** GET /api/v1/users */
   ngarkoPerdorues(): void {
     this.loading.set(true);
     this.userService.getAll().subscribe({
       next: (data) => {
-        this.perdorues.set(data);
+        this.perdorues.set([...data].sort((a, b) => b.id - a.id));
         this.loading.set(false);
       },
       error: (err) => {
@@ -47,7 +45,6 @@ export class UserListComponent implements OnInit {
     });
   }
 
-  /** DELETE /api/v1/users/:id */
   fshi(user: User): void {
     this.confirmationService.confirm({
       header: 'Konfirmim',

@@ -1,5 +1,9 @@
 <h1>Rezervimet</h1>
 
+@if (gabim()) {
+  <p role="alert">{{ gabim() }}</p>
+}
+
 <table>
   <thead>
     <tr>
@@ -12,22 +16,23 @@
   <tbody>
     @for (b of bookings(); track b.id) {
       <tr>
-        <td>{{ b.user }}</td>
-        <td>{{ b.room }}</td>
-        <td><app-status-badge [status]="b.status" /></td>
+        <td>{{ emri(b) }}</td>
+        <td>{{ b.Room?.emri }}</td>
+        <td>{{ b.fillimi | date: 'dd.MM.yyyy HH:mm'}} - {{ b.fundi | date: 'HH:mm'}}</td>
+        <td><app-status-badge [status]="badge[b.statusi]" /></td>
         <td>
-          @if (b.status === 'pending') {
+          @if ($any(b.statusi) === 'ne pritje') {
             <button type="button" class="approve"
-                    [attr.aria-label]="'Aprovo rezervimin e ' + b.user"
-                    (click)="decide(b.id, 'approved')">Aprovo</button>
+                    [attr.aria-label]="'Aprovo rezervimin e ' + emri(b)"
+                    (click)="decide(b.id, 'approve')">Aprovo</button>
             <button type="button" class="reject"
-                    [attr.aria-label]="'Refuzo rezervimin e ' + b.user"
-                    (click)="decide(b.id, 'rejected')">Refuzo</button>
+                    [attr.aria-label]="'Refuzo rezervimin e ' + emri(b)"
+                    (click)="decide(b.id, 'reject')">Refuzo</button>
           }
         </td>
       </tr>
     } @empty {
-      <tr><td colspan="4">Nuk ka rezervime.</td></tr>
+      <tr><td colspan="5">Nuk ka rezervime.</td></tr>
     }
   </tbody>
 </table>

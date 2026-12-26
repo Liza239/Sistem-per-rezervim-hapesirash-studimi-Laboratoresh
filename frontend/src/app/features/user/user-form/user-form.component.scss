@@ -1,9 +1,24 @@
-.form-card {
+:host {
+    display: block;
     max-width: 520px;
+    margin: auto;
+}
+
+.page-header {
+    text-align: center;
+}
+
+.form-card {
     background: var(--surface-card);
     border-radius: 12px;
     padding: 1.5rem;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
 }
 
 form {
@@ -24,6 +39,24 @@ label {
 
 input {
     width: 100%;
+}
+
+select {
+    width: 100%;
+    padding: .5rem .75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    line-height: normal;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--p-primary-color, #10b981);
 }
 
 small.p-error {

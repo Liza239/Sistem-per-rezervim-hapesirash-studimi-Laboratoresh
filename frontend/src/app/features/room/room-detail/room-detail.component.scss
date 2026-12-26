@@ -1,3 +1,10 @@
+:host {
+  display: block;
+  --mat-sys-primary: #0f6e8c;
+  --mat-sys-on-primary: #ffffff;
+}
+
+
 .wrap {
   max-width: 800px;
   margin: 0 auto;
@@ -5,16 +12,27 @@
 }
 
 .back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-bottom: 1rem;
-  color: var(--mat-sys-primary);
+  padding: 0.6rem 1.2rem;
+  background: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  border-radius: 999px;
   text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--mat-sys-level2);
+  }
 }
 
 .card {
   padding: 2rem;
-  background: var(--mat-sys-primary-container);
-  color: var(--mat-sys-on-primary-container);
+  background: #ffffff;
+  color: #1f2933;
   border-radius: 16px;
   box-shadow: var(--mat-sys-level1);
 
@@ -23,8 +41,20 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    h1 { margin: 0; }
+
+    h1 { 
+      margin: 0; 
+    }
   }
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: 12px;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
 }
 
 .tag {
@@ -32,8 +62,8 @@
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  background: var(--mat-sys-tertiary-container);
-  color: var(--mat-sys-on-tertiary-container);
+  background: #d9f0f5;
+  color: #0b4a5e;
 }
 
 dl {
@@ -42,8 +72,15 @@ dl {
   gap: 1rem;
   margin: 1.5rem 0;
 
-  dt { font-weight: 600; opacity: 0.85; }
-  dd { margin: 0.25rem 0 0; font-size: 1.1rem; }
+  dt { 
+    font-weight: 600; 
+    opacity: 0.85; 
+  }
+
+  dd { 
+    margin: 0.25rem 0 0; 
+    font-size: 1.1rem; 
+  }
 }
 
 .equip {
@@ -57,8 +94,7 @@ dl {
   li {
     padding: 0.25rem 0.8rem;
     border-radius: 999px;
-    background: var(--mat-sys-surface-container-high);
-    color: var(--mat-sys-on-surface);
+    background: #eef2f5;
   }
 }
 
@@ -72,5 +108,7 @@ dl {
   border-radius: 12px;
   color: var(--mat-sys-on-surface-variant);
 
-  i { font-size: 3rem; }
+  i { 
+    font-size: 3rem; 
+  }
 }

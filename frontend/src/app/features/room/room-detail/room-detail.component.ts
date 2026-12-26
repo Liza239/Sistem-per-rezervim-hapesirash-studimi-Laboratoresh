@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { RoomService } from '../room.service';
 import { LLOJET } from '../room.model';
+import { fotoHapsires } from '../room-foto';
 
 @Component({
   selector: 'app-room-detail',
@@ -16,5 +17,7 @@ export class RoomDetailComponent {
   private readonly service = inject(RoomService);
 
   readonly etiketa = LLOJET;
-  readonly room = this.service.getById(Number(this.route.snapshot.paramMap.get('id')));
+  readonly foto = fotoHapsires;
+  readonly id = this.route.snapshot.paramMap.get('id') ?? '';
+  readonly room = computed(() => this.service.getById(Number(this.id)));
 }

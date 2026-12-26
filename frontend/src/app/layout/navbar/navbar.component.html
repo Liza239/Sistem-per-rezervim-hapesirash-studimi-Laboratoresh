@@ -1,5 +1,6 @@
 <header class="navbar-wrapper">
     <div class="navbar-inner">
+
         <a routerLink="/home" class="brand">
             <i class="pi pi-building"></i>
             <span>SpotLab</span>
@@ -26,11 +27,17 @@
                 <a routerLink="/llogaria" routerLinkActive="aktiv" class="profili-link">
                     <i class="pi pi-user"></i>
                     <span class="profili-info">
-                        <strong>{{ $any(auth.user())?.emri }} {{ $any(auth.user())?.mbiemri }}</strong>
-                        <small>{{ auth.isAdmin() ? 'Administrator' : 'Përdorues' }}</small>
+                        <strong>
+                            {{ $any(auth.user())?.emri }}
+                            {{ $any(auth.user())?.mbiemri }}
+                        </strong>
+                        <small>
+                            {{ auth.isAdmin() ? 'Administrator' : 'Përdorues' }}
+                        </small>
                     </span>
                 </a>
-                <button type="button" class="dil" (click)="dil()" aria-label="Dil">
+
+                <button type="button" class="dil" (click)="dil()" aria-label="Dil nga llogaria">
                     <i class="pi pi-sign-out"></i>
                 </button>
             </div>

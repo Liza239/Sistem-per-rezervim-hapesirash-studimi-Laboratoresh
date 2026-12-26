@@ -1,10 +1,9 @@
 import { rooms, bookings, idERe, ruaj } from '../data/store.js';
 import { gabim } from '../middleware/gabimet.js';
 
-const LLOJET = ['individuale', 'grup', 'salle'];
+const LLOJET = ['individuale', 'grup', 'salle', 'kabinet', 'konference', 'kabine'];
 const STATUSET = ['lire', 'bllokuar'];
 
-// validon vetëm fushat që vijnë (pjesor = true për update)
 function valido(data, pjesor) {
   const mungon = (k) => data[k] === undefined || data[k] === null || data[k] === '';
   if (!pjesor || data.emri !== undefined) {
@@ -27,8 +26,7 @@ function valido(data, pjesor) {
   }
 }
 
-// vetëm fushat e lejuara
-const pastroFushat = ({ emri, lloji, kapaciteti, vendodhja, pajisjet, statusi }) =>
+const pastroFushat = ({ emri, lloji, kapaciteti, vendodhja, pajisjet, pershkrimi, statusi }) =>
   Object.fromEntries(
     Object.entries({
       emri: emri !== undefined ? String(emri).trim() : undefined,
@@ -36,6 +34,7 @@ const pastroFushat = ({ emri, lloji, kapaciteti, vendodhja, pajisjet, statusi })
       kapaciteti: kapaciteti !== undefined ? Number(kapaciteti) : undefined,
       vendodhja,
       pajisjet,
+      pershkrimi,
       statusi,
     }).filter(([, v]) => v !== undefined),
   );
@@ -64,7 +63,6 @@ export async function update(id, data = {}) {
   return room;
 }
 
-// blloko / zhblloko
 export const setStatus = (id, statusi) => update(id, { statusi });
 
 export async function remove(id) {
@@ -72,7 +70,6 @@ export async function remove(id) {
   if (i === -1) return false;
   const roomId = rooms[i].id;
   rooms.splice(i, 1);
-  // CASCADE: fshi edhe rezervimet e kësaj hapësire
   for (let j = bookings.length - 1; j >= 0; j--) {
     if (bookings[j].hapesiraId === roomId) bookings.splice(j, 1);
   }
