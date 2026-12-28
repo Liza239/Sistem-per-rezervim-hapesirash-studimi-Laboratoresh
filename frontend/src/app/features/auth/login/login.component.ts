@@ -2,14 +2,16 @@ import { Component, inject, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from "@angular/router";
 import { HttpErrorResponse } from "@angular/common/http";
-import { FloatLabelModule } from "primeng/floatlabel";
+import { ButtonModule } from "primeng/button";
 import { InputTextModule } from "primeng/inputtext";
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from "../../../core/services/auth.services";
+import { CardModule } from "primeng/card";
+
 
 @Component({
     selector: 'app-login',
-    imports: [ReactiveFormsModule, RouterLink, FloatLabelModule, InputTextModule, PasswordModule],
+    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })

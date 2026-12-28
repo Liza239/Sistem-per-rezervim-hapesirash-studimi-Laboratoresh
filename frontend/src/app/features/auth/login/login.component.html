@@ -1,27 +1,34 @@
-<form class="card auth" [formGroup]="form" (ngSubmit)="submit()" novalidate> 
-    <h2>Kycu</h2>
+<div class="faqja">
+    <p-card class="kartela" header="Mirë se u ktheve" subheader="Kycu me email-in tënd për të vazhduar.">
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" type="email" pInputText formControlName="email" autocomplete="email" />
+                @if (form.controls.email.touched && form.controls.email.invalid) {
+                    <small class="error">Shkruaj një email të vlefshme</small>
+                }
+            </div>
 
-    <div class="field">
-      <p-floatlabel>
-         <input id="email" type="email" pInputText formControlName="email" autocomplete="email" />
-         <label for="email">Email</label>
-      </p-floatlabel>
-      @if (form.controls.email.touched && form.controls.email.invalid) {
-        <small class="error">Shkruaj një email të vlefshëm.</small>
-      }
-    </div>
+            <div class="field">
+                <label for="password">Fjalëkalimi</label>
+                <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" autocomplete="current-password" />
+                @if (form.controls.password.touched && form.controls.password.invalid) {
+                    <small class="error">Fjalëkalimi duhet të ketë të paktë 8 karaktere.</small>
+                }
+            </div>
 
-    <div class="field">
-        <p-floatlabel>
-            <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" autocomplete="current-password" />
-            <label for="password">Fjalekalimi</label>
-        </p-floatlabel>
-        @if (form.controls.password.touched && form.controls.password.invalid) {
-            <small class="error">Fjalekalimi duhet te kete te pakten 8 karaktere</small>
-        }
-    </div>
+            @if (message()) {
+                <p class="error" role="alert">{{ message() }}</p>
+            }
 
-    <button type="submit" [disabled]="loading()">{{ loading() ? 'Duke u kycur...': 'Kycu'}}</button>
-    <p class="error" role="alert">{{ message() }}</p>
-    <a routerLink="/auth/register">S'ke llogari? Regjistrohu</a>
-</form>
+            <button pButton type="submit" class="Kycu" [disabled]="loading()">
+                {{ loading() ? 'Duke u kycur...' : 'Kycu'}}
+            </button>
+
+            <p class="regjistrohu">
+                S'ke llogari?
+                <a routerLink="/auth/register">Regjistrohu</a>
+            </p>
+        </form>
+    </p-card>
+</div>

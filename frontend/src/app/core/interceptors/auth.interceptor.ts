@@ -13,8 +13,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(request).pipe(
     catchError((err: HttpErrorResponse) => {
-      // Token i skaduar ose i pavlefshëm -> dil dhe shko te login
-      if (err.status === 401 && !req.url.includes('/auth/login')) {
+        if (err.status === 401 && !req.url.includes('/auth/login')) {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         router.navigate(['/auth/login']);

@@ -23,7 +23,6 @@ export class AuthService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/auth`;
 
-  // gjendja reaktive e perdoruesit te kycur
   private _user = signal<AuthUser | null>(this.lexoUser());
   readonly user = this._user.asReadonly();
   readonly isLoggedIn = computed(() => !!this._user());
@@ -58,12 +57,10 @@ export class AuthService {
     return this.http.post<{ message: string }>(`${this.apiUrl}/register`,data );
   }
 
-  /** perdoruesi i kycur sipas serverit */
   me(): Observable<AuthUser> {
     return this.http.get<AuthUser>(`${this.apiUrl}/me`);
   }
-
-  /** Ndrysho profilin tim (emri, mbiemri, telefoni, adresa) */
+  
   updateMe(
     data: Partial<Pick<AuthUser, 'emri' | 'mbiemri'>> & { numriitelefoni?: string; adresa?: string },
   ) {

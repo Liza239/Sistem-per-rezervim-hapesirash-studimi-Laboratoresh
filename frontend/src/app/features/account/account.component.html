@@ -1,48 +1,92 @@
-<section class="account-page">
-    <form class="card" [formGroup]="form" (ngSubmit)="ruaj()" novalidate>
-        <h2>Llogaria ime</h2>
+<div class="faqja p-3 md:p-5 mx-auto">
+  <div class="flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="m-0 mb-0">LLogaria ime</h1>
+      <p class="mt-2 mb-0">Menaxhoni të dhënat tuaja personale dhe preferencat e llogarisë</p>
+    </div>
+    <div class="flex aliign-items-center gap-2">
+      <p-tag severtiy="secondary" icon="pi pi-calendar" [value]="sot" />
+      <button pButton type="button" [outlined]="true" (click)="ndryshoFjalekalimin()">Ndrysho Fjalëkalimin</button>
+    </div>
+  </div>
 
-        <div class="info">
-            <div>
-                <small>Email</small>
-                <strong>{{ auth.user()?.email }}</strong>
-            </div>
-            <div>
-                <small>Roli</small>
-                <strong>{{ auth.isAdmin() ? 'Administrator' : 'Përdorues' }}</strong>
-            </div>
+  @if (mesazhi) {
+    <p class="mt-0" role="status">{{ mesazhi }}</p>
+  }
 
-            <div class="field">
-                <p-floatlabel>
-                    <input id="mbiemri" type="text" pInputText formControlName="mbiemri" />
-                    <label for="mbiemri">Mbiemri</label>
-                </p-floatlabel>
-                @if (form.controls.mbiemri.touched && form.controls.mbiemri.invalid) {
-                    <small class="error">Mbiemri eshte i detyrueshem</small>
-                }
-            </div>
-
-            <div class="field">
-                <p-floatlabel>
-                    <input id="numriitelefonit" type="text" pInputMask formControlName="numriitelefoni" />
-                    <label for="numriitelefonit">Numri i telefonit</label>
-                </p-floatlabel>
-            </div>
-
-            <div class="field">
-                <p-floatlabel>
-                     <input id="adresa" type="text" pInputText formControlName="adresa" />
-                     <label for="adresa">Adresa</label>
-                </p-floatlabel>
-            </div>
-
-            <button type="submit" [disabled]="loading()">
-                {{ loading() ? 'Duke ruajtur...' : 'Ruaj ndryshimet' }}
-            </button>
-
-            @if (mesazhi()) {
-                <p class="mesazhi" [class.error]="eshteGabim()" role="status">{{ mesazhi() }}</p>
-            }
+  <div class="grid">
+    <div class="col-12 lg:com-3 flex flex-column gap-3">
+      <p-card>
+        <div class="flex flex-column align-items-center text-center gap-2">
+          <p-avatar class="avatari" [label]="inicialet" shape="circle" />
+          <h2 class="m-0 text-xl">{{ emriPlote }}</h2>
+          <small>{{ profili.email }}</small>
+          <p-tag value="Student" />
         </div>
+      </p-card>
+
+      <p-card>
+        <div class="flex flex-column align-items-start gap-1">
+          <button pButton type="button" variant="text" severity="secondary" (click)="teDhenat.scrollIntoView({ behavior: 'smooth'})">
+            <i class="pi pi-user"></i> Të dhënat e profilit
+          </button>
+          <button pButton variant="text" severity="secondary" (click)="siguria.scrollIntoView({ behavior: 'smooth' })">
+            <i class="pi pi-bell"></i> Preferencat e njofimeve
+          </button>
+          <a pButton variant="text" severity="secondary" routerLink="/booking">
+            <i class="pi pi-history"></i> Historiku i rezervimeve
+          </a>
+        </div>
+      </p-card>
+    </div>
+
+    <form class="col-12 lg:col-9 flex flex-column gap-3" (ngSubmit)="ruaj()">
+      <div #teDhenat>
+        <p-card header="Te dhënat personale">
+          <div class="grid">
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="emri">Emri</label>
+              <input pInputText id="emri" name="emri" [(ngModel)]="profili.email" required />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="mbiemri">Mbiemri</label>
+              <input pInputText id="mbiemri" name="mbiemri" [(ngModel)]="profili.mbiemri" required />
+            </div>
+           <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="email">Email</label>
+              <input pInputText id="email" name="email" [(ngModel)]="profili.email" readonly />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="numriitelefoni">Numri i Telefonit</label>
+              <input pInputText id="numriitelefoni" name="numriitelefoni" [(ngModel)]="profili.numriitelefoni" />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="mbiemri">Fakulteti</label>
+              <input pInputText id="fakulteti" name="fakulteti" [(ngModel)]="profili.fakulteti" />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="mbiemri">Viti i studimeve</label>
+              <input pInputText id="viti" name="viti" [(ngModel)]="profili.viti" />
+            </div>
+          </div>
+        </p-card>
+      </div>
+      <div #siguria>
+        <p-card header="Siguria dhe Preferencat">
+          <div class="flex flex-column gap-3">
+            @for (p of preferencat; track p.celesi) {
+              <div class="flex align-items-center justify-content-between gap-3">
+                <label [for]="p.celesi"><i class="pi {{ p.ikona }} mr-2"></i>{{ p.emri }}</label>
+                <p-toggleswitch [inputId]="p.celesi" [name]="p.celesi" [(ngModel)]="profili[p.celesi]" />
+              </div>
+            }
+            <div class="flex justify-content-end gap-2 pt-3 border-top-1 surface-border">
+              <button pButton type="button" severity="secondary" (click)="anulo()">Anulo</button>
+              <button pButton type="submit">Ruaj Ndryshimet</button>
+            </div>
+          </div>
+        </p-card>
+      </div>
     </form>
-</section>
+  </div>
+</div>

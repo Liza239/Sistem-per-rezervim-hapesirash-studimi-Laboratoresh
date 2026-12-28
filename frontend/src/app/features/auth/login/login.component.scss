@@ -1,41 +1,47 @@
-.auth {
-    max-width: 360px;
-    margin: 3rem auto;
+.faqja {
+    display: flex;
+    justify-content: center;
+    padding: 3rem 1rem;
+}
+
+.kartela {
+    display: block;
+    width: 100%;
+    max-width: 384px;
+}
+
+form {
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
 }
 
-.field { 
-    display: flex; 
-    flex-direction: column; 
-    gap: .3rem; 
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
-input {
-    width: 100%;
-}
-
-.error { 
-    color: #b91c1c; 
-    font-size: .85rem; 
-    margin: 0; 
-}
-
-button {
-    padding: .7rem;
-    border: 0;
-    border-radius: 6px;
+.kycu {
+    justify-content: center;
     background: #6d28d9;
+    border-color: #6d28d9;
     color: #fff;
-    cursor: pointer;
 }
 
-button:hover:not(:disabled) {
-  background: #5b21b6;
+.error {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 0.85rem;
 }
 
-button:disabled {
-    opacity: .5;
-    cursor: default;
+.regjistrohu {
+    margin: 0;
+    text-align: center;
+    font-size: 0.875rem;
+
+    a {
+        color: #6d28d9;
+    }
 }
