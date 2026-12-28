@@ -1,0 +1,98 @@
+<div class="faqja p-3 md:p-5 mx-auto">
+  <div class="flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h1 class="m-0 text-3xl">Llogaria e administratorit</h1>
+      <p class="mt-2 mb-0">Menaxhoni të dhënat, kredencialet dhe privilegjet e sistemit</p>
+    </div>
+    <div class="flex align-items-center gap-2">
+      <p-tag severity="secondary" icon="pi pi-calendar" [value]="sot" />
+      <button pButton type="button" [outlined]="true" (click)="ndryshoFjalekalimin()">Ndrysho fjalëkalimin</button>
+    </div>
+  </div>
+
+  @if (mesazhi) {
+    <p class="mt-0" role="status">{{ mesazhi }}</p>
+  }
+
+  <div class="grid">
+    <div class="col-12 lg:col-3 flex flex-column gap-3">
+      <p-card>
+        <div class="flex flex-column align-items-center text-center gap-2">
+          <p-avatar class="avatari" [label]="inicialet" shape="circle" />
+          <h2 class="m-0 text-xl">{{ emriPlote }}</h2>
+          <small>{{ admin.email }}</small>
+          <p-tag value="Administrator" />
+        </div>
+      </p-card>
+
+      <p-card>
+        <div class="flex flex-column align-items-start gap-1">
+          <button pButton type="button" variant="text" severity="secondary" (click)="teDhenat.scrollIntoView({ behavior: 'smooth' })">
+            <i class="pi pi-user"></i> Të dhënat e administratorit
+          </button>
+          <button pButton type="button" variant="text" severity="secondary" (click)="siguria.scrollIntoView({ behavior: 'smooth' })">
+            <i class="pi pi-shield"></i> Siguria dhe Qasja
+          </button>
+        </div>
+      </p-card>
+
+      <p-card>
+        <div class="flex flex-column gap-2">
+          <div class="flex justify-content-between gap-2"><span>Roli:</span><b>Administrator</b></div>
+          <div class="flex justify-content-between gap-2"><span>Qasja:</span><b>Të gjitha hapësirat</b></div>
+          <div class="flex justify-content-between gap-2"><span>2FA:</span><b>{{ admin.dyFaktore ? 'Aktivizuar' : 'Joaktiv' }}</b></div>
+        </div>
+      </p-card>
+    </div>
+
+    <form class="col-12 lg:col-9 flex flex-column gap-3" (ngSubmit)="ruaj()">
+      <div #teDhenat>
+        <p-card header="Të Dhënat Personale të Administratorit">
+          <div class="grid">
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="emri">Emri</label>
+              <input pInputText id="emri" name="emri" [(ngModel)]="admin.emri" required />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="mbiemri">Mbiemri</label>
+              <input pInputText id="mbiemri" name="mbiemri" [(ngModel)]="admin.mbiemri" required />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="email">Email</label>
+              <input pInputText id="email" name="email" [value]="admin.email" readonly />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="numriitelefoni">Numri i Telefonit</label>
+              <input pInputText id="numriitelefoni" name="numriitelefoni" [(ngModel)]="admin.numriitelefoni" />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="adresa">Qyteti / Adresa</label>
+              <input pInputText id="adresa" name="adresa" [(ngModel)]="admin.adresa" />
+            </div>
+            <div class="col-12 md:col-6 flex flex-column gap-2">
+              <label for="departamenti">Departamenti / Zyra</label>
+              <input pInputText id="departamenti" name="departamenti" [(ngModel)]="admin.departamenti" />
+            </div>
+          </div>
+        </p-card>
+      </div>
+
+      <div #siguria>
+        <p-card header="Siguria dhe Kontrolli i Qasjes">
+          <div class="flex flex-column gap-3">
+            @for (p of preferencat; track p.celesi) {
+              <div class="flex align-items-center justify-content-between gap-3">
+                <label [for]="p.celesi"><i class="pi {{ p.ikona }} mr-2"></i>{{ p.emri }}</label>
+                <p-toggleswitch [inputId]="p.celesi" [name]="p.celesi" [(ngModel)]="admin[p.celesi]" />
+              </div>
+            }
+            <div class="flex justify-content-end gap-2 pt-3 border-top-1 surface-border">
+              <button pButton type="button" severity="secondary" (click)="anulo()">Anulo</button>
+              <button pButton type="submit">Ruaj Ndryshimet</button>
+            </div>
+          </div>
+        </p-card>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+:host {
+  display: block;
+  --p-button-primary-background: #5b21b6;
+  --p-button-primary-border-color: #5b21b6;
+  --p-button-primary-hover-background: #5b21b6;
+  --p-button-primary-hover-border-color: #5b21b6;
+  --p-button-outlined-primary-color: #5b21b6;
+  --p-toggleswitch-checked-background: #0f8f7e;
+  --p-toggleswitch-checked-hover-background: #0f8f7e;
+}
+
+.faqja {
+  max-width: 1200px;
+}
+
+.avatari {
+  width: 6rem;
+  height: 6rem;
+  font-size: 2rem;
+  font-weight: 700;
+  background: #0f8f7e;
+  color: #fff;
+}

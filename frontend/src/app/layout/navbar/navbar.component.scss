@@ -1,128 +1,78 @@
-
 :host {
   display: block;
-  width: 230px;
-  flex-shrink: 0;
-  box-sizing: border-box;
-  position: sticky;
-  top: 0;
+  width: 100%;
+}
+
+.layout {
   height: 100vh;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+:host ::ng-deep p-sidebar-main {
+  height: 100vh;
+  min-height: 0;
   overflow-y: auto;
-  background: #2e1065;
+}
+
+:host ::ng-deep p-sidebar-panel,
+:host ::ng-deep .p-sidebar-panel {
+  height: 100vh;
+  background: #2e1065 !important;
   color: #fff;
 }
 
-.navbar-wrapper {
-  height: 100%;
-}
-
-.navbar-inner {
-  min-height: 100vh;
-  padding: 20px 12px;
-  box-sizing: border-box;
+:host ::ng-deep p-sidebar-menu {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 10px;
+}
+
+.lidhje {
+  gap: 10px;
+  height: auto !important;
+  padding: 10px 12px !important;
+  font-family: inherit;
+  font-size: 16px !important;
+  font-weight: 500;
+  color: #e9e2fb !important;
+  cursor: pointer;
+
+  &:hover,
+  &.aktiv {
+    background: #6d28d9 !important;
+    color: #fff !important;
+  }
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  color: #ffffff;
-  font-family: 'Noto Sans', sans-serif;
-  font-size: 1.25rem;
+  font-size: 20px !important;
   font-weight: 700;
-  padding: 5px 10px;
 }
 
-.menu, .llogaria {
+.profili-info {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-a, button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: none;
-  color: #e9e2fb;
-  font: inherit;
   text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover,  &.aktiv {
-    background: #6d28d9;
-    color: #fff;
-  }
-}
-
-.llogaria {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid #4c1d95;
-}
-
-.profili {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 4px;
-
-  .profili-link {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .profili-info {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
+  overflow-wrap: anywhere;
 
   small {
     color: #c4b5fd;
   }
+}
 
-  .dil {
-    width: auto;
-    flex-shrink: 0;
-    justify-content: center;
+.shiriti {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 0;
+  padding-left: 8px;
+
+  button {
+    margin-top: 8px;
   }
 }
 
-@media (max-width: 700px) {
-  :host {
-    width: 100%;
-    height: auto;
-    position: static;
-    overflow: visible;
-  }
-
-  .navbar-inner {
-    min-height: auto;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .menu {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .llogaria {
-    margin: 0 0 0 auto;
-    padding: 0;
-    border: 0;
-  }
+.permbajtja {
+  padding: 0 0 0 48px;
 }

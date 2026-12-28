@@ -14,11 +14,19 @@
   </a>
 
   <a routerLink="/admin/user" routerLinkActive="active">
-    <i class="pi pi-users"></i> Përdoruesit
+    <i class="pi pi-users"></i> Menaxhimi i Përdoruesve
   </a>
 
   <a routerLink="/">
     <i class="pi pi-sign-out"></i> Kthehu në faqe
+  </a>
+
+  <a class="llogaria" routerLink="/admin/account" routerLinkActive="active">
+    <i class="pi pi-user"></i>
+    <span>
+      <strong>{{ auth.user()?.emri }} {{ auth.user()?.mbiemri }}</strong>
+      <small>Administrator</small>
+    </span>
   </a>
 </aside>
 

@@ -17,7 +17,7 @@ export async function register({ emri, mbiemri, numriitelefoni, email, password 
     adresa: '',
     email,
     password: await bcrypt.hash(password, 10),
-    roli: 'user', // gjithmonë 'user'
+    roli: 'user', 
   };
   users.push(user);
   ruaj();
@@ -26,7 +26,7 @@ export async function register({ emri, mbiemri, numriitelefoni, email, password 
 
 export async function login(email, password) {
   const user = users.find((u) => u.email === email);
-  if (!user || !user.password) return null; // pa fjalëkalim nuk mund të kyçet
+  if (!user || !user.password) return null; 
 
   const ok = await bcrypt.compare(password, user.password);
   if (!ok) return null;

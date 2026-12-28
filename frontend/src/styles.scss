@@ -1,6 +1,7 @@
 @use '@angular/material' as mat;
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
 @import 'primeicons/primeicons.css';
+@import 'primeflex/primeflex.css';
 
 html {
   height: 100%;
@@ -54,7 +55,6 @@ body {
 }
 
 
-/* admin  dhe dashboard*/
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minimax(200px, 1fr));
