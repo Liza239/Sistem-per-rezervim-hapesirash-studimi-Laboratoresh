@@ -10,7 +10,6 @@ export async function stats() {
   };
 }
 
-// ballina: admini sheh rezervimet e fundit të të gjithëve, përdoruesi vetëm të vetat
 export async function home(user) {
   return {
     stats: await stats(),

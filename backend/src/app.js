@@ -16,7 +16,6 @@ app.get('/api/v1/health', (req, res) => {
    
 app.use("/api/v1", routes);
 
-// Middleware për trajtimin e gabimeve
 app.use(nukUGjet);
 app.use(trajtoGabimet);
 

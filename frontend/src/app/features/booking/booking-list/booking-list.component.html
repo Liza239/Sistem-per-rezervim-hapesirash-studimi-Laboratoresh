@@ -29,11 +29,7 @@
           <td>{{ b.fillimi | date: 'HH:mm' }}</td>
           <td>{{ b.statusi }}</td>
           <td>
-            <p-button
-              icon="pi pi-eye"
-              [text]="true"
-              [routerLink]="['/booking', b.id]"
-            />
+            <button pButton icon="pi pi-pencil" [text]="true" [routerLink]="['/booking', b.id]"></button>
           </td>
         </tr>
       </ng-template>

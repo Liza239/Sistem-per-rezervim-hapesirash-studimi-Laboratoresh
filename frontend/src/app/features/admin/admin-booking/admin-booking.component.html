@@ -22,12 +22,12 @@
         <td><app-status-badge [status]="badge[b.statusi]" /></td>
         <td>
           @if ($any(b.statusi) === 'ne pritje') {
-            <button type="button" class="approve"
-                    [attr.aria-label]="'Aprovo rezervimin e ' + emri(b)"
-                    (click)="decide(b.id, 'approve')">Aprovo</button>
-            <button type="button" class="reject"
-                    [attr.aria-label]="'Refuzo rezervimin e ' + emri(b)"
-                    (click)="decide(b.id, 'reject')">Refuzo</button>
+            <button type="button" class="approve"[attr.aria-label]="'Aprovo rezervimin e ' + emri(b)" (click)="decide(b.id, 'approve')">
+              Aprovo
+            </button>
+            <button type="button" class="reject" [attr.aria-label]="'Refuzo rezervimin e ' + emri(b)"(click)="decide(b.id, 'reject')">
+              Refuzo
+            </button>
           }
         </td>
       </tr>

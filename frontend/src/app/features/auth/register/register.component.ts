@@ -1,16 +1,17 @@
 import { Component, inject, signal } from "@angular/core";
 import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { Router, RouterLink } from "@angular/router";
-import { FloatLabelModule } from "primeng/floatlabel";
+import { HttpErrorResponse } from "@angular/common/http";
+import { ButtonModule } from "primeng/button";
+import { CardModule } from "primeng/card";
 import { InputTextModule } from "primeng/inputtext";
 import { PasswordModule } from "primeng/password";
 import { AuthService } from "../../../core/services/auth.services";
-import { HttpErrorResponse } from "@angular/common/http";
-
+import { switchMap } from "rxjs";
 
 @Component({
     selector: 'app-register',
-    imports: [ReactiveFormsModule, RouterLink, FloatLabelModule, InputTextModule, PasswordModule],
+    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule],
     templateUrl: './register.component.html',
     styleUrl: './register.component.scss',
 })
@@ -25,7 +26,7 @@ export class RegisterComponent {
     form = this.fb.nonNullable.group({
         emri: ['', Validators.required],
         mbiemri: ['', Validators.required],
-        telefoni: ['', [Validators.required, Validators.pattern(/^\+?[0-9\s]{8,15}$/)]],
+        numriitelefoni: ['', [Validators.required, Validators.pattern(/^\+?[0-9\s]{8,15}$/)]],
         email: ['', [Validators.required, Validators.email]],
         password: ['', [Validators.required, Validators.minLength(8)]],
     });
@@ -38,13 +39,17 @@ export class RegisterComponent {
         this.loading.set(true);
         this.message.set('');
 
-        this.auth.register(this.form.getRawValue()).subscribe({
+        const data = this.form.getRawValue();
+
+        this.auth.register(data).pipe(
+            switchMap(() => this.auth.login(data.email, data.password))
+        ).subscribe({
             next: () => {
                 this.loading.set(false);
-                this.router.navigate(['/auth/login']);
+                this.router.navigate(['/home']);
             },
             error: (err: HttpErrorResponse) => {
-                this.message.set(err.error?.message ?? 'Serveri nuk pergjigjet.');
+                this.message.set(err.error?.error?.message ?? 'Serveri nuk përgjigjet.');
                 this.loading.set(false);
             },
         });

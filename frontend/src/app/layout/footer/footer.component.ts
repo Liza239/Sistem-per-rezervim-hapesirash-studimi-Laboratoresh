@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 
 @Component({
     selector: 'app-footer',
@@ -6,11 +6,7 @@ import { Component, OnInit } from '@angular/core';
     templateUrl: './footer.component.html',
     styleUrl: './footer.component.scss'
 })
-export class FooterComponent implements OnInit {
-    year: number = new Date().getFullYear();
-
-    constructor() { }
-
-    ngOnInit(): void {
-    }
+export class FooterComponent  {
+    readonly startYear = 2026;
+    readonly year = new Date().getFullYear();
 }

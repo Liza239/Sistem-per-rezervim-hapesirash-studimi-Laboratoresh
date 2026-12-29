@@ -1,4 +1,3 @@
-// gabim i kontrolluar: shërbimet e hedhin me throw, trajtoGabimet e kthen si JSON
 export const gabim = (status, code, message) =>
   Object.assign(new Error(message), { status, code });
 
@@ -8,7 +7,6 @@ export function nukUGjet(req, res) {
   });
 }
 
-// përdoret me router.param('id', validoId)
 export function validoId(req, res, next, id) {
   if (!/^\d+$/.test(id)) {
     return res.status(400).json({ error: { code: 'ID_E_PAVLEFSHME', message: 'ID duhet të jetë numër' } });
@@ -19,7 +17,6 @@ export function validoId(req, res, next, id) {
 export function trajtoGabimet(err, req, res, next) {
   console.error(err);
 
-  // JSON i pavlefshëm në trupin e kërkesës
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({
       error: { code: 'JSON_I_PAVLEFSHEM', message: 'Trupi i kërkesës nuk është JSON valid' },

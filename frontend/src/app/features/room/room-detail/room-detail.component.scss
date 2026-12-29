@@ -1,88 +1,99 @@
+
+Room detail.component
+ · SCSS
 :host {
   display: block;
-  --mat-sys-primary: #0f6e8c;
+  --mat-sys-primary: #10b981;
   --mat-sys-on-primary: #ffffff;
 }
-
-
+ 
 .wrap {
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem 1.5rem 3rem;
 }
-
+ 
 .back {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 1rem;
   padding: 0.6rem 1.2rem;
-  background: var(--mat-sys-primary);
-  color: var(--mat-sys-on-primary);
+  background: #10b981;
+  color: #000000;
   border-radius: 999px;
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-
+ 
   &:hover {
     transform: translateY(-2px);
     box-shadow: var(--mat-sys-level2);
   }
 }
-
+ 
 .card {
   padding: 2rem;
   background: #ffffff;
   color: #1f2933;
+  border-top: 6px solid #10b981;
   border-radius: 16px;
   box-shadow: var(--mat-sys-level1);
-
+ 
   header {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-
-    h1 { 
-      margin: 0; 
+ 
+    h1 {
+      margin: 0;
+      color: #000000;
     }
   }
+ 
+  h3 {
+    color: #000000;
+  }
 }
-
+ 
 .cover {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: 12px;
+  object-fit: cover;
   border-radius: 12px;
   margin-bottom: 1.5rem;
 }
-
+ 
 .tag {
   padding: 0.15rem 0.7rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  background: #d9f0f5;
-  color: #0b4a5e;
+  background: #e7f8f2;
+  color: #000000;
 }
-
+ 
 dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
-
-  dt { 
-    font-weight: 600; 
-    opacity: 0.85; 
+ 
+  dt {
+    font-weight: 600;
+ 
+    i {
+      color: #000000;
+    }
   }
-
-  dd { 
-    margin: 0.25rem 0 0; 
-    font-size: 1.1rem; 
+ 
+  dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.1rem;
   }
 }
-
+ 
 .equip {
   display: flex;
   flex-wrap: wrap;
@@ -90,25 +101,30 @@ dl {
   padding: 0;
   margin: 0 0 1.5rem;
   list-style: none;
-
+ 
   li {
     padding: 0.25rem 0.8rem;
     border-radius: 999px;
-    background: #eef2f5;
+    background: #e7f8f2;
   }
 }
-
+ 
+.bllokuar {
+  font-weight: 600;
+  color: #b91c1c;
+}
+ 
 .empty {
   min-height: 200px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 2px dashed var(--mat-sys-outline-variant);
+  border: 2px dashed #10b981;
   border-radius: 12px;
-  color: var(--mat-sys-on-surface-variant);
-
-  i { 
-    font-size: 3rem; 
+  color: #000000;
+ 
+  i {
+    font-size: 3rem;
   }
 }

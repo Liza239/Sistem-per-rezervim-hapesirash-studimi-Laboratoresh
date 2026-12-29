@@ -5,7 +5,6 @@ import { BookingService } from '../../../core/services/booking.services';
 import { ButtonModule } from 'primeng/button';
 import { AsyncPipe, DatePipe } from '@angular/common';
 
-// TODO (studentët): krijoni BookingService dhe shfaqni listën
 @Component({
   selector: 'app-booking-list',
   standalone: true,

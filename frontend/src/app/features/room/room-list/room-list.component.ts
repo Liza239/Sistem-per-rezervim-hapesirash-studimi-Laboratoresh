@@ -1,24 +1,26 @@
-import { Component, computed, inject, signal} from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
-import { RoomService } from '../room.service';
-import { LLOJET} from '../room.model';
-import { fotoHapsires } from "../room-foto";
 import { ScrollTopModule } from 'primeng/scrolltop';
-import { SidebarModule } from "primeng/sidebar";
+import { RoomService } from '../room.service';
+import { LLOJET, LlojiHapsires } from '../room.model';
+import { fotoHapsires } from '../room-foto';
 
 @Component({
   selector: 'app-room-list',
   standalone: true,
-  imports: [RouterLink, MatButtonModule, SidebarModule, ScrollTopModule],
+  imports: [RouterLink, MatButtonModule, ScrollTopModule],
   templateUrl: './room-list.component.html',
   styleUrl: './room-list.component.scss',
 })
 export class RoomListComponent {
   private readonly service = inject(RoomService);
 
-  readonly lloji = signal<string | null>(null);
-  readonly filtrat = Object.entries(LLOJET).map(([key, label]) => ({ key, label }));
+  readonly lloji = signal<LlojiHapsires | null>(null);
+  readonly filtrat = (Object.keys(LLOJET) as LlojiHapsires[]).map((key) => ({
+    key,
+    label: LLOJET[key],
+  }));
   readonly etiketa = LLOJET;
   readonly fotot = fotoHapsires;
 
@@ -26,14 +28,9 @@ export class RoomListComponent {
     const l = this.lloji();
     return this.service.rooms().filter((r) => !l || r.lloji === l);
   });
-  router: any;
 
-  zgjedh(l: string | null) {
+  zgjedh(l: LlojiHapsires | null) {
     this.lloji.set(l);
   }
-
-
-  eshteTeHapesirat(): boolean {
-    return this.router.url.startsWith('/room');
-  }
 }
+
