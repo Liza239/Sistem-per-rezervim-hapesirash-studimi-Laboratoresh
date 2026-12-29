@@ -22,15 +22,24 @@
       <article class="room-card">
         @if (fotot(r); as src) {
           <img [src]="src" [alt]="r.emri" />
+        } @else {
+          <div class="pa-foto"><i class="pi pi-users"></i></div>
         }
         <div class="body">
           <h3>{{ r.emri }}</h3>
-          <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
-          <p class="meta"><i class="pi pi-users"></i> {{ r.kapaciteti }} persona</p>
+          <span class="tag">{{ etiketa[r.lloji] }}</span>
+          <p class="meta">
+            <i class="pi pi-users"></i>
+            {{ r.kapaciteti }} {{ r.kapaciteti === 1 ? 'person' : 'persona' }}
+          </p>
           <p class="meta"><i class="pi pi-map-marker"></i> {{ r.vendndodhja }}</p>
           <div class="actions">
-            <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">Rezervo</a>
-            <a mat-button [routerLink]="['/room', r.id]">Detaje</a>
+            @if (r.statusi !== 'bllokuar') {
+              <a mat-flat-button routerLink="/booking/new" [queryParams]="{ room: r.id }">Rezervo</a>
+            } @else {
+              <span class="bllokuar">E bllokuar</span>
+            }
+            <a mat-button class="detaje" [routerLink]="['/room', r.id]">Detaje</a>
           </div>
         </div>
       </article>
@@ -43,4 +52,4 @@
   </div>
 }
 
-<p-scrolltop target="parent" [threshold]="100" />
+<p-scrolltop [threshold]="100" />

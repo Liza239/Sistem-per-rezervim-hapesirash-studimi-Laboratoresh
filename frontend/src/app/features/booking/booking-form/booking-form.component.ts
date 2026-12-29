@@ -41,7 +41,6 @@ export class BookingFormComponent {
   ngOnInit(): void {
     this.roomService.getAll().subscribe({
       next: (rooms) => {
-        //hapesirat e bllokuara nuk mund te rezervohen
         this.rooms = rooms.filter((r) => r.statusi !== 'bllokuar');
       },
       error: () => {
@@ -81,7 +80,6 @@ export class BookingFormComponent {
       return;
     }
 
-    //userId dhe statusi nuk vendosen: backendi i vendos vet
     const bookingData: CreateBookingDto = {
       hapesiraId: this.roomId,
       fillimi: start.toISOString(),

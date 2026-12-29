@@ -5,20 +5,20 @@
 
 .layout {
     display: flex;
-    align-items: flex-start;  //navbari nuk shtrihet me shume se vetja
+    align-items: flex-start;  
     min-height: 100vh;
 }
 
 .content {
     flex: 1;
-    min-width: 0;  //tabelat e gjera nuk shtrihen me shume se vetja
+    min-width: 0;  
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
 main {
-    flex: 1;     // foteri nuk shkon gjithmone poshte
+    flex: 1;     
     padding: 24px;
 }
 

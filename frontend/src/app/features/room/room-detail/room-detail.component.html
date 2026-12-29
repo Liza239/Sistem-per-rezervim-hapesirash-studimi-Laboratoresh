@@ -9,13 +9,13 @@
 
       <header>
         <h1>{{ r.emri }}</h1>
-        <span class="tag">{{ $any(etiketa)[$any(r.lloji)] }}</span>
+        <span class="tag">{{ etiketa[r.lloji] }}</span>
       </header>
 
       <dl>
         <div>
           <dt><i class="pi pi-users"></i> Kapaciteti</dt>
-          <dd>{{ r.kapaciteti }} persona</dd>
+          <dd>{{ r.kapaciteti }} {{ r.kapaciteti === 1 ? 'person' : 'persona' }}</dd>
         </div>
         <div>
           <dt><i class="pi pi-map-marker"></i> Vendndodhja</dt>
@@ -41,7 +41,7 @@
           <i class="pi pi-calendar-plus"></i> Rezervo
         </a>
       } @else {
-        <p>Kjo hapësirë është përkohësisht e bllokuar.</p>
+        <p class="bllokuar">Kjo hapësirë është përkohësisht e bllokuar.</p>
       }
     </article>
   } @else {

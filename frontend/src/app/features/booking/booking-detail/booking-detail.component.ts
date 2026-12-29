@@ -4,7 +4,6 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ButtonModule } from 'primeng/button';
 import { BookingService } from '../../../core/services/booking.services';
 
-// TODO (studentët): merrni rezervimin nga backend-i sipas id (shih bookingDetailComponent)
 @Component({
   selector: 'app-booking-detail',
   standalone: true,

@@ -13,6 +13,6 @@ router.get('/:id', c.getById);
 router.post('/', c.create);
 router.patch('/:id/approve', vetemAdmin, c.approve);
 router.patch('/:id/reject', vetemAdmin, c.reject)
-router.delete('/:id', c.remove); //admini ose pronari (kontrollohet te controller)
+router.delete('/:id', c.remove); 
 
 export default router;

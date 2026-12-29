@@ -1,12 +1,39 @@
+:host {
+  display: block;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+  --mat-sys-primary: #10b981;
+  --mat-sys-on-primary: #000000;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    margin: 0 0 0.25rem;
+    color: #000000;
+  }
+
+  p {
+    margin: 0;
+    color: #000000;
+  }
+}
+
 .room-form {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  max-width: 640px;
 }
 
 .actions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
+
+  .anulo {
+    --mat-sys-primary: #000000;
+    background: #10b981;
+  }
 }

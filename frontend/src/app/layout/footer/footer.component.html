@@ -1,3 +1,10 @@
 <footer class="site-footer">
-  <div class="footer-inner">© {{ year }} SpotLab. Të gjitha të drejtat e rezervuara.</div>
+  <div class="footer-inner">
+    <h3>SpotLab</h3>
+    <p>Hapësira e duhur për studimin tënd.</p>
+
+    <div class="footer-bottom">
+      © {{ startYear }}@if (year > startYear) {-{{ year}}} SpotLab. Të gjitha të drejtat e rezervuara.
+    </div>
+  </div>
 </footer>

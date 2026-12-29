@@ -8,7 +8,7 @@ export function fotoHapsires(r: Room): string | null {
     else if (emri.includes('kimi')) foto = 'kimi.png';
     else if (emri.includes('biologji')) foto = 'biologji.png';
     else if (emri.includes('teknologji') || emri.includes('robotik')) foto = 'tik.png';
-    else if (r.lloji === 'individuale') foto = 'kimi.png';
+    else if (r.lloji === 'individuale') foto = 'inividuale.png';
     else if (r.lloji === 'konference') foto = 'konference.png';
     else if (r.lloji === 'salle') foto = 'ligjerate.png';
 
