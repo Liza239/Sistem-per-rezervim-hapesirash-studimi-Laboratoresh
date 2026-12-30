@@ -29,6 +29,19 @@ form {
     font-size: 0.85rem;
 }
 
+.kycu {
+    justify-content: center;
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+
+    &:enabled:hover {
+        background: #059669;
+        border-color: #059669;
+        color: #fff;
+    }
+}
+
 .kycu-link {
     margin: 0;
     text-align: center;

@@ -7,11 +7,12 @@ import { InputTextModule } from "primeng/inputtext";
 import { PasswordModule } from 'primeng/password';
 import { AuthService } from "../../../core/services/auth.services";
 import { CardModule } from "primeng/card";
+import { FloatLabel } from "primeng/floatlabel";
 
 
 @Component({
     selector: 'app-login',
-    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule],
+    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule, FloatLabel],
     templateUrl: './login.component.html',
     styleUrl: './login.component.scss',
 })
