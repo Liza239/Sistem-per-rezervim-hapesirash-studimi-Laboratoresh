@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "owner": {
+    "name": "@primeui/cli",
+    "version": "1.2.14"
+  },
+  "registry": {
+    "version": 2,
+    "hash": "ed65a7c32048796da9891912062b9549e74e2387e009793d2ef276c6954cef0b",
+    "sourceRepository": "https://github.com/primefaces/primeuipro.git",
+    "sourceCommit": "a9d2f0b7690be7a45174ce20899a920cfb96344b"
+  },
+  "component": "scheduler",
+  "framework": "angular",
+  "ui": "primeone",
+  "destination": "src/app/primeui/scheduler",
+  "directories": [
+    "src/app/primeui",
+    "src/app/primeui/scheduler",
+    "src/app/primeui/scheduler/agenda",
+    "src/app/primeui/scheduler/assets",
+    "src/app/primeui/scheduler/assets/style",
+    "src/app/primeui/scheduler/category-legend",
+    "src/app/primeui/scheduler/event",
+    "src/app/primeui/scheduler/internal",
+    "src/app/primeui/scheduler/month",
+    "src/app/primeui/scheduler/overlay",
+    "src/app/primeui/scheduler/resource",
+    "src/app/primeui/scheduler/selection-toolbar",
+    "src/app/primeui/scheduler/toolbar",
+    "src/app/primeui/scheduler/utils"
+  ],
+  "files": [
+    {
+      "path": "SchedulerUIModule.ts",
+      "sha256": "e129630dc14a0556ee1f52ae56345abdd0142cdd6fa2a52dd92a11c780fae38e"
+    },
+    {
+      "path": "agenda/SchedulerAgendaDateHeaderUI.ts",
+      "sha256": "10b2463c39d075eba5f81c14a36819cc1620d7582124493c9f09ed3a2f88d5c1"
+    },
+    {
+      "path": "agenda/SchedulerAgendaUIModule.ts",
+      "sha256": "72c37ee8f2554b6427c4760cc637482d1d7dc320e615e30d1b359e4b7f9859c3"
+    },
+    {
+      "path": "agenda/index.ts",
+      "sha256": "65c20168ecf6c8b323c9e96eddef6953423c14e2e3f344b58fc0e258f8b46bd9"
+    },
+    {
+      "path": "assets/style/agenda.css",
+      "sha256": "becbbee07a338ca60f342222e54033fd5a8b014990188de7e1de7510bdb7830d"
+    },
+    {
+      "path": "assets/style/category-legend.css",
+      "sha256": "d7e1bb34b6614d61e11973b51016befec8b2f17daea10c530c1fbfc08bc9e764"
+    },
+    {
+      "path": "assets/style/components.css",
+      "sha256": "e2326dfc159a687e00172804eca495eaa53c375848319443fe21a5a72f2caaef"
+    },
+    {
+      "path": "assets/style/event.css",
+      "sha256": "5fe55c8a47f8b4f28d5718b80503aebc80e67215ea3aca054f6263f10fe27fae"
+    },
+    {
+      "path": "assets/style/month.css",
+      "sha256": "1447f2835077b3622234f946a1de0ff465a853174eeeb1596b8825bfe7f18c36"
+    },
+    {
+      "path": "assets/style/overlay.css",
+      "sha256": "304dd3b51ee1b3eb70963870f76eb71adde0dfd76607bfa6fcceb025fa67e5a9"
+    },
+    {
+      "path": "assets/style/resource.css",
+      "sha256": "5a23dac7622faa5d12f7ca4ab50454c00ff2273e29a3604afedf4f4ab0d3d38e"
+    },
+    {
+      "path": "assets/style/selection-toolbar.css",
+      "sha256": "6e1662d47061c4d5ae8af22739f625beaf3ad5ffaa7b72a003658d96ac6b865c"
+    },
+    {
+      "path": "assets/style/toolbar.css",
+      "sha256": "dc477b8389d4412d75f53ffd024abf44ebb115a0522d738e89a8325563132003"
+    },
+    {
+      "path": "category-legend/SchedulerCategoryLegendUI.ts",
+      "sha256": "c52146fbdf96ab0768cb9ce4610b1c82aeba36fddfd72037957d26ac9c355224"
+    },
+    {
+      "path": "category-legend/SchedulerCategoryLegendUIModule.ts",
+      "sha256": "72d8cbe188249e4ec315f2cd9190b27ac5e6152ae079a053f60257dc68b53171"
+    },
+    {
+      "path": "category-legend/index.ts",
+      "sha256": "a553c977c1c5a6b7b00da8434ad129f4307351dd00fa1444b7cbbbf29e105e21"
+    },
+    {
+      "path": "event/SchedulerAgendaEventUI.ts",
+      "sha256": "8093d9630788bc84d23deb9fb1420fedc6554cee160bf1431a8415dbdf95261f"
+    },
+    {
+      "path": "event/SchedulerAllDayEventUI.ts",
+      "sha256": "1473d92583da494af03aad6b6ed050d3fa1bfa134ea14afa8735c36546e002e4"
+    },
+    {
+      "path": "event/SchedulerEventUI.ts",
+      "sha256": "3207dfe6e78ffc6fed63e9bbd005e7805358420fd05fac0c9e6310337ec15a27"
+    },
+    {
+      "path": "event/SchedulerEventUIModule.ts",
+      "sha256": "f588227e422784a135a016f363bdd5111f150394db7f0595f40b1fb58e7bdfff"
+    },
+    {
+      "path": "event/SchedulerMonthEventUI.ts",
+      "sha256": "3e8431a1813c5041892c02866a6ce335f0f2c3a7c4798d3460c63af200b8fd88"
+    },
+    {
+      "path": "event/SchedulerMonthEventUIModule.ts",
+      "sha256": "5438abbdc91e42dc56e0c7535d78df1efe32bd73caa1fc03b9515a754c4c40e1"
+    },
+    {
+      "path": "event/SchedulerTimeGridEventUI.ts",
+      "sha256": "6fcafbbf6e22a0f48994f322e479442e698b45989a7158a59a2a91b5704fcdda"
+    },
+    {
+      "path": "event/SchedulerTimelineEventUI.ts",
+      "sha256": "e80e358c892b86099be020a44d3a9947a694eabc741907f1597c41627ab050fc"
+    },
+    {
+      "path": "event/index.ts",
+      "sha256": "581c6b513b4ad1fb5020d419ef414de4d8d99b54ac1e9920aa1f577d1145558d"
+    },
+    {
+      "path": "index.ts",
+      "sha256": "82b7ce3d6aa80428d5ea319ad44fe73ee8206c1cbe8f556ff0477f5f0776eb2b"
+    },
+    {
+      "path": "internal/input-fallback.ts",
+      "sha256": "3130dd6a672f9e3684340d967c021c3d9a141510f9c16e52bbc393fff440ba3f"
+    },
+    {
+      "path": "month/SchedulerMonthCellNumberUI.ts",
+      "sha256": "50197667921d9c982cc890ed75e57272445ff3f883b50fcebcdc0571af3c5c01"
+    },
+    {
+      "path": "month/SchedulerMonthHeaderCellUI.ts",
+      "sha256": "fd3c3d05c9d9d2a22fe1970ac92514f0f7626d2cdf5d5d1acdfb9eb357203c88"
+    },
+    {
+      "path": "month/SchedulerMonthUIModule.ts",
+      "sha256": "3615e11eb1684617c040507d6133e0d9580008aab792112876d514448d302281"
+    },
+    {
+      "path": "month/index.ts",
+      "sha256": "fdbb9025fe90c2ed291f846903dbc7627bcb237cdc79ef54dcda309b4ae771b7"
+    },
+    {
+      "path": "overlay/SchedulerContextMenuUI.ts",
+      "sha256": "16bb3bcea55df528bd3e9c7f30647e540659a24d4571e09cd7eeba1e0e69e32f"
+    },
+    {
+      "path": "overlay/SchedulerEventPopoverUI.ts",
+      "sha256": "2f7dc33c1c12923daf0fc7a5c3062fa2318ab6a996a0c5ce1e2535f95d07ed2f"
+    },
+    {
+      "path": "overlay/SchedulerMorePopoverUI.ts",
+      "sha256": "e66cb4253850c92d13a178a36d1fa5840162bd722e4e914a9789c1ccbf571364"
+    },
+    {
+      "path": "overlay/SchedulerOverlayUIModule.ts",
+      "sha256": "495c84b8b05f6201484be3d4d593f9cbb9976c83fdc341eb8c2e4893eabecdff"
+    },
+    {
+      "path": "overlay/SchedulerQuickInfoUI.ts",
+      "sha256": "2cfcb7f5f738dfbf447bf7a08e928a8657ac21d4d5b4e2374f5b715ab5e06e1d"
+    },
+    {
+      "path": "overlay/index.ts",
+      "sha256": "35da63adbd0dc0fce5ed2661b168debe381e83de6a8ee9fdf84a97714bc714ef"
+    },
+    {
+      "path": "resource/SchedulerResourceAggregateBadgeUI.ts",
+      "sha256": "7522c5c945887f32cb34ccd9923f63db190e00c878d3a77ea681b96d87d5a3f2"
+    },
+    {
+      "path": "resource/SchedulerResourceColumnHeaderUI.ts",
+      "sha256": "107c586eff1caae14c7769b5018551e60e4f9eecf0259665fd9d3cb7a52cb35e"
+    },
+    {
+      "path": "resource/SchedulerResourceHeaderUI.ts",
+      "sha256": "e7419e8ddb794d7806d89adbbea2e9661b68b78f8ce2b8a1b18d32e00d08ae95"
+    },
+    {
+      "path": "resource/SchedulerResourceRowUI.ts",
+      "sha256": "97096308e56af490fa39d88862abb64fb3d57ebb2599e81a708efd91d8921713"
+    },
+    {
+      "path": "resource/SchedulerResourceUIModule.ts",
+      "sha256": "fc400529beea81ef1786a8360eb7717e3f8e69510201745e65400486b1b537e5"
+    },
+    {
+      "path": "resource/index.ts",
+      "sha256": "54ce10b7eda15cf31cc42852f77d7f3a5bd075c8a19a1ca0fac7789f3347193b"
+    },
+    {
+      "path": "selection-toolbar/SchedulerSelectionToolbarUI.ts",
+      "sha256": "873fdbe011699873cde508beb9e6afe4f5a8e71c7bc311740aae41b1d657a0bc"
+    },
+    {
+      "path": "selection-toolbar/SchedulerSelectionToolbarUIModule.ts",
+      "sha256": "da7ab53a8b35345259a5e29021cca32220e78d410291c1ae89df5fe76ab28ab7"
+    },
+    {
+      "path": "selection-toolbar/index.ts",
+      "sha256": "0f6b95c0719aa3072d3c7f222703536c7357d2203c56d87ea74ff36b655af037"
+    },
+    {
+      "path": "toolbar/SchedulerToolbarUI.ts",
+      "sha256": "cea69b132f657aadd7b0255dac67390be8d674168745b358fe876765d3a54ecd"
+    },
+    {
+      "path": "toolbar/SchedulerToolbarUIModule.ts",
+      "sha256": "52957c5f899a8df6c6bdfaba9f3585d8fe8224935afa8d028f0a2ea8f4820919"
+    },
+    {
+      "path": "toolbar/index.ts",
+      "sha256": "b925f28c0d82e0702f3b30ed5116225ef5d16b56d4ab0478f57e9e454669d8fa"
+    },
+    {
+      "path": "utils/input-fallback.ts",
+      "sha256": "ee5c1c2edd4ee0e3aec62b6daa21de3ee27d9f9054a43ca9b3ef7321e3f0c69d"
+    }
+  ],
+  "integrity": "93311845d59484b91c36c4557a797844458b4e0145eb4f8aaa50d6d0448e60b2"
+}

@@ -2,18 +2,22 @@
     <p-card class="kartela" header="Mirë se u ktheve" subheader="Kycu me email-in tënd për të vazhduar.">
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
             <div class="field">
-                <label for="email">Email</label>
-                <input id="email" type="email" pInputText formControlName="email" autocomplete="email" />
+                <p-floatlabel variant="on">
+                    <input id="email" type="email" pInputText formControlName="email" autocomplete="email" [fluid]="true" />
+                    <label for="email">Email</label>
+                </p-floatlabel>
                 @if (form.controls.email.touched && form.controls.email.invalid) {
-                    <small class="error">Shkruaj një email të vlefshme</small>
+                    <small class="error">Shkruaj një email të vlefshme.</small>
                 }
             </div>
 
             <div class="field">
-                <label for="password">Fjalëkalimi</label>
-                <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" autocomplete="current-password" />
+                <p-floatlabel variant="on">
+                    <p-password inputId="password" formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true" autocomplete="current-password" />
+                    <label for="password">Fjalëkalimi</label>
+                </p-floatlabel>
                 @if (form.controls.password.touched && form.controls.password.invalid) {
-                    <small class="error">Fjalëkalimi duhet të ketë të paktë 8 karaktere.</small>
+                    <small class="error">Fjalëkalimi duhet të ketë të paktën 8 karaktere.</small>
                 }
             </div>
 
@@ -21,8 +25,8 @@
                 <p class="error" role="alert">{{ message() }}</p>
             }
 
-            <button pButton type="submit" class="Kycu" [disabled]="loading()">
-                {{ loading() ? 'Duke u kycur...' : 'Kycu'}}
+            <button pButton type="submit" class="kycu" [disabled]="loading()">
+                {{ loading() ? 'Duke u kycur...' : 'Kycu' }}
             </button>
 
             <p class="regjistrohu">

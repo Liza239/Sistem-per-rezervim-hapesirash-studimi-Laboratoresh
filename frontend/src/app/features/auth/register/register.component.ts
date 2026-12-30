@@ -8,10 +8,11 @@ import { InputTextModule } from "primeng/inputtext";
 import { PasswordModule } from "primeng/password";
 import { AuthService } from "../../../core/services/auth.services";
 import { switchMap } from "rxjs";
+import { FloatLabelModule } from 'primeng/floatlabel';
 
 @Component({
     selector: 'app-register',
-    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule],
+    imports: [ReactiveFormsModule, RouterLink, ButtonModule, CardModule, InputTextModule, PasswordModule, FloatLabelModule],
     templateUrl: './register.component.html',
     styleUrl: './register.component.scss',
 })
