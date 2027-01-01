@@ -8,7 +8,6 @@ const validim = (res, message) => res.status(400).json({ error: { code: 'VALIDIM
 
 const eshteAdmin = (req) => req.user?.roli === 'admin';
 
-// admini sheh të gjitha; përdoruesi i sheh të vetat
 export async function getAll(req, res) {
   const { statusi, userId, hapesiraId } = req.query;
   res.json(
@@ -39,8 +38,6 @@ export async function create(req, res) {
   if (d1 >= d2) return validim(res, 'Fillimi duhet të jetë para fundit');
   if (d1 < new Date()) return validim(res, 'Nuk mund të rezervosh në të kaluarën');
 
-  // userId vjen nga token, jo nga klienti
-  // kontrolli i përplasjes së orëve bëhet te service.create
   res.status(201).json(
     await service.create({
       hapesiraId: Number(hapesiraId),
@@ -51,7 +48,6 @@ export async function create(req, res) {
   );
 }
 
-// --- vetëm admin (mbrojtur te routes me vetemAdmin) ---
 export async function approve(req, res) {
   const b = await service.setStatus(Number(req.params.id), 'aktiv');
   return b ? res.json(b) : nukUGjet(res);
@@ -62,7 +58,6 @@ export async function reject(req, res) {
   return b ? res.json(b) : nukUGjet(res);
 }
 
-// admini fshin çdo rezervim; përdoruesi vetëm të vetin
 export async function remove(req, res) {
   const id = Number(req.params.id);
   if (!eshteAdmin(req)) {

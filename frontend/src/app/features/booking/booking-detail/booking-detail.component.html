@@ -1,16 +1,45 @@
 <div class="page-header">
   <h1>Detajet e rezervimit</h1>
+<p-button label="Kthehu" icon="pi pi-arrow-left" routerLink="/booking" />
 </div>
 
-@if (booking$ | async; as booking) {
-  <div class="detail-card">
-    <p><strong>Numri:</strong>{{ booking.id }}</p>
-    <p><strong>Data:</strong>{{ booking.fillimi | date: 'dd/MM/yyyy'}}</p>
-    <p><strong>Ora:</strong>{{ booking.fillimi | date: 'HH:mm'}}</p>
-    <p><strong>Statusi:</strong>{{ booking.statusi }}</p>
-  </div>
-}@else {
-  <p>Rezervimi nuk u gjet.</p>
-}
+@if (vm$ | async; as vm) {
+  @if (vm.booking; as booking) {
+    <div class="karta">
+      <div class="koka">
+        <div>
+          <h2>{{ vm.hapesira?.emri }}</h2>
+          <p>{{ vm.hapesira?.pershkrimi }}</p>
+        </div>
+        <p-tag [value]="etiketat[booking.statusi]" [severity]="ngjyrat[booking.statusi]" />
+      </div>
 
-<p-button label="Kthehu" icon="pi pi-arrow-left" severity="secondary" [outlined]="true" routerLink="/booking" />
+      <div class="rrjeta">
+        <div class="kutia">
+          <i class="pi pi-calendar"></i>
+          <span>Data</span>
+          <strong>{{ booking.fillimi | date: 'dd/MM/yyyy' }}</strong>
+        </div>
+        <div class="kutia">
+          <i class="pi pi-clock"></i>
+          <span>Ora</span>
+          <strong>{{ booking.fillimi | date: 'HH:mm' }} - {{ booking.fundi | date: 'HH:mm' }}</strong>
+        </div>
+        <div class="kutia">
+          <i class="pi pi-users"></i>
+          <span>Kapaciteti</span>
+          <strong>{{ vm.hapesira?.kapaciteti }} persona</strong>
+        </div>
+        <div class="kutia">
+          <i class="pi pi-hashtag"></i>
+          <span>Numri i rezervimit</span>
+          <strong>{{ booking.id }}</strong>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <p>Rezervimi nuk u gjet.</p>
+  }
+} @else {
+  <p>Duke u ngarkuar...</p>
+}

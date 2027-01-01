@@ -1,14 +1,20 @@
-.placeholder {
-  min-height: 300px;
-  border: 2px dashed var(--surface-border);
-  border-radius: 12px;
+.page-header {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  color: var(--text-color-secondary);
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
 
-  i {
-    font-size: 3rem;
-  }
+.tabela {
+  padding: 1.25rem;
+  border: 1px solid var(--card-border, #d9dee8);
+  border-radius: 12px;
+}
+
+.veprime {
+  text-align: right;
+  white-space: nowrap;
 }

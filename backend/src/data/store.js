@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import bcrypt from 'bcryptjs';
-import { users as mockUsers, rooms as mockRooms, bookings as mockBookings,koha,} from '../mock/data.js';
+import { users as mockUsers, rooms as mockRooms, bookings as mockBookings, koha } from '../mock/data.js';
 
-const SKEDARI =process.env.DATA_FILE || fileURLToPath(new URL('../../data/db.json', import.meta.url));
+const SKEDARI = process.env.DATA_FILE || fileURLToPath(new URL('../../data/db.json', import.meta.url));
 
 function lexo() {
   if (!fs.existsSync(SKEDARI)) return null;
@@ -27,10 +27,15 @@ export const users = ruajtur?.users ?? mockUsers.map((u, i) => ({
   password: hash,
 }));
 
-export const rooms = ruajtur?.rooms ?? mockRooms.map((r, i) => ({
+const hapesirat = ruajtur?.rooms ?? mockRooms.map((r, i) => ({
   id: i + 1,
-  statusi: 'lire', 
+  statusi: 'lire',
   ...r,
+}));
+
+export const rooms = hapesirat.map((r) => ({
+  ...r,
+  pershkrimi: r.pershkrimi || `${r.emri} (${r.lloji}), për deri në ${r.kapaciteti} persona.`,
 }));
 
 export const bookings = ruajtur?.bookings ?? mockBookings.map((b, i) => ({
@@ -48,7 +53,6 @@ export function ruaj() {
   fs.writeFileSync(perkohshem, JSON.stringify({ users, rooms, bookings }, null, 2));
   fs.renameSync(perkohshem, SKEDARI);
 }
-
 
 export const idERe = (lista) => Math.max(0, ...lista.map((x) => x.id)) + 1;
 

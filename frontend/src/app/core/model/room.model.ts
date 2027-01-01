@@ -1,4 +1,5 @@
 export interface Room {
+pershkrimi: any;
   id: number;
   emri: string;
   lloji: string; 

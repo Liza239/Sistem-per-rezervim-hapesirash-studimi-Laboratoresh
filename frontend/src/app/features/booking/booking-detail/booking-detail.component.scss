@@ -1,8 +1,64 @@
-.detail-card {
-    max-width: 640px;
-    background: var(--card-bg, #fff);
-    border: 1px solid var(--card-bolder, #d9dee8);
-    border-radius: 12px;
+.page-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.karta {
     padding: 1.5rem;
-    margin-bottom: 1rem;
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--card-border, #d9dee8);
+    border-radius: 12px;
+}
+
+.koka {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.5rem;
+    }
+
+    p {
+        margin: 0;
+        color: var(--p-text-muted-color, #64748b);
+    }
+}
+
+.rrjeta {
+    display: grid;
+    grid-template-columns: repeat(autofit, minmax(12rem, 1fr));
+    gap: 1rem;
+}
+
+.kutia {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--card-border, #d9dee8);
+    border-radius: 10px;
+
+    i {
+        font-size: 1.25rem;
+        color: var(--p-primary-color, #10b981);
+    }
+
+    span {
+        color: var(--p-primary-color, #10b981);
+        font-size: 0.875rem;
+    }
+
+    strong {
+        font-size: 1.15rem;
+    }
 }
