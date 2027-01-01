@@ -1,38 +1,46 @@
 <div class="page-header">
-  <h1>Rezervimet</h1>
-  <p>Lista e rezervimet</p>
+  <div>
+    <h1>Rezervimet</h1>
+    <p>Lista e rezervimeve të tua</p>
+  </div>
   <p-button label="Rezervim i ri" icon="pi pi-plus" routerLink="/booking/new" />
 </div>
 
-@if (booking$ | async; as bookings) {
-  @if (bookings.length === 0) {
-    <div class="placaholder">
-      <i class="pi pi-id-card"></i>
-      <p>Nuk ka ende rezervime.</p>
-    </div>
-  } @else {
-    <p-table [value]="bookings">
-      <ng-template #header>
-        <tr>
-          <th>#</th>
-          <th>Data</th>
-          <th>Ora</th>
-          <th>Statusi</th>
-          <th></th>
-        </tr>
-      </ng-template>
-
-      <ng-template #body let-b>
-        <tr>
-          <td>{{ b.id }}</td>
-          <td>{{ b.fillimi | date: 'dd/MM/yyyy' }}</td>
-          <td>{{ b.fillimi | date: 'HH:mm' }}</td>
-          <td>{{ b.statusi }}</td>
-          <td>
-            <button pButton icon="pi pi-pencil" [text]="true" [routerLink]="['/booking', b.id]"></button>
-          </td>
-        </tr>
-      </ng-template>
-    </p-table>
-  }
+@if (gabim()) {
+  <p class="text-red-500">{{ gabim() }}</p>
 }
+
+<div class="tabela">
+  <p-table [value]="rezervimet()" [paginator]="true" [rows]="10">
+    <ng-template #header>
+      <tr>
+        <th>ID</th>
+        <th>Hapësira</th>
+        <th>Data</th>
+        <th>Ora</th>
+        <th>Statusi</th>
+        <th class="veprime">Veprime</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-b>
+      <tr>
+        <td>{{ b.id }}</td>
+        <td>{{ b.hapesira }}</td>
+        <td>{{ b.fillimi | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ b.fillimi | date: 'HH:mm' }} - {{ b.fundi | date: 'HH:mm' }}</td>
+        <td><p-tag [value]="etiketat[b.statusi]" [severity]="ngjyrat[b.statusi]" /></td>
+        <td class="veprime">
+          <p-button icon="pi pi-eye" [text]="true" [rounded]="true" [routerLink]="['/booking', b.id]" />
+          <p-button icon="pi pi-trash" severity="danger" [text]="true" [rounded]="true" (onClick)="fshij(b.id)" />
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="6">Nuk ka ende rezervime.</td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

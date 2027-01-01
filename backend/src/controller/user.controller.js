@@ -3,7 +3,6 @@ import * as service from '../service/user.service.js';
 
 const nukUGjet = (res) => res.status(404).json({ error: { code: 'NUK_U_GJET', message: 'Përdoruesi nuk u gjet' } });
 
-// vetëm fushat e lejuara; fjalëkalimin e krijon serveri
 const fushat = ({ emri, mbiemri, email, roli, numriitelefoni, adresa } = {}) => 
   Object.fromEntries(
     Object.entries({ emri, mbiemri, email, roli, numriitelefoni, adresa }).filter(([, v]) => v !== undefined),

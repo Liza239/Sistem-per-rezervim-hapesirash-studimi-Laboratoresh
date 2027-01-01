@@ -1,8 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FullCalendarModule, CalendarOptions } from '@fullcalendar/angular';
 import themePlugin from '@fullcalendar/angular/themes/classic';
 import dayGridPlugin from '@fullcalendar/angular/daygrid';
 import timeGridPlugin from '@fullcalendar/angular/timegrid';
+import { combineLatest } from 'rxjs';
+import { BookingService } from '../../core/services/booking.services';
+import { RoomService } from '../../core/services/room.services';
+import { AuthService } from '../../core/services/auth.services';
 
 @Component({
   selector: 'app-calendar',
@@ -12,6 +16,10 @@ import timeGridPlugin from '@fullcalendar/angular/timegrid';
   styleUrl: './calendar.component.scss',
 })
 export class CalendarComponent {
+  private bookingService = inject(BookingService);
+  private roomService = inject(RoomService);
+  private authService = inject(AuthService);
+
   calendarOptions: CalendarOptions = {
     plugins: [themePlugin, dayGridPlugin, timeGridPlugin],
     initialView: 'dayGridMonth',
@@ -21,13 +29,24 @@ export class CalendarComponent {
       center: 'title',
       right: 'dayGridMonth,timeGridWeek,timeGridDay',
     },
-    events: [
-      {
-        title: 'Rezervim - Laboratori 1',
-        start: '2026-12-30T10:00:00',
-        end: '2026-12-30T12:00:00',
-        color: '#10b981',
-      },
-    ],
+    events: (_info, success, failure) => {
+      const userId = Number(this.authService.getUserId());
+
+      combineLatest([this.bookingService.getAll(), this.roomService.getAll()]).subscribe({
+        next: ([bookings, rooms]) =>
+          success(
+            bookings
+              .filter((b) => b.userId === userId && b.statusi !== 'refuzuar')
+              .map((b) => ({
+                id: String(b.id),
+                title: rooms.find((r) => r.id === b.hapesiraId)?.emri ?? 'Hapësirë',
+                start: b.fillimi,
+                end: b.fundi,
+                color: b.statusi === 'aktiv' ? '#10b981' : '#f59e0b',
+              })),
+          ),
+        error: failure,
+      });
+    },
   };
 }

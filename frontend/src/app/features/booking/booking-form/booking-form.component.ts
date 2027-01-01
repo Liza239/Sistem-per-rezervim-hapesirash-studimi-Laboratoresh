@@ -1,107 +1,85 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink} from '@angular/router';
+import { Router } from '@angular/router';
 import { DatePickerModule } from 'primeng/datepicker';
 import { FluidModule } from 'primeng/fluid';
-import { ButtonModule} from 'primeng/button';
-import { InputMaskModule } from 'primeng/inputmask';
-
 import { BookingService } from '../../../core/services/booking.services';
 import { RoomService } from '../../../core/services/room.services';
-import { AuthService } from '../../../core/services/auth.services';
-
 import { Room } from '../../../core/model/room.model';
 import { CreateBookingDto } from '../../../core/model/booking.model';
 
 @Component({
   selector: 'app-booking-form',
   standalone: true,
-  imports: [FormsModule, DatePickerModule, FluidModule, ButtonModule, InputMaskModule],
+  imports: [FormsModule, DatePickerModule, FluidModule],
   templateUrl: './booking-form.component.html',
   styleUrl: './booking-form.component.scss',
 })
-export class BookingFormComponent {
+export class BookingFormComponent implements OnInit {
   private router = inject(Router);
   private bookingService = inject(BookingService);
   private roomService = inject(RoomService);
-  private authService = inject(AuthService);
 
-  rooms: Room[] = [];
+  rooms = signal<Room[]>([]);
+  loading = signal(false);
+  errorMessage = signal('');
 
   roomId: number | null = null;
   date: Date | undefined;
   ngaOra: Date | undefined;
   deriOra: Date | undefined;
-
   sot = new Date();
-  loading = false;
-  errorMessage = '';
-  
+
+  get hapesira(): Room | undefined {
+    return this.rooms().find((r) => r.id === this.roomId);
+  }
 
   ngOnInit(): void {
     this.roomService.getAll().subscribe({
-      next: (rooms) => {
-        this.rooms = rooms.filter((r) => r.statusi !== 'bllokuar');
-      },
-      error: () => {
-        this.errorMessage = 'Nuk u arritën të merren hapësirat.';
-      },
+      next: (rooms) => this.rooms.set(rooms.filter((r) => r.statusi !== 'bllokuar')),
+      error: () => this.errorMessage.set('Nuk u arritën të merren hapësirat.'),
     });
   }
 
   onSubmit(): void {
-    this.errorMessage = '';
+    this.errorMessage.set('');
 
     if (!this.roomId || !this.date || !this.ngaOra || !this.deriOra) {
-      this.errorMessage = 'Plotëso të gjitha fushat.';
-      return;
-    }
-
-    const userId = this.authService.getUserId();
-
-    if (!userId) {
-      this.errorMessage = 'Duhet të kycesh për të bërë rezervim.';
+      this.errorMessage.set('Plotëso të gjitha fushat.');
       return;
     }
 
     const start = new Date(this.date);
-    start.setHours(this.ngaOra.getHours(),this.ngaOra.getMinutes(), 0, 0);
-
+    start.setHours(this.ngaOra.getHours(), this.ngaOra.getMinutes(), 0, 0);
     const end = new Date(this.date);
-    end.setHours( this.deriOra.getHours(),this.deriOra.getMinutes(), 0, 0);
+    end.setHours(this.deriOra.getHours(), this.deriOra.getMinutes(), 0, 0);
 
-    if (start < this.sot) {
-      this.errorMessage = 'Nuk mund të rezervos në të kaluarën';
+    if (start < new Date()) {
+      this.errorMessage.set('Nuk mund të rezervosh në të kaluarën.');
       return;
     }
-
     if (end <= start) {
-      this.errorMessage = 'Ora e mbarimit duhet të jetë pas orës së fillimit.';
+      this.errorMessage.set('Ora e mbarimit duhet të jetë pas orës së fillimit.');
       return;
     }
 
-    const bookingData: CreateBookingDto = {
+    const data: CreateBookingDto = {
       hapesiraId: this.roomId,
       fillimi: start.toISOString(),
       fundi: end.toISOString(),
     };
 
-    this.loading = true;
-
-    this.bookingService.create(bookingData).subscribe({
+    this.loading.set(true);
+    this.bookingService.create(data).subscribe({
       next: () => {
-        this.loading = false;
-        alert("Rezervimi u krijua me sukses.");
+        this.loading.set(false);
+        alert('Rezervimi u krijua me sukses.');
         this.router.navigate(['/booking']);
       },
-      error: (error) => {
-        this.loading = false;
-
-        this.errorMessage =
-          error.error?.error?.message ||
-          error.error?.message ||
-          'Ndodhi nje gabim gjatë krijimit të rezervimit.';
-      }
+      error: (err) => {
+        this.loading.set(false);
+        this.errorMessage.set(err.error?.error?.message ?? 'Ndodhi një gabim gjatë rezervimit.');
+      },
     });
   }
 }

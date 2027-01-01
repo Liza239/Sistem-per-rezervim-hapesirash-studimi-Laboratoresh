@@ -51,7 +51,7 @@ export async function login(req, res) {
 export async function me(req, res) {
   const user = await userService.findById(req.user.id);
   if (!user) return gabim(res, 401, 'PA_AUTORIZIM', 'Pa autorizim.');
-  res.json(user); // user.service.findById e kthen tashmë pa fjalëkalim
+  res.json(user); 
 }
 
 export async function updateMe(req, res) {

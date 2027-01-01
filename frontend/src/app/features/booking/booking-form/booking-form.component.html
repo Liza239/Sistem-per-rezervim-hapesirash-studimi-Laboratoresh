@@ -4,84 +4,48 @@
 </div>
 
 <div class="form-card">
-  <form (ngSubmit)="onSubmit()" class="flex flex-column gap-4">
-
+  <form (ngSubmit)="onSubmit()" class="flex-column gap-4">
     <p-fluid class="flex flex-column gap-4">
-
-      <div class="flex-auto">
-        <label for="room">Hapësira</label>
-
-        <select
-          id="room"
-          name="room"
-          [(ngModel)]="roomId"
-          required
-          class="w-full"
-        >
+      <div>
+        <label class="field-label" for="room">Hapësira</label> 
+        <select id="room" name="room" [(ngModel)]="roomId" required class="w-full">
           <option [ngValue]="null">Zgjidh hapësirën</option>
-
-          @for (room of rooms; track room.id) {
+          @for (room of rooms(); track room.id) {
             <option [ngValue]="room.id">
-              {{ room.emri }} - {{ room.lloji }}
-              (Kapaciteti: {{ room.kapaciteti }})
+               {{ room.emri }} - {{ room.lloji }} (Kapaciteti: {{ room.kapaciteti }})
             </option>
           }
         </select>
+        @if (hapesira; as h) {
+          <p>{{ h.pershkrimi }}</p>
+        }
       </div>
 
-      <div class="flex-auto">
-        <label for="data">Data</label>
-
-        <p-datepicker
-          inputId="data"
-          name="data"
-          [(ngModel)]="date"
-          [minDate]="sot"
-          dateFormat="dd/mm/yy"
-          placeholder="dd/mm/yyyy"
-          [showIcon]="true"
-        />
+     <div>
+        <label class="field-label" for="data">Data</label>
+        <p-datepicker inputId="data" name="data" [(ngModel)]="date" [minDate]="sot"
+          dateFormat="dd/mm/yy" placeholder="dd/mm/yyyy" [showIcon]="true" />
       </div>
 
-      <div class="flex-auto">
-        <label for="ngaOra">Nga ora</label>
-
-        <p-datepicker
-          inputId="ngaOra"
-          name="ngaOra"
-          [(ngModel)]="ngaOra"
-          [timeOnly]="true"
-          hourFormat="24"
-          placeholder="Zgjidh orën e fillimit"
-        />
+      <div>
+        <label class="field-label" for="ngaOra">Nga ora</label>
+        <p-datepicker inputId="ngaOra" name="ngaOra" [(ngModel)]="ngaOra" [timeOnly]="true"
+          hourFormat="24" placeholder="Zgjidh orën e fillimit" />
       </div>
 
-      <div class="flex-auto">
-        <label for="deriOra">Deri në orën</label>
-
-        <p-datepicker
-          inputId="deriOra"
-          name="deriOra"
-          [(ngModel)]="deriOra"
-          [timeOnly]="true"
-          hourFormat="24"
-          placeholder="Zgjidh orën e përfundimit"
-        />
+      <div>
+        <label class="field-label" for="deriOra">Deri në orën</label>
+        <p-datepicker inputId="deriOra" name="deriOra" [(ngModel)]="deriOra" [timeOnly]="true"
+          hourFormat="24" placeholder="Zgjidh orën e përfundimit" />
       </div>
-
     </p-fluid>
 
-    @if (errorMessage) {
-      <p class="text-red-500">{{ errorMessage }}</p>
+    @if (errorMessage()) {
+      <p class="test-red-500">{{ errorMessage() }}</p>
     }
 
-    <button
-      type="submit"
-      [disabled]="loading"
-      class="p-button p-component"
-    >
-      {{ loading ? 'Duke rezervuar...' : 'Krijo rezervimin' }}
+    <button type="submit" [disabled]="loading()" class="p-button p-component">
+      {{ loading() ? 'Duke rezervuar...' : 'Krijo rezervimin' }}
     </button>
-
   </form>
 </div>

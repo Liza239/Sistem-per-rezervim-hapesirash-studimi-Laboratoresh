@@ -20,4 +20,6 @@ export class RoomDetailComponent {
   readonly foto = fotoHapsires;
   readonly id = this.route.snapshot.paramMap.get('id') ?? '';
   readonly room = computed(() => this.service.getById(Number(this.id)));
+
+  private readonly pershkrimet: Record<string, string> = {}
 }

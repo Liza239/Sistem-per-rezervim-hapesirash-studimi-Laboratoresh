@@ -22,7 +22,6 @@ export async function home(user) {
   };
 }
 
-// paneli i adminit
 export async function admin() {
   return {
     stats: await stats(),
